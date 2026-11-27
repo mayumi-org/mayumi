@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useReducedMotion } from "motion/react"
 
 import { cn } from "@/registry/mayumi/lib/utils"
@@ -112,9 +112,7 @@ export interface ThinkingOrbProps {
   /** 球体直径（px），默认 88 */
   size?: number
   className?: string
-}
-
-export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
+}export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const stateRef = useRef(state)
   useEffect(() => {
@@ -190,5 +188,51 @@ export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
       role="img"
       aria-label={THINKING_STATE_LABELS[state]}
     />
+  )
+}
+
+
+const LOADER_STATES: ThinkingState[] = [
+  "thinking",
+  "searching",
+  "exploring",
+  "deciding",
+  "generating",
+  "extracting",
+  "accelerating",
+  "defining",
+]
+
+export interface ThinkingLoaderProps {
+  /** 每个状态的停留时长（ms），默认 1400 */
+  interval?: number
+  /** 球体直径（px），默认 88 */
+  size?: number
+  className?: string
+}
+
+/**
+ * ThinkingLoader —— 单球轮播的 AI 思考 loading 指示器。
+ * 按 thinking → searching → … → defining 的顺序循环切换状态，
+ * 标签随状态淡出淡入。
+ */
+export function ThinkingLoader({ interval = 1400, size = 88, className }: ThinkingLoaderProps) {
+  const [index, setIndex] = useState(0)
+  const state = LOADER_STATES[index]
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % LOADER_STATES.length)
+    }, interval)
+    return () => clearInterval(timer)
+  }, [interval])
+
+  return (
+    <div className={cn("flex flex-col items-center gap-3", className)}>
+      <ThinkingOrb state={state} size={size} />
+      <span key={state} className="animate-[mayumi-print-in_240ms_ease-out] text-ui text-fg-secondary">
+        {THINKING_STATE_LABELS[state]}…
+      </span>
+    </div>
   )
 }
