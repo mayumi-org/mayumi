@@ -284,6 +284,18 @@ const win = getCurrentWindow()
     ],
   },
   {
+    slug: "thinking-orb",
+    title: "Thinking Orb",
+    description: "Inception 风格的 AI 思考状态像素球：棋盘格像素闪烁成球，八种状态各有受光方向与运动节奏。",
+    group: "重交互",
+    demoOnly: true,
+    sourcePath: "components/demos/thinking-orb-demo.tsx",
+    notes: [
+      "ThinkingOrb 接收 state（thinking/searching/exploring/deciding/generating/extracting/accelerating/defining）与 size。",
+      "Canvas 2D 绘制，亮度 = 状态受光包络 × 去相关闪烁 × 整体亮度；reduced-motion 下为静态球。",
+    ],
+  },
+  {
     slug: "click-ripple",
     title: "Click Ripple",
     description: "点击波纹容器：彩虹光波从点击位置扩散淡出，支持多次点击叠加，可包裹任意内容。",

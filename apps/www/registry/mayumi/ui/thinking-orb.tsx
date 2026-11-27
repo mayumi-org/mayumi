@@ -1,0 +1,194 @@
+"use client"
+
+import { useEffect, useRef } from "react"
+import { useReducedMotion } from "motion/react"
+
+import { cn } from "@/registry/mayumi/lib/utils"
+
+/**
+ * ThinkingOrb —— 像素球：复刻 recent.design 的 Inception AI thinking states。
+ *
+ * 方形像素按棋盘格排布成球，亮度随噪声闪烁，不同思考状态有不同的
+ * 受光方向（左亮/右亮/中央）、闪烁速度、球体大小和运动节奏。
+ * Canvas 2D 实现，每帧约 100 个方块，开销极小。
+ */
+
+export type ThinkingState =
+  | "thinking"
+  | "searching"
+  | "exploring"
+  | "deciding"
+  | "generating"
+  | "extracting"
+  | "accelerating"
+  | "defining"
+
+export const THINKING_STATE_LABELS: Record<ThinkingState, string> = {
+  thinking: "Thinking",
+  searching: "Searching",
+  exploring: "Exploring",
+  deciding: "Deciding",
+  generating: "Generating",
+  extracting: "Extracting",
+  accelerating: "Accelerating",
+  defining: "Defining",
+}
+
+interface StateConfig {
+  /** 球体缩放（相对基准半径） */
+  scale: number
+  /** 闪烁速度 */
+  speed: number
+  /** 整体亮度 0–1 */
+  brightness: number
+  /** 受光包络：返回该像素的亮度系数 0–1（x, y 为球心归一化坐标 -1..1，t 为秒） */
+  envelope: (x: number, y: number, t: number) => number
+}
+
+const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
+  // 右侧受光，缓慢闪烁
+  thinking: {
+    scale: 1,
+    speed: 1.1,
+    brightness: 1,
+    envelope: (x) => 0.25 + 0.75 * ((x + 1) / 2),
+  },
+  // 整体偏暗，一道扫描亮带来回扫过
+  searching: {
+    scale: 1,
+    speed: 1.4,
+    brightness: 0.55,
+    envelope: (x, _y, t) => {
+      const center = Math.sin(t * 1.2) * 0.9
+      return 0.2 + 0.8 * Math.exp(-((x - center) ** 2) / 0.08)
+    },
+  },
+  // 全亮，活跃闪烁
+  exploring: {
+    scale: 1,
+    speed: 2,
+    brightness: 1,
+    envelope: () => 1,
+  },
+  // 右侧受光，节奏更果断（快起慢停）
+  deciding: {
+    scale: 1,
+    speed: 1.6,
+    brightness: 1,
+    envelope: (x) => 0.2 + 0.8 * ((x + 1) / 2) ** 1.6,
+  },
+  // 左侧受光，像素向左汇拢的感觉
+  generating: {
+    scale: 1,
+    speed: 1.5,
+    brightness: 1,
+    envelope: (x) => 0.25 + 0.75 * (1 - (x + 1) / 2),
+  },
+  // 小球、密集快闪
+  extracting: {
+    scale: 0.72,
+    speed: 2.6,
+    brightness: 1,
+    envelope: () => 1,
+  },
+  // 中央受光，高速闪烁
+  accelerating: {
+    scale: 1,
+    speed: 3.2,
+    brightness: 1,
+    envelope: (x, y) => 0.25 + 0.75 * Math.exp(-(x * x + y * y) / 0.35),
+  },
+  // 均匀棋盘，几乎稳定
+  defining: {
+    scale: 1,
+    speed: 0.5,
+    brightness: 0.9,
+    envelope: () => 1,
+  },
+}
+
+export interface ThinkingOrbProps {
+  state: ThinkingState
+  /** 球体直径（px），默认 88 */
+  size?: number
+  className?: string
+}
+
+export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const stateRef = useRef(state)
+  useEffect(() => {
+    stateRef.current = state
+  }, [state])
+  const reducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext("2d")
+    if (!canvas || !ctx) {
+      return
+    }
+    const dpr = Math.min(globalThis.devicePixelRatio || 1, 2)
+    canvas.width = Math.round(size * dpr)
+    canvas.height = Math.round(size * dpr)
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+    const cell = 8 // 7px 方块 + 1px 间隙
+    const center = size / 2
+    const baseRadius = size * 0.42
+    const start = performance.now()
+    let raf = 0
+
+    const render = (now: number) => {
+      const config = STATE_CONFIGS[stateRef.current]
+      const t = reducedMotion ? 0 : ((now - start) / 1000) * config.speed
+      const radius = baseRadius * config.scale
+      ctx.clearRect(0, 0, size, size)
+
+      const gridRadius = Math.ceil(radius / cell)
+      for (let gy = -gridRadius; gy <= gridRadius; gy++) {
+        for (let gx = -gridRadius; gx <= gridRadius; gx++) {
+          const px = gx * cell
+          const py = gy * cell
+          // 只保留球心距离在半径内的像素
+          if (Math.hypot(px, py) > radius) {
+            continue
+          }
+          const nx = px / radius
+          const ny = py / radius
+          // 去相关的亮度闪烁：位置哈希 + 时间正弦
+          const seed = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453
+          const phase = seed - Math.floor(seed)
+          const twinkle = 0.55 + 0.45 * Math.sin(phase * 6.28318 + t * 2.4)
+          const alpha = config.envelope(nx, ny, t) * twinkle * config.brightness
+          if (alpha < 0.03) {
+            continue
+          }
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`
+          ctx.fillRect(center + px - 3, center + py - 3, 6, 6)
+        }
+      }
+    }
+
+    if (reducedMotion) {
+      render(start)
+    } else {
+      const loop = (now: number) => {
+        render(now)
+        raf = requestAnimationFrame(loop)
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    return () => cancelAnimationFrame(raf)
+  }, [size, reducedMotion])
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className={cn("block", className)}
+      style={{ width: size, height: size }}
+      role="img"
+      aria-label={THINKING_STATE_LABELS[state]}
+    />
+  )
+}
