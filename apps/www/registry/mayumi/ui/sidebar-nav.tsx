@@ -36,7 +36,7 @@ function SidebarNavItem({
       data-variant={variant}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-7 w-full min-w-0 items-center gap-2 rounded-control px-2 text-left text-ui leading-tight select-none outline-none transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-accent/60",
+        "flex min-h-7 w-full min-w-0 items-center gap-2 rounded-control px-2 py-1 text-left text-ui leading-tight select-none outline-none transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-accent/60",
         accentActive
           ? "bg-accent text-accent-fg"
           : active

@@ -278,9 +278,34 @@ const win = getCurrentWindow()
     description: "真实音频驱动的点阵语音播放器，支持播放、暂停与进度拖动。",
     group: "重交互",
     notes: [
-      "VoicePlayer 接收 src、title、可选 description、duration 与 showProgress；duration 可在浏览器无法读取元数据时提供已知秒数。VoiceWaveform 可独立接收 levels 或 AnalyserNode。",
+      "VoicePlayer 接收 src、title、可选 description、duration、showProgress 与 waveform（dot 点阵 / pixel 彩虹像素均衡器）；duration 可在浏览器无法读取元数据时提供已知秒数。VoiceWaveform 可独立接收 levels 或 AnalyserNode。",
       "首次播放时通过 Web Audio 采样；实时波形要求音频同源或允许 CORS，不支持采样时保留播放控制与静态波形。",
       "播放时才运行波形，暂停冻结，reduced-motion 下始终显示静态波形。",
+    ],
+  },
+  {
+    slug: "click-ripple",
+    title: "Click Ripple",
+    description: "点击波纹容器：彩虹光波从点击位置扩散淡出，支持多次点击叠加，可包裹任意内容。",
+    group: "重交互",
+    demoOnly: true,
+    sourcePath: "components/demos/click-ripple-demo.tsx",
+    notes: [
+      "在 pointerdown 时按点击坐标生成波纹，中心亮色环 + 模糊彩虹光晕，650ms 扩散淡出。",
+      "duration 可调节波纹时长；prefers-reduced-motion 下不生成波纹。",
+    ],
+  },
+  {
+    slug: "voice-input",
+    title: "Voice Input",
+    description: "语音输入卡：像素均衡器波形随聆听/思考/回答状态切换色相与振幅，含上浮粒子。",
+    group: "重交互",
+    demoOnly: true,
+    sourcePath: "components/demos/voice-input-demo.tsx",
+    notes: [
+      "像素波形为独立组件 PixelWaveform（Canvas 2D），接收 state（idle/listening/thinking/speaking）控制色相、振幅与带宽；可选 analyser（Web Audio AnalyserNode）接入真实麦克风采样。",
+      "listening 状态中央活跃（高斯包络）并向上飘出粒子；thinking 收缩带宽并降低振幅。",
+      "prefers-reduced-motion 下波形为静态渲染，无粒子。",
     ],
   },
   {

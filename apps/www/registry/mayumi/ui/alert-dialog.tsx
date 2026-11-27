@@ -53,7 +53,7 @@ function AlertDialogDescription({
     <BaseAlertDialog.Description
       {...props}
       data-slot="alert-dialog-description"
-      className={cn("mt-1 text-ui leading-tight text-fg-secondary", className)}
+      className={cn("mt-1 text-ui leading-normal text-fg-secondary", className)}
     />
   )
 }

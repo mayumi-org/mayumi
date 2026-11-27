@@ -28,7 +28,7 @@ function TooltipContent({
           {...props}
           data-slot="tooltip-content"
           className={cn(
-            "origin-(--transform-origin) rounded-full border border-border bg-surface px-3 py-1.5 text-xs leading-tight text-fg shadow-[var(--shadow-overlay)] transition-[scale,opacity] duration-[125ms] ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-97 motion-safe:data-starting-style:scale-97",
+            "origin-(--transform-origin) rounded-full border border-border bg-surface px-3 py-1.5 text-xs leading-tight text-fg shadow-[var(--shadow-overlay)] transition-[scale,opacity] duration-[125ms] ease-out data-instant:duration-0 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-97 motion-safe:data-starting-style:scale-97",
             className
           )}
         >

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 
 import { cn } from "@/registry/mayumi/lib/utils"
 import { Button } from "@/registry/mayumi/ui/button"
+import { PixelWaveform } from "@/registry/mayumi/ui/pixel-waveform"
 import { Slider } from "@/registry/mayumi/ui/slider"
 
 const DEFAULT_LEVEL = 0.12
@@ -235,6 +236,8 @@ type VoicePlayerProps = Omit<React.ComponentProps<"div">, "children"> & {
   description?: string
   duration?: number
   showProgress?: boolean
+  /** 波形外观：dot 点阵（默认）/ pixel 彩虹像素均衡器（PixelWaveform） */
+  waveform?: "dot" | "pixel"
 }
 
 function VoicePlayerContent({
@@ -243,6 +246,7 @@ function VoicePlayerContent({
   description,
   duration: durationHint = 0,
   showProgress = true,
+  waveform = "dot",
   className,
   "aria-label": ariaLabel,
   ...props
@@ -426,12 +430,21 @@ function VoicePlayerContent({
             <Play aria-hidden="true" fill="currentColor" />
           )}
         </Button>
-        <VoiceWaveform
-          active={playing && analyser !== null}
-          analyser={analyser}
-          className="min-w-0 flex-1"
-          height={64}
-        />
+        {waveform === "pixel" ? (
+          <PixelWaveform
+            state={playing ? "speaking" : "idle"}
+            analyser={analyser}
+            height={64}
+            className="min-w-0 flex-1"
+          />
+        ) : (
+          <VoiceWaveform
+            active={playing && analyser !== null}
+            analyser={analyser}
+            className="min-w-0 flex-1"
+            height={64}
+          />
+        )}
         <span className="shrink-0 text-right text-xs whitespace-nowrap text-fg-secondary tabular-nums">
           {formatTime(currentTime)} / {formatTime(duration)}
         </span>

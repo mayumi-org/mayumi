@@ -101,7 +101,7 @@ function CommandItem({
       {...props}
       data-slot="command-item"
       className={cn(
-        "flex h-9 cursor-default items-center gap-2 rounded-icon px-2 text-ui leading-tight text-fg outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-surface-raised [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-fg-secondary",
+        "flex min-h-9 cursor-default items-center gap-2 rounded-icon px-2 py-1.5 text-ui leading-tight text-fg outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-surface-raised [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-fg-secondary",
         className
       )}
     />

@@ -19,6 +19,7 @@
   --highlight: rgba(255, 255, 255, 0.65);
   --fg: rgba(0, 0, 0, 0.88);
   --fg-secondary: rgba(0, 0, 0, 0.56);
+  /* 仅用于装饰性图标/分隔符/禁用态/占位文本；可读描述文案请使用 --fg-secondary（满足 AA 4.5:1） */
   --fg-tertiary: rgba(0, 0, 0, 0.36);
   --accent: #5e6ad2;
   --accent-fg: #ffffff;
@@ -62,6 +63,7 @@
   --surface: #141416;
   --surface-2: #1c1c20;
   --surface-2-hover: #26262b;
+  /* 仅用于半透明高亮行（如 Command 选中行）；需要遮盖底层线条的浮标请改用实色 --surface-2 / --surface */
   --surface-raised: rgba(255, 255, 255, 0.16);
   --overlay: rgba(22, 22, 26, 0.72);
   --overlay-thick: rgba(30, 30, 34, 0.9);

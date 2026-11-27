@@ -15,7 +15,7 @@ function Slider({
             aria-label={props["aria-label"]}
             aria-labelledby={props["aria-labelledby"]}
             data-slot="slider-thumb"
-            className="size-4 rounded-full border border-border bg-accent-fg shadow-sm outline-none transition-[scale] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-accent/60 motion-safe:data-dragging:scale-125 motion-reduce:data-dragging:scale-105 motion-safe:[@media(hover:hover)_and_(pointer:fine)]:hover:scale-110 motion-reduce:[@media(hover:hover)_and_(pointer:fine)]:hover:scale-105"
+            className="size-4 rounded-full border border-border bg-accent-fg shadow-sm outline-none transition-[transform,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-accent/60 motion-safe:data-dragging:scale-125 motion-reduce:data-dragging:ring-2 motion-reduce:data-dragging:ring-accent/40 motion-safe:[@media(hover:hover)_and_(pointer:fine)]:hover:scale-110"
           />
         </BaseSlider.Track>
       </BaseSlider.Control>
