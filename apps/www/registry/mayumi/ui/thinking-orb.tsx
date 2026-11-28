@@ -179,19 +179,26 @@ export interface ThinkingOrbProps {
           if (seed > 0.78) {
             continue
           }
+          // 绕竖直轴（Y 轴）做 3D 旋转：右侧像素向前绕到中央再转入背面，
+          // 而不是平面打转。亮度纹理随球面一起转（受光区随纹理移动）
+          const rx0 = nx * cosA + z * sinA
+          const rz = z * cosA - nx * sinA
+          // 背面像素不剔除，只大幅压暗：透过稀疏格子的缝隙隐约可见，球体不会「空帧」
+          const backface = rz < 0.05
           // 去相关的亮度闪烁：位置哈希 + 时间正弦
           const twinkle = 0.72 + 0.28 * Math.sin(seed * 6.28318 + t * 2.4)
-          const alpha = Math.min(1, config.envelope(nx, ny, t) * twinkle * config.brightness * (0.55 + 0.45 * z) * 1.6)
+          const alpha = Math.min(
+            1,
+            config.envelope(nx, ny, t) * twinkle * config.brightness * (0.55 + 0.45 * Math.abs(rz)) * 1.6 * (backface ? 0.22 : 1),
+          )
           if (alpha < 0.02) {
             continue
           }
           // 边缘方块更小、轻微倾斜——读作球面而不是平面网格
-          const size2 = (block + 1.5) * (0.5 + 0.5 * z)
-          const rx = px * cosA - py * sinA
-          const ry = px * sinA + py * cosA
+          const size2 = (block + 1.5) * (0.5 + 0.5 * Math.abs(rz))
           ctx.save()
-          ctx.translate(center + rx, center + ry)
-          ctx.rotate(nx * 0.35)
+          ctx.translate(center + rx0 * radius, center + ny * radius)
+          ctx.rotate(rx0 * 0.35)
           ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`
           ctx.fillRect(-size2 / 2, -size2 / 2, size2, size2)
           ctx.restore()
