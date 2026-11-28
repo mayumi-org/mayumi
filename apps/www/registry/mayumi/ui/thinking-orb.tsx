@@ -145,7 +145,7 @@ export interface ThinkingOrbProps {
     const cell = size / 7 // 格距（含间隙）
     const block = cell - 3 // 实际方块边长
     const center = size / 2
-    const baseRadius = size * 0.42
+    const baseRadius = size * 0.46
     const start = performance.now()
     let raf = 0
 
@@ -171,22 +171,30 @@ export interface ThinkingOrbProps {
           }
           const nx = px / radius
           const ny = py / radius
+          // 球面深度：中央 z=1，边缘 z→0（正交投影的球面）
+          const z = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny))
           const seedRaw = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453
           const seed = seedRaw - Math.floor(seedRaw)
-          // 稀疏占位：只有约六成格子有像素，且随时间缓慢轮换
-          if (seed > 0.62) {
+          // 稀疏占位：约四分之三格子有像素
+          if (seed > 0.78) {
             continue
           }
           // 去相关的亮度闪烁：位置哈希 + 时间正弦
-          const twinkle = 0.55 + 0.45 * Math.sin(seed * 6.28318 + t * 2.4)
-          const alpha = config.envelope(nx, ny, t) * twinkle * config.brightness
-          if (alpha < 0.03) {
+          const twinkle = 0.72 + 0.28 * Math.sin(seed * 6.28318 + t * 2.4)
+          const alpha = Math.min(1, config.envelope(nx, ny, t) * twinkle * config.brightness * (0.55 + 0.45 * z) * 1.6)
+          if (alpha < 0.02) {
             continue
           }
+          // 边缘方块更小、轻微倾斜——读作球面而不是平面网格
+          const size2 = (block + 1.5) * (0.5 + 0.5 * z)
           const rx = px * cosA - py * sinA
           const ry = px * sinA + py * cosA
+          ctx.save()
+          ctx.translate(center + rx, center + ry)
+          ctx.rotate(nx * 0.35)
           ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`
-          ctx.fillRect(center + rx - block / 2, center + ry - block / 2, block, block)
+          ctx.fillRect(-size2 / 2, -size2 / 2, size2, size2)
+          ctx.restore()
         }
       }
     }
