@@ -155,7 +155,7 @@ export interface ThinkingOrbProps {
       const radius = baseRadius * config.scale
       ctx.clearRect(0, 0, size, size)
 
-      // 球体自转：格点绕球心旋转，受光方向不变
+      // 球体自转：格点绕球心旋转，亮度纹理随球面一起转动
       const angle = t * config.rotate
       const cosA = Math.cos(angle)
       const sinA = Math.sin(angle)
@@ -210,7 +210,10 @@ export interface ThinkingOrbProps {
       render(start)
     } else {
       const loop = (now: number) => {
-        render(now)
+        // 后台标签页不绘制，保持轻量 rAF 即可
+        if (!document.hidden) {
+          render(now)
+        }
         raf = requestAnimationFrame(loop)
       }
       raf = requestAnimationFrame(loop)
@@ -262,13 +265,17 @@ export function ThinkingLoader({ interval = 1400, size = 88, className }: Thinki
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((i) => {
-        setPrevIndex(i)
-        return (i + 1) % LOADER_STATES.length
-      })
+      setIndex((i) => (i + 1) % LOADER_STATES.length)
     }, interval)
     return () => clearInterval(timer)
   }, [interval])
+
+  // 记录上一次的状态索引（渲染期调整，state updater 保持纯净）
+  const [lastSeen, setLastSeen] = useState(index)
+  if (index !== lastSeen) {
+    setPrevIndex(lastSeen)
+    setLastSeen(index)
+  }
 
   // 淡出完成后移除旧球
   useEffect(() => {
