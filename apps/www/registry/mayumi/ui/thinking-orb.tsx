@@ -252,22 +252,53 @@ export interface ThinkingLoaderProps {
 /**
  * ThinkingLoader —— 单球轮播的 AI 思考 loading 指示器。
  * 按 thinking → searching → … → defining 的顺序循环切换状态，
+ * 状态间 300ms 交叉淡化（旧球淡出、新球淡入），循环回第一态也平滑。
  * 标签随状态淡出淡入。
  */
 export function ThinkingLoader({ interval = 1400, size = 88, className }: ThinkingLoaderProps) {
   const [index, setIndex] = useState(0)
+  const [prevIndex, setPrevIndex] = useState<number | null>(null)
   const state = LOADER_STATES[index]
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % LOADER_STATES.length)
+      setIndex((i) => {
+        setPrevIndex(i)
+        return (i + 1) % LOADER_STATES.length
+      })
     }, interval)
     return () => clearInterval(timer)
   }, [interval])
 
+  // 淡出完成后移除旧球
+  useEffect(() => {
+    if (prevIndex === null) {
+      return
+    }
+    const timer = setTimeout(() => setPrevIndex(null), 360)
+    return () => clearTimeout(timer)
+  }, [prevIndex])
+
   return (
     <div className={cn("flex flex-col items-center gap-3", className)}>
-      <ThinkingOrb state={state} size={size} />
+      <style>{`
+        @keyframes thinking-loader-in { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes thinking-loader-out { from { opacity: 1; } to { opacity: 0; } }
+      `}</style>
+      <div className="relative" style={{ width: size, height: size }}>
+        <div key={index} style={{ animation: "thinking-loader-in 300ms ease-out both" }}>
+          <ThinkingOrb state={state} size={size} />
+        </div>
+        {prevIndex !== null && (
+          <div
+            key={`prev-${prevIndex}`}
+            className="absolute inset-0"
+            style={{ animation: "thinking-loader-out 300ms ease-out forwards" }}
+          >
+            <ThinkingOrb state={LOADER_STATES[prevIndex]} size={size} />
+          </div>
+        )}
+      </div>
       <span key={state} className="animate-[mayumi-print-in_240ms_ease-out] text-ui text-fg-secondary">
         {THINKING_STATE_LABELS[state]}…
       </span>
