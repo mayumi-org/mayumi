@@ -41,6 +41,8 @@ interface StateConfig {
   speed: number
   /** 整体亮度 0–1 */
   brightness: number
+  /** 自转角速度（rad/s，speed=1 时） */
+  rotate: number
   /** 受光包络：返回该像素的亮度系数 0–1（x, y 为球心归一化坐标 -1..1，t 为秒） */
   envelope: (x: number, y: number, t: number) => number
 }
@@ -48,6 +50,7 @@ interface StateConfig {
 const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   // 右侧受光，缓慢闪烁
   thinking: {
+    rotate: 0.3,
     scale: 1,
     speed: 1.1,
     brightness: 1,
@@ -55,6 +58,7 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   },
   // 整体偏暗，一道扫描亮带来回扫过
   searching: {
+    rotate: 0.2,
     scale: 1,
     speed: 1.4,
     brightness: 0.55,
@@ -65,6 +69,7 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   },
   // 全亮，活跃闪烁
   exploring: {
+    rotate: 0.35,
     scale: 1,
     speed: 2,
     brightness: 1,
@@ -72,6 +77,7 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   },
   // 右侧受光，节奏更果断（快起慢停）
   deciding: {
+    rotate: 0.25,
     scale: 1,
     speed: 1.6,
     brightness: 1,
@@ -79,6 +85,7 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   },
   // 左侧受光，像素向左汇拢的感觉
   generating: {
+    rotate: 0.3,
     scale: 1,
     speed: 1.5,
     brightness: 1,
@@ -86,6 +93,7 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   },
   // 小球、密集快闪
   extracting: {
+    rotate: 0.45,
     scale: 0.72,
     speed: 2.6,
     brightness: 1,
@@ -93,6 +101,7 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   },
   // 中央受光，高速闪烁
   accelerating: {
+    rotate: 0.7,
     scale: 1,
     speed: 3.2,
     brightness: 1,
@@ -100,6 +109,7 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   },
   // 均匀棋盘，几乎稳定
   defining: {
+    rotate: 0.2,
     scale: 1,
     speed: 0.5,
     brightness: 0.9,
@@ -145,6 +155,11 @@ export interface ThinkingOrbProps {
       const radius = baseRadius * config.scale
       ctx.clearRect(0, 0, size, size)
 
+      // 球体自转：格点绕球心旋转，受光方向不变
+      const angle = t * config.rotate
+      const cosA = Math.cos(angle)
+      const sinA = Math.sin(angle)
+
       const gridRadius = Math.ceil(radius / cell)
       for (let gy = -gridRadius; gy <= gridRadius; gy++) {
         for (let gx = -gridRadius; gx <= gridRadius; gx++) {
@@ -168,8 +183,10 @@ export interface ThinkingOrbProps {
           if (alpha < 0.03) {
             continue
           }
+          const rx = px * cosA - py * sinA
+          const ry = px * sinA + py * cosA
           ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`
-          ctx.fillRect(center + px - block / 2, center + py - block / 2, block, block)
+          ctx.fillRect(center + rx - block / 2, center + ry - block / 2, block, block)
         }
       }
     }
