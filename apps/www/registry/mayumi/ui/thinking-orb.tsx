@@ -131,7 +131,9 @@ export interface ThinkingOrbProps {
     canvas.height = Math.round(size * dpr)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-    const cell = 8 // 7px 方块 + 1px 间隙
+    // 原片的格子很稀疏：直径方向只有 ~5 格，且约四成格子留空
+    const cell = size / 7 // 格距（含间隙）
+    const block = cell - 3 // 实际方块边长
     const center = size / 2
     const baseRadius = size * 0.42
     const start = performance.now()
@@ -148,22 +150,26 @@ export interface ThinkingOrbProps {
         for (let gx = -gridRadius; gx <= gridRadius; gx++) {
           const px = gx * cell
           const py = gy * cell
-          // 只保留球心距离在半径内的像素
+          // 只保留球心距离在半径内的格子
           if (Math.hypot(px, py) > radius) {
             continue
           }
           const nx = px / radius
           const ny = py / radius
+          const seedRaw = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453
+          const seed = seedRaw - Math.floor(seedRaw)
+          // 稀疏占位：只有约六成格子有像素，且随时间缓慢轮换
+          if (seed > 0.62) {
+            continue
+          }
           // 去相关的亮度闪烁：位置哈希 + 时间正弦
-          const seed = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453
-          const phase = seed - Math.floor(seed)
-          const twinkle = 0.55 + 0.45 * Math.sin(phase * 6.28318 + t * 2.4)
+          const twinkle = 0.55 + 0.45 * Math.sin(seed * 6.28318 + t * 2.4)
           const alpha = config.envelope(nx, ny, t) * twinkle * config.brightness
           if (alpha < 0.03) {
             continue
           }
           ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`
-          ctx.fillRect(center + px - 3, center + py - 3, 6, 6)
+          ctx.fillRect(center + px - block / 2, center + py - block / 2, block, block)
         }
       }
     }
