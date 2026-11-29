@@ -286,13 +286,15 @@ const win = getCurrentWindow()
   {
     slug: "thinking-orb",
     title: "Thinking Orb",
-    description: "Inception 风格的 AI 思考状态像素球：棋盘格像素闪烁成球，八种状态各有受光方向与运动节奏。",
+    description: "Inception 风格的 AI 思考状态像素球：经纬棋盘格贴在球面上，八种状态各有自己的运动与受光，切换时弹出过渡。",
     group: "重交互",
     demoOnly: true,
     sourcePath: "components/demos/thinking-orb-demo.tsx",
     notes: [
-      "ThinkingOrb 接收 state（thinking/searching/exploring/deciding/generating/extracting/accelerating/defining）与 size。",
-      "Canvas 2D 绘制，亮度 = 状态受光包络 × 去相关闪烁 × 整体亮度；reduced-motion 下为静态球。",
+      "ThinkingOrb 接收 state（thinking/searching/exploring/deciding/generating/extracting/accelerating/defining）与 size；切换 state 时新球从 60% 弹出放大。",
+      "Canvas 2D 正交投影球面棋盘格，格子大小随受光变化（右亮左暗）；各状态分别是闪烁、亮点游走、自转、往复摆动、纵向翻滚、缩放脉冲、光带扫过与呼吸。",
+      "ThinkingLoader 默认自动轮播，传入 state 则受控；标签先从左向右擦除，再随新球带模糊上移擦入。reduced-motion 下为静态球与淡入标签。",
+      "Demo 中点选下方任一状态可锁定上方大球，再点一次恢复轮播。",
     ],
   },
   {
