@@ -61,7 +61,7 @@ function GroupedListItem({
         ) : null}
       </span>
       {value ? (
-        <span className="shrink-0 text-ui text-fg-secondary">{value}</span>
+        <span className="shrink-0 text-ui text-fg-secondary tabular-nums">{value}</span>
       ) : null}
       {chevron ? (
         <ChevronRight

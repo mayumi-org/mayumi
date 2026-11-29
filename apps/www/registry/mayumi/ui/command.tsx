@@ -5,6 +5,7 @@ import { Search } from "lucide-react"
 
 import { cn } from "@/registry/mayumi/lib/utils"
 import { Dialog, DialogContent, DialogTitle } from "@/registry/mayumi/ui/dialog"
+import { ScrollArea } from "./scroll-area"
 
 function Command({
   className,
@@ -53,11 +54,12 @@ function CommandList({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
   return (
-    <CommandPrimitive.List
-      {...props}
-      data-slot="command-list"
-      className={cn("max-h-80 overflow-y-auto overscroll-contain p-1", className)}
-    />
+    <ScrollArea
+      className={cn("max-h-80", className)}
+      viewportProps={{ className: "max-h-[inherit]" }}
+    >
+      <CommandPrimitive.List {...props} data-slot="command-list" className="p-1" />
+    </ScrollArea>
   )
 }
 
@@ -99,7 +101,7 @@ function CommandItem({
       {...props}
       data-slot="command-item"
       className={cn(
-        "flex h-9 cursor-default items-center gap-2 rounded-icon px-2 text-ui leading-tight text-fg outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-surface-raised [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-fg-secondary",
+        "flex min-h-9 cursor-default items-center gap-2 rounded-icon px-2 py-1.5 text-ui leading-tight text-fg outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-surface-raised [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-fg-secondary",
         className
       )}
     />

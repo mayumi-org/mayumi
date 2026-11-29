@@ -42,7 +42,7 @@ function stamp(x: number, y: number): Mark {
 }
 
 const buttonVariants = cva(
-  "inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap text-ui font-medium outline-none transition-[background-color,border-color,color,scale,filter,transform,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-accent/60 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap text-ui font-medium outline-none transition-[background-color,border-color,color,transform] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-accent/60 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -56,7 +56,7 @@ const buttonVariants = cva(
         danger: "bg-danger text-accent-fg hover:bg-danger/90",
         // 厚度 --tactile-depth 按尺寸给；按下时整颗沉下同样距离，侧壁和交接亮线一起消失。
         tactile:
-          "relative isolate mb-(--tactile-depth) overflow-hidden rounded-card bg-[image:var(--tactile-face)] font-semibold text-accent-fg shadow-[inset_0_0_0_1px_var(--tactile-rim),inset_0_1px_0_0_rgba(255,255,255,0.3),inset_0_-2px_0_0_var(--tactile-bevel),0_var(--tactile-depth)_0_0_var(--tactile-wall),0_calc(var(--tactile-depth)+6px)_18px_-8px_var(--tactile-ground)] motion-safe:active:translate-y-(--tactile-depth) motion-safe:active:shadow-[inset_0_0_0_1px_var(--tactile-rim),inset_0_1px_0_0_rgba(255,255,255,0.18),inset_0_0_0_0_transparent,0_0_0_0_transparent,0_2px_6px_-4px_var(--tactile-ground)] motion-reduce:active:brightness-95",
+          "relative isolate mb-(--tactile-depth) overflow-hidden rounded-card bg-[image:var(--tactile-face)] font-semibold text-accent-fg transition-[background-color,border-color,color,transform,filter,box-shadow] shadow-[inset_0_0_0_1px_var(--tactile-rim),inset_0_1px_0_0_rgba(255,255,255,0.3),inset_0_-2px_0_0_var(--tactile-bevel),0_var(--tactile-depth)_0_0_var(--tactile-wall),0_calc(var(--tactile-depth)+6px)_18px_-8px_var(--tactile-ground)] motion-safe:active:translate-y-(--tactile-depth) motion-safe:active:shadow-[inset_0_0_0_1px_var(--tactile-rim),inset_0_1px_0_0_rgba(255,255,255,0.18),inset_0_0_0_0_transparent,0_0_0_0_transparent,0_2px_6px_-4px_var(--tactile-ground)] motion-reduce:active:brightness-95",
       },
       size: {
         sm: "",

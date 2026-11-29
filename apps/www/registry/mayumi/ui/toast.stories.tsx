@@ -16,6 +16,20 @@ export const Default: StoryObj<typeof Toaster> = {
       >
         带描述
       </Button>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toast("New digest ready to generate", {
+            duration: Infinity,
+            description:
+              "19 articles collected today. Generate a digest to catch up.",
+            cancel: { label: "Later", onClick: () => {} },
+            action: { label: "Generate", onClick: () => {} },
+          })
+        }
+      >
+        带上下按钮
+      </Button>
     </div>
   ),
 }

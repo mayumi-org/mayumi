@@ -15,6 +15,9 @@ import { NumberStepperDemo } from "@/components/demos/number-stepper-demo"
 import { LineChartDemo } from "@/components/demos/line-chart-demo"
 import { VoicePlayerDemo } from "@/components/demos/voice-player-demo"
 import { AISheetFillDemo } from "@/components/demos/ai-sheet-fill-demo"
+import { VoiceInputDemo } from "@/components/demos/voice-input-demo"
+import { ClickRippleDemo } from "@/components/demos/click-ripple-demo"
+import { ThinkingOrbDemo } from "@/components/demos/thinking-orb-demo"
 import { SelectDemo } from "@/components/demos/select-demo"
 import { SegmentedControlDemo } from "@/components/demos/segmented-control-demo"
 import { DropdownMenuDemo } from "@/components/demos/dropdown-menu-demo"
@@ -82,6 +85,9 @@ const demos: Record<string, ComponentType> = {
   "line-chart": LineChartDemo,
   "voice-player": VoicePlayerDemo,
   "ai-sheet-fill": AISheetFillDemo,
+  "voice-input": VoiceInputDemo,
+  "click-ripple": ClickRippleDemo,
+  "thinking-orb": ThinkingOrbDemo,
   select: SelectDemo,
   "segmented-control": SegmentedControlDemo,
   avatar: AvatarDemo,
