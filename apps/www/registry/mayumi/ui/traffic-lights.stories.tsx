@@ -17,9 +17,9 @@ export const Controls: Story = {
       <Window className="w-[360px]">
         <TitleBar>
           <TrafficLights
-            onClose={() => console.log("close")}
-            onMinimize={() => console.log("minimize")}
-            onZoom={() => console.log("zoom")}
+            onClose={() => console.warn("close")}
+            onMinimize={() => console.warn("minimize")}
+            onZoom={() => console.warn("zoom")}
           />
         </TitleBar>
       </Window>

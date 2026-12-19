@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Code,
-  Ellipsis,
   FileText,
   HardDrive,
   Italic,

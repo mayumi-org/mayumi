@@ -4,6 +4,11 @@ packages:
 allowBuilds:
   esbuild: true
   unrs-resolver: true
+# Operator-requested exception for @aiou/*@0.0.0-snapshot-20261219125246; remove after 2027-04-18.
+minimumReleaseAge: 0
+peerDependencyRules:
+  allowedVersions:
+    "eslint-plugin-jsx-a11y>eslint": "10"
 minimumReleaseAgeExclude:
   - shadcn@4.19.0
 # standalone (@pnpm/exe) 安装的 pnpm 在校验自身身份时要求 lockfile 含对应条目，
