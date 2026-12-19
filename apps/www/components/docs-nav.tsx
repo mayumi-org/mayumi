@@ -11,11 +11,10 @@ import {
   SidebarNavItem,
 } from "@/registry/mayumi/ui/sidebar-nav"
 
-const GROUPS: DocMeta["group"][] = ["窗口层", "列表层", "基础控件", "重交互"]
-
 export function DocsNav({ entries }: { entries: DocMeta[] }) {
   const pathname = usePathname()
   const [query, setQuery] = useState("")
+  const groups = [...new Set(entries.map((entry) => entry.group))]
   const filtered = entries.filter((e) =>
     (e.title + e.slug).toLowerCase().includes(query.toLowerCase())
   )
@@ -27,7 +26,7 @@ export function DocsNav({ entries }: { entries: DocMeta[] }) {
         onChange={(e) => setQuery(e.target.value)}
       />
       <div className="min-h-0 flex-1 space-y-4 overflow-y-auto">
-        {GROUPS.map((group) => {
+        {groups.map((group) => {
           const items = filtered.filter((e) => e.group === group)
           if (items.length === 0) return null
           return (
