@@ -64,27 +64,27 @@
         {
           "path": "registry/mayumi/ui/fingerprints/print-1.png",
           "type": "registry:file",
-          "target": "~/components/ui/fingerprints/print-1.png"
+          "target": "~/registry/mayumi/ui/fingerprints/print-1.png"
         },
         {
           "path": "registry/mayumi/ui/fingerprints/print-2.png",
           "type": "registry:file",
-          "target": "~/components/ui/fingerprints/print-2.png"
+          "target": "~/registry/mayumi/ui/fingerprints/print-2.png"
         },
         {
           "path": "registry/mayumi/ui/fingerprints/print-3.png",
           "type": "registry:file",
-          "target": "~/components/ui/fingerprints/print-3.png"
+          "target": "~/registry/mayumi/ui/fingerprints/print-3.png"
         },
         {
           "path": "registry/mayumi/ui/fingerprints/print-4.png",
           "type": "registry:file",
-          "target": "~/components/ui/fingerprints/print-4.png"
+          "target": "~/registry/mayumi/ui/fingerprints/print-4.png"
         },
         {
           "path": "registry/mayumi/ui/fingerprints/print-5.png",
           "type": "registry:file",
-          "target": "~/components/ui/fingerprints/print-5.png"
+          "target": "~/registry/mayumi/ui/fingerprints/print-5.png"
         }
       ]
     },
@@ -445,6 +445,10 @@
         {
           "path": "registry/mayumi/ui/voice-player.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/mayumi/ui/pixel-waveform.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -471,7 +475,8 @@
       "type": "registry:ui",
       "title": "SegmentedControl",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "https://mayumi.netlify.app/r/theme.json",
@@ -562,7 +567,8 @@
       "type": "registry:ui",
       "title": "Dialog",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "https://mayumi.netlify.app/r/theme.json",
@@ -760,6 +766,9 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [
         "https://mayumi.netlify.app/r/theme.json",
         "https://mayumi.netlify.app/r/utils.json"

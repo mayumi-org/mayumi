@@ -5,7 +5,7 @@ import { Search } from "lucide-react"
 
 import { cn } from "@/registry/mayumi/lib/utils"
 import { Dialog, DialogContent, DialogTitle } from "@/registry/mayumi/ui/dialog"
-import { ScrollArea } from "./scroll-area"
+import { ScrollArea } from "@/registry/mayumi/ui/scroll-area"
 
 function Command({
   className,

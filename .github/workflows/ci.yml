@@ -23,6 +23,9 @@ jobs:
       - run: pnpm --filter www lint
       - run: pnpm test
       - run: pnpm typecheck
+      - run: pnpm --filter www exec node scripts/check-registry.mjs
+      - run: pnpm --filter www exec node scripts/test-registry-consumer.mjs
+      - run: pnpm --filter storybook build
       - name: registry artifacts are fresh
         run: |
           pnpm --filter www exec shadcn build
