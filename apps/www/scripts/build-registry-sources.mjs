@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import fs from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
-const appRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
+const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const meta = fs.readFileSync(path.join(appRoot, "lib/docs-meta.ts"), "utf8")
 const matches = [...meta.matchAll(/slug: "([^"]+)"/g)]
 const entries = matches.map((match, index) => ({
