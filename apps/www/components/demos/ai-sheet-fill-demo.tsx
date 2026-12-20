@@ -4,7 +4,7 @@ import { Plus, Sparkle } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { cn } from "@/registry/mayumi/lib/utils"
-import { AIFill } from "@/registry/mayumi/ui/ai-fill"
+import { AIFill } from "./impl/ai-sheet-fill"
 
 /**
  * AI Sheet Fill —— 复刻 recent.design 的 AI 填表交互（作者 Noman），逐帧测量还原。

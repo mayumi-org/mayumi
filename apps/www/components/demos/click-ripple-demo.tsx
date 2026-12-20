@@ -1,6 +1,6 @@
 "use client"
 
-import { ClickRipple } from "@/registry/mayumi/ui/click-ripple"
+import { ClickRipple } from "./impl/click-ripple"
 
 export function ClickRippleDemo() {
   return (

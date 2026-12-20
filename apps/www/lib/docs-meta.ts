@@ -7,11 +7,9 @@ export type DocMeta = {
   wiring?: { label: string; code: string }[]
   /** 演示动画类条目：不在 registry 中，隐藏安装区 */
   demoOnly?: boolean
-  /** 自定义源码路径（相对 apps/www），默认 registry/mayumi/ui/<slug>.tsx */
-  sourcePath?: string
 }
 
-export const docsMeta: DocMeta[] = [
+export const docsMeta = [
   {
     slug: "window",
     title: "Window",
@@ -289,7 +287,6 @@ const win = getCurrentWindow()
     description: "Inception 风格的 AI 思考状态像素球：经纬棋盘格贴在球面上，八种状态各有自己的运动与受光，切换时弹出过渡。",
     group: "重交互",
     demoOnly: true,
-    sourcePath: "components/demos/thinking-orb-demo.tsx",
     notes: [
       "ThinkingOrb 接收 state（thinking/searching/exploring/deciding/generating/extracting/accelerating/defining）与 size；切换 state 时新球从 60% 弹出放大。",
       "Canvas 2D 正交投影球面棋盘格，格子大小随受光变化（右亮左暗）；各状态分别是闪烁、亮点游走、自转、往复摆动、纵向翻滚、缩放脉冲、光带扫过与呼吸。",
@@ -303,7 +300,6 @@ const win = getCurrentWindow()
     description: "点击波纹容器：彩虹光波从点击位置扩散淡出，支持多次点击叠加，可包裹任意内容。",
     group: "重交互",
     demoOnly: true,
-    sourcePath: "components/demos/click-ripple-demo.tsx",
     notes: [
       "在 pointerdown 时按点击坐标生成波纹，中心亮色环 + 模糊彩虹光晕，650ms 扩散淡出。",
       "duration 可调节波纹时长；prefers-reduced-motion 下不生成波纹。",
@@ -315,7 +311,6 @@ const win = getCurrentWindow()
     description: "语音输入卡：像素均衡器波形随聆听/思考/回答状态切换色相与振幅，含上浮粒子。",
     group: "重交互",
     demoOnly: true,
-    sourcePath: "components/demos/voice-input-demo.tsx",
     notes: [
       "像素波形为独立组件 PixelWaveform（Canvas 2D），接收 state（idle/listening/thinking/speaking）控制色相、振幅与带宽；可选 analyser（Web Audio AnalyserNode）接入真实麦克风采样。",
       "listening 状态中央活跃（高斯包络）并向上飘出粒子；thinking 收缩带宽并降低振幅。",
@@ -328,7 +323,6 @@ const win = getCurrentWindow()
     description: "AI 填表动画：光晕自底部涌起覆盖表格，数据行自下而上从模糊中显影，提示卡边缘流光滑边。",
     group: "重交互",
     demoOnly: true,
-    sourcePath: "components/demos/ai-sheet-fill-demo.tsx",
     notes: [
       "演示级动画，适用于营销页 / 新手引导等稀有场景，不是高频交互组件；数据与文案为示例。",
       "三层结构由相位机同步：表格内的光晕与行显影由 AIFill 容器（纯 CSS keyframes）驱动，卡片辉光为静态 conic 渐变。",
@@ -423,4 +417,6 @@ const win = getCurrentWindow()
       "Toaster 全应用只 mount 一次；toastOptions 传入时整体替换默认皮肤（非深合并）——自定义请从默认 classNames 复制修改。",
     ],
   },
-]
+] as const satisfies readonly DocMeta[]
+
+export type DocSlug = (typeof docsMeta)[number]["slug"]

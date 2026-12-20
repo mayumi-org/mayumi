@@ -1,9 +1,8 @@
-import { promises as fs } from "node:fs"
-import path from "node:path"
 import { notFound } from "next/navigation"
 
 import { CodeBlock } from "@/components/code-block"
 import { docs, getDoc } from "@/lib/docs"
+import { getDocSource } from "@/lib/docs-source"
 
 export const dynamicParams = false
 
@@ -19,10 +18,7 @@ export default async function ComponentPage({
   const { slug } = await params
   const doc = getDoc(slug)
   if (!doc) notFound()
-  const source = await fs.readFile(
-    path.join(process.cwd(), doc.sourcePath ?? path.join("registry/mayumi/ui", `${slug}.tsx`)),
-    "utf-8"
-  )
+  const source = await getDocSource(slug)
   return (
     <article className="space-y-8">
       <header>

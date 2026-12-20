@@ -29,6 +29,11 @@ jobs:
       - name: registry artifacts are fresh
         run: |
           pnpm --filter www exec shadcn build
-          git diff --exit-code apps/www/public/r
-          test -z "$(git status --porcelain apps/www/public/r)"
-      - run: pnpm --filter www build
+          pnpm --filter www exec node scripts/build-registry-sources.mjs
+          git diff --exit-code apps/www/public/r apps/www/lib/registry-sources.ts
+          test -z "$(git status --porcelain apps/www/public/r apps/www/lib/registry-sources.ts)"
+      - name: build and check route trace
+        run: |
+          set -o pipefail
+          pnpm --filter www build 2>&1 | tee /tmp/mayumi-www-build.log
+          pnpm --filter www exec node scripts/check-route-trace.mjs /tmp/mayumi-www-build.log

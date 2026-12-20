@@ -5,10 +5,11 @@ import ts from "typescript"
 import { describe, expect, it, vi } from "vitest"
 import { DocsNav } from "@/components/docs-nav"
 import { docsMeta, type DocMeta } from "@/lib/docs-meta"
+import { getDocSource } from "@/lib/docs-source"
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/components/button" }))
 
-function groupClosureErrors(entries: DocMeta[], renderedGroups: string[]) {
+function groupClosureErrors(entries: readonly DocMeta[], renderedGroups: string[]) {
   return [...new Set(entries.map((entry) => entry.group))]
     .filter((group) => !renderedGroups.includes(group))
     .map((group) => `missing rendered group: ${group}`)
@@ -80,6 +81,23 @@ describe("docs registry closure", () => {
     expect(groupClosureErrors([added], ["窗口层", "列表层", "基础控件", "重交互"])).toEqual([
       "missing rendered group: 数据展示",
     ])
+  })
+
+  it("reads registry source from the install payload", async () => {
+    for (const slug of ["voice-player", "line-chart"] as const) {
+      const payload = JSON.parse(readFileSync(path.resolve(process.cwd(), `public/r/${slug}.json`), "utf8"))
+      expect(await getDocSource(slug)).toBe(payload.files[0].content)
+    }
+  })
+
+  it("reads demo-only source from its real implementation", async () => {
+    for (const slug of ["thinking-orb", "click-ripple", "voice-input", "ai-sheet-fill"] as const) {
+      const expected = readFileSync(
+        path.resolve(process.cwd(), `components/demos/impl/${slug}.tsx`),
+        "utf8"
+      )
+      expect(await getDocSource(slug)).toBe(expected)
+    }
   })
 
   it("detects a stale demo key", () => {

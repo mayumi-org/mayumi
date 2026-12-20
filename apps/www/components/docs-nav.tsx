@@ -11,7 +11,7 @@ import {
   SidebarNavItem,
 } from "@/registry/mayumi/ui/sidebar-nav"
 
-export function DocsNav({ entries }: { entries: DocMeta[] }) {
+export function DocsNav({ entries }: { entries: readonly DocMeta[] }) {
   const pathname = usePathname()
   const [query, setQuery] = useState("")
   const groups = [...new Set(entries.map((entry) => entry.group))]
