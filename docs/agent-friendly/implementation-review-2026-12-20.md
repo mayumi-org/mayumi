@@ -28,7 +28,7 @@ One-off `shadcn add` experiments remain valid historical evidence for the packag
 
 ## Proposed follow-ups awaiting approval
 
-1. **High: VoicePlayer omits PixelWaveform source.** `apps/www/lib/docs-source.ts:20-26` returns only the first TSX payload file. Render every source-bearing payload file. First change `docs-closure.test.tsx` to require both VoicePlayer implementation files.
+1. **Fixed: VoicePlayer omitted PixelWaveform source.** `apps/www/lib/docs-source.ts` now returns every TSX payload file, and the page renders each file with its path. `docs-closure.test.tsx` requires the complete ordered file list, and the built VoicePlayer HTML contains both implementation files.
 2. **High: Relative imports bypass ownership boundaries.** `apps/www/eslint.config.mjs:29-64` restricts aliases only. Add resolver-aware path zones. First test equivalent alias and relative imports with ESLint `lintText`.
 3. **Medium: Route trace accepts malformed input.** `apps/www/scripts/check-route-trace.mjs:6-21` accepts string or empty `files` and a missing build log. Validate input shape and required arguments first.
 4. **Medium: Registry self-test misses branches.** `apps/www/scripts/check-registry.mjs:149-192` lacks module re-export and missing-file fixtures. Add those negative controls before changing the checker.

@@ -73,7 +73,14 @@ export default async function ComponentPage({
 
       <section className="space-y-2">
         <h2 className="text-ui font-semibold text-fg">源码</h2>
-        <CodeBlock code={source} />
+        {source.map((file) => (
+          <div key={file.path} className="space-y-2">
+            {source.length > 1 ? (
+              <h3 className="text-xs font-medium text-fg-secondary">{file.path}</h3>
+            ) : null}
+            <CodeBlock code={file.content} />
+          </div>
+        ))}
       </section>
     </article>
   )
