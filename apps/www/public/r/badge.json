@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "badge",
   "title": "Badge",
+  "dependencies": [
+    "class-variance-authority"
+  ],
   "registryDependencies": [
     "https://mayumi.netlify.app/r/theme.json",
     "https://mayumi.netlify.app/r/utils.json"

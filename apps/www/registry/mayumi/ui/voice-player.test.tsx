@@ -15,6 +15,7 @@ const canvasContext = {
   beginPath: vi.fn(),
   arc: vi.fn(),
   fill: vi.fn(),
+  fillRect: vi.fn(),
   fillStyle: "",
   shadowColor: "",
   shadowBlur: 0,
@@ -40,6 +41,7 @@ function installAudioContext() {
     connect: vi.fn(),
     disconnect: vi.fn(),
     getByteTimeDomainData: vi.fn((samples: Uint8Array) => samples.fill(160)),
+    getByteFrequencyData: vi.fn((samples: Uint8Array) => samples.fill(80)),
   }
   const source = { connect: vi.fn(), disconnect: vi.fn() }
   const context = {
@@ -186,6 +188,17 @@ describe("VoicePlayer", () => {
     await userEvent.click(screen.getByRole("button", { name: "播放" }))
     expect(await screen.findByRole("alert")).toHaveTextContent("无法播放这段音频")
     expect(screen.getByText("播放失败")).toBeInTheDocument()
+  })
+
+  it("renders PixelWaveform and changes its accessible state during playback", () => {
+    render(<VoicePlayer src="/voice.mp3" title="设计摘要" waveform="pixel" duration={12} />)
+    expect(screen.getByRole("img", { name: "voice waveform: idle" })).toBeInTheDocument()
+    expect(document.querySelector('[data-slot="voice-waveform"]')).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "播放" }))
+    fireEvent.play(audioElement())
+
+    expect(screen.getByRole("img", { name: "voice waveform: speaking" })).toBeInTheDocument()
   })
 
   it("formats durations safely", () => {

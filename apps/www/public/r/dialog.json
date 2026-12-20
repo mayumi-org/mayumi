@@ -3,7 +3,8 @@
   "name": "dialog",
   "title": "Dialog",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react",
+    "class-variance-authority"
   ],
   "registryDependencies": [
     "https://mayumi.netlify.app/r/theme.json",
