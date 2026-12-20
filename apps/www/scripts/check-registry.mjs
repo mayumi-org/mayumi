@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 import ts from "typescript"
 
 const SCRATCH = "/tmp/mayumi-registry-probes"
@@ -202,7 +203,7 @@ function selfTest() {
 if (process.argv.includes("--self-test")) {
   selfTest()
 } else {
-  const appRoot = path.resolve(process.argv[2] ?? "apps/www")
+  const appRoot = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), ".."))
   const issues = checkRegistry(appRoot)
   printIssues(appRoot, issues)
   if (issues.length > 0) process.exitCode = 1

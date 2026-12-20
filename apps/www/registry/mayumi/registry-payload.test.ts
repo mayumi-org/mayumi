@@ -17,7 +17,7 @@ describe("registry payload closure", () => {
   })
 
   it("has no source or payload closure issues", () => {
-    expect(() => execFileSync(process.execPath, [checker, appRoot])).not.toThrow()
+    expect(() => execFileSync(process.execPath, [checker])).not.toThrow()
   })
 
   it("ships PixelWaveform and resolves Button asset targets", () => {
