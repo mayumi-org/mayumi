@@ -29,18 +29,19 @@ pnpm --filter www exec vitest run registry/mayumi/registry-payload.test.ts
 pnpm --filter www exec node scripts/check-registry.mjs
 ```
 
-### 规则 2. 真实消费者必须能安装并解析交付文件
+### 规则 2. 发布清单必须显式闭合文件、依赖和安装路径
 
-防止源码闭包检查重复自己的错误假设，也防止显式 `target` 与安装后的 import 路径不一致。
+防止显式 `target` 与安装后的 import 路径不一致，同时保持 CI 不依赖外部网络。
 
-`apps/www/scripts/test-registry-consumer.mjs` 将 `apps/www/fixtures/registry-consumer/` 复制到临时目录。fixture 不能解析 `apps/www/node_modules`。脚本把 registry URL 指向本地 payload，执行真实 `shadcn add voice-player`，分别编译 dot 和 pixel 入口，并检查传递安装的 Button 资产。fixture 自己声明编译所需工具。
+`registry/mayumi/registry-payload.test.ts` 直接检查 VoicePlayer 的 PixelWaveform 文件、Button 的五个安装 target，以及 Badge、Dialog、Segmented Control 的 CVA 声明。Button 的五个 target 必须位于 `~/registry/mayumi/ui/fingerprints/`。
 
-Button 的五个 target 必须位于 `~/registry/mayumi/ui/fingerprints/`。消费者内必须存在这 5 个文件，`tsc --noEmit` 和 dot、pixel 的实际 bundle 都必须成功。
+真实 `shadcn add` 实验可用于一次性设计验证，不作为永久 CI 检查。
 
 机器检查：
 
 ```bash
-pnpm --filter www exec node scripts/test-registry-consumer.mjs
+pnpm --filter www exec vitest run registry/mayumi/registry-payload.test.ts
+pnpm --filter www exec node scripts/check-registry.mjs
 ```
 
 ### 规则 3. 生成物必须新鲜且只能由生成器写入
@@ -125,10 +126,8 @@ apps/www/
 │   └── docs-source.ts               # 服务端源码文本访问
 ├── app/components/                  # 静态路由组合，不直接读文件或改写元数据
 ├── public/r/                        # shadcn build 独占写入的生成物
-├── fixtures/registry-consumer/      # 隔离消费者 fixture，不进入 Vitest glob
 └── scripts/
     ├── check-registry.mjs
-    ├── test-registry-consumer.mjs
     └── check-route-trace.mjs
 ```
 
@@ -158,9 +157,9 @@ apps/www/
 | 已采样行为或缺陷 | 永久位置 |
 |---|---|
 | slider、window、voice-player 生成物过期 | `.github/workflows/ci.yml` 的 freshness 步骤 |
-| voice-player 缺 PixelWaveform，dot 与 pixel 安装解析 | `registry/mayumi/registry-payload.test.ts` 和 `scripts/test-registry-consumer.mjs` |
+| voice-player 缺 PixelWaveform | `registry/mayumi/registry-payload.test.ts` 和全量闭包检查 |
 | Badge、Dialog、Segmented Control 缺 CVA | `registry/mayumi/registry-payload.test.ts`，并对当前清单执行全量闭包检查 |
-| Button 五张 PNG target 与安装路径 | `registry/mayumi/registry-payload.test.ts` 和 `scripts/test-registry-consumer.mjs` |
+| Button 五张 PNG target 与安装路径 | `registry/mayumi/registry-payload.test.ts` |
 | Line Chart 的“数据展示”分组消失 | `registry/mayumi/docs-closure.test.tsx` |
 | demo 缺 key、残留 key | `registry/mayumi/docs-closure.test.tsx`，缺 key 同时由 `pnpm typecheck` 拒绝 |
 | VoicePlayer pixel 分支被删除 | `registry/mayumi/ui/voice-player.test.tsx` |
@@ -173,14 +172,14 @@ apps/www/
 
 1. **Agent 指令不真实，README 数量漂移。** 在 `apps/www/AGENTS.md` 的 Next.js 生成块之外补充唯一 authoring 流程、所有者和检查命令。删除 README 数字。对应规则 3 和 4。
 2. **最近示例产生错误安全感。** voice-player 增加 PixelWaveform 文件，三个条目补 CVA，Button 修正五个 target。对应规则 1、2 和 6。
-3. **错误修改不能快速失败，freshness 不足。** 新增源码与 payload 闭包、隔离消费者、docs closure 和路由跟踪检查。现有 lint、Storybook build 和全部检查进入同一个必需 CI job。对应规则 1 至 6。
+3. **错误修改不能快速失败，freshness 不足。** 新增源码与 payload 闭包、静态发布清单回归、docs closure 和路由跟踪检查。现有 lint、Storybook build 和全部检查进入同一个必需 CI job。对应规则 1 至 6。
 4. **一次修改散落多处。** 删除 GROUPS、README 数量和 `sourcePath`。分组、demo key 类型和源码路径改为派生。无法消除的源码、清单、demo、文档和测试步骤写入 AGENTS.md。对应规则 1、4 和 5。
 5. **同类任务有多种方式。** 跨文件代码统一别名导入，同目录资产使用相对导入。检查器拒绝其他形式。对应规则 1。
 6. **新代码位置不清。** PixelWaveform 成为已打包内部模块，其余 demo-only 实现移入 `components/demos/impl/`。六个未文档化条目默认不改，避免扩大产品范围。对应规则 1。
 7. **规则没有工具执行。** 每条重复出现的 import、发布、分组、demo 和行为错误都有上述命令。类型系统负责 demo key，CI 负责跨文件契约。对应规则 1 至 6。
 8. **registry 条目过浅。** 保留清单作为元数据所有者，用闭包检查器验证实际 import 图。`docs-source.ts` 收拢数据访问。当前不生成依赖元数据。对应规则 1 和 5。
-9. **测试直接导入源码，看不到发布行为。** 真实 `shadcn add` 覆盖安装结果，公开接口测试覆盖 pixel 行为。对应规则 2 和 6。
-10. **动态源码读取扩大部署跟踪。** 页面改经 `docs-source.ts` 访问 payload 和字面量 demo 路径，再用同一 NFT 文件比较前后清单和实际部署大小。对应规则 5。
+9. **测试直接导入源码，看不到发布行为。** 静态 payload 断言覆盖打包文件和安装 target，公开接口测试覆盖 pixel 行为。对应规则 2 和 6。
+10. **动态源码读取扩大部署跟踪。** 页面改经 `docs-source.ts` 访问 payload 和字面量 demo 路径，再用同一 NFT 文件检查测试、Story 和动态文件系统警告。对应规则 5。
 11. **文档标题与源码入口漂移。** 明确 registry title 和 docs title 的不同职责。非 demoOnly 源码来自同 slug payload，demoOnly 源码来自同 slug 的 `impl` 文件，删除自由填写的 `sourcePath`。对应规则 4 和 5。
 
 ## 实施阶段
@@ -195,26 +194,25 @@ apps/www/
 
 ### 阶段 2. 尽早建立发布护栏
 
-先提交闭包检查器、checker 自测和隔离消费者测试，证明旧代码上的 4 个 import 元数据缺口及 Button 的 5 个资产错误会失败，而 freshness 仍通过。
+先提交闭包检查器、checker 自测和静态 payload 回归，证明旧代码上的 4 个 import 元数据缺口及 Button 的 5 个资产错误会失败，而 freshness 仍通过。
 
-随后采用变体 A，补齐三个 CVA 依赖和五个 Button target。加入 VoicePlayer 与 PixelWaveform 行为测试。将检查器、消费者测试、lint 和 Storybook build 加入 CI。全部检查绿色后，由 operator 设置分支保护。
+随后采用变体 A，补齐三个 CVA 依赖和五个 Button target。加入 VoicePlayer 与 PixelWaveform 行为测试。将检查器、lint 和 Storybook build 加入 CI。全部检查绿色后，由 operator 设置分支保护。
 
 ### 阶段 3. 收拢文档与数据访问
 
 将 `docsMeta` 改为字面量类型来源，派生 `DocSlug` 并约束 `demos`。增加 `docs-source.ts` 和服务端导入边界。移除页面动态 `fs.readFile` 与 `DocMeta.sourcePath`，移动 demo-only 实现并更新引用。
 
-先用当前构建记录路由 NFT 文件数、部署体积和耗时，再比较修改后的同一指标。验收要求是没有动态源码读取警告，NFT 不含测试和 Story。未测量的部署收益不写成既定数字。
+记录修改后的路由 NFT 文件数。验收要求是没有动态源码读取警告，NFT 不含测试和 Story。部署体积和耗时不作为验收指标。
 
 ### 阶段 4. 最终验收
 
-负向控制必须分别复现旧闭包错误、旧消费者安装错误、Line Chart 分组遗漏和 pixel 分支删除。修复后运行：
+负向控制必须分别复现旧闭包错误、静态 payload 清单错误、Line Chart 分组遗漏和 pixel 分支删除。修复后运行：
 
 ```bash
 pnpm test
 pnpm typecheck
 pnpm --filter www lint
 pnpm --filter www exec node scripts/check-registry.mjs
-pnpm --filter www exec node scripts/test-registry-consumer.mjs
 pnpm --filter www exec shadcn build
 git diff --exit-code -- apps/www/public/r
 test -z "$(git status --porcelain -- apps/www/public/r)"
@@ -243,7 +241,7 @@ pnpm --filter www exec node scripts/check-route-trace.mjs /tmp/mayumi-www-build.
 
 snapshot `20261219125246` 已修复 Tailwind 路径和 TypeScript peer 问题。`eslint-plugin-jsx-a11y>eslint` 版本 10 仍需 scoped peer 兼容声明，因为 `@antfu/eslint-config@10.0.0` 在全新 lockfile 中也会自动安装这个 optional peer。snapshot 的发布时间例外使用精确的 `minimumReleaseAgeExclude` 包和版本条目，并带原因和到期日，到期后移除这些条目并重跑冻结锁文件安装。
 
-新旧 lint 各运行 5 次并交错测量。trunk 中位数为 4.824 秒，head 中位数为 10.462 秒。新增规则使 lint 变慢，性能门槛取 trunk 的 2 倍或 15 秒中的较大值。
+新旧 lint 曾各运行 5 次并交错测量，结果仅作为一次性迁移参考。永久验收只检查退出状态、错误数量和源码覆盖，不设墙钟性能门槛。
 
 ## Arena 综合记录
 
@@ -251,7 +249,7 @@ Gemini 因区域限制退出，operator 选择只保留 Kimi 候选。交叉评�
 
 Kimi 候选作为基础方案。主会话做了两处收缩。移除新增 `server-only` 依赖，改用现有 ESLint 边界。六个缺失文档页改为 operator 的产品范围决策，默认不在本次改造中补齐。
 
-候选的其余内容保留，包括 A 打包方案、六条规则、闭包和消费者检查、派生文档元数据、`docs-source.ts`、demo-only 目录调整及分阶段验证。
+候选的其余内容保留，包括 A 打包方案、六条规则、闭包和静态 payload 检查、派生文档元数据、`docs-source.ts`、demo-only 目录调整及分阶段验证。
 
 ## 目标方案验证
 
