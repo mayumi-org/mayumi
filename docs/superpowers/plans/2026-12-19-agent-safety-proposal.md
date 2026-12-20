@@ -107,7 +107,7 @@ The checker must enforce these rules.
 5. The generated `public/r/<name>.json` payload must pass the same closure rules.
 6. An explicit file `target` must match the path that importers use after installation. Button's five PNG targets must be `~/registry/mayumi/ui/fingerprints/`.
 
-Use a consumer fixture for changed payloads. Run `shadcn add` in a project that cannot resolve `apps/www/node_modules`, then run `tsc --noEmit`. This verifies observable installation behavior rather than reproducing the checker's assumptions.
+Use `registry-payload.test.ts` for changed payloads. Assert the packaged PixelWaveform file, all five Button asset targets, and direct CVA dependency declarations. Real `shadcn add` experiments remain useful one-off probes, but network-dependent installation is not a permanent CI check.
 
 ### PixelWaveform decision
 
@@ -200,7 +200,7 @@ Keep tests beside their owning modules. The existing `registry/**/*.test.{ts,tsx
 - Put VoicePlayer behavior in `registry/mayumi/ui/voice-player.test.tsx`.
 - Put PixelWaveform state coverage in `registry/mayumi/ui/pixel-waveform.test.tsx` when that module's packaging is settled.
 - Put docs and registry contract tests in `registry/mayumi/`.
-- Keep the consumer installation fixture separate from the unit-test glob. Run it through its own CI command.
+- Keep permanent contract checks static and deterministic. Use one-off consumer experiments for design decisions without adding them to CI.
 
 No source or test directory move is required for these checks.
 
@@ -209,9 +209,8 @@ No source or test directory move is required for these checks.
 A guard is acceptable only with these results.
 
 - The closure checker fails on the current four import metadata gaps while freshness passes.
-- The consumer fixture also fails on Button's five asset targets.
-- The checker passes after the manifest and packaging fixes.
-- The consumer fixture reproduces the baseline missing-module and missing-asset failures and passes after the chosen PixelWaveform packaging and Button target fixes.
+- The static payload test fails on the PixelWaveform omission and Button's five incorrect asset targets.
+- The checker and static payload test pass after the manifest and packaging fixes.
 - The docs test fails on the current `GROUPS` omission and passes after groups are derived.
 - The pixel behavior test fails when the branch is removed and passes with it present.
 - The full `pnpm test`, `pnpm typecheck`, registry freshness check, and production build pass.

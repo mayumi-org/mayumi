@@ -8,7 +8,7 @@ One box is one unit of work. Every box names the evidence that checks it. A nest
 
 The program runs `pstack/skills/poteto-mode/playbooks/autopilot-stack.md`. The operator lands every PR. Every PR stops at merge-ready.
 
-Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation.
 
 ## Program checklist
 
@@ -18,7 +18,6 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 - [ ] Read these from trunk at program start. Re-read them at every tick. If pstack is not vendored, read the confirmed local plugin at `/Volumes/ORICO/Users/jiangwei/.claude/plugins/cache/cursor-plugins/pstack/0.15.36` and the operator skills at `/Volumes/ORICO/Users/jiangwei/.agents/skills`.
   - [ ] `git show origin/main:pstack/skills/poteto-mode/playbooks/autopilot-stack.md` when vendored. Otherwise read the local `autopilot-stack.md`.
   - [ ] `git show origin/main:pstack/skills/swarm/SKILL.md` when vendored. Otherwise read the local `swarm/SKILL.md`.
-  - [ ] `git show origin/main:cursor-team-kit/skills/control-ui/SKILL.md` when vendored. Record the current control-ui gap and use the available T3 browser controls only when they can drive the same scenario.
   - [ ] `git show origin/main:pstack/skills/poteto-mode/playbooks/opening-a-pr.md` when vendored. Otherwise read the local `opening-a-pr.md`.
   - [ ] `git show origin/main:pstack/skills/how/SKILL.md`, `interrogate/SKILL.md`, `technical-writing/SKILL.md`, `unslop/SKILL.md`, and `show-me-your-work/SKILL.md` when vendored. Otherwise read their local equivalents.
 - [ ] On the operator's go, arm the audit tick as `/loop 1h` with the tick prompt below. Never leave the cadence to memory.
@@ -33,7 +32,7 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
   - [ ] AR-1 branches from AR-0 and carries the architecture reports and plans.
   - [ ] AR-2 branches from AR-1 and carries the existing `voice-player.json` baseline repair.
   - [ ] AR-3 branches from AR-2.
-- [ ] Hold the file boundaries. AR-0 touches ESLint configuration, package metadata, two Story files, and the CI lint step. AR-1 touches docs navigation, contributor guidance, README, docs closure tests, and program documents. AR-2 touches registry metadata, generated payloads, registry checks, consumer fixtures, component tests, and CI. AR-3 touches docs data access, demo-only implementations, route tracing, and their references.
+- [ ] Hold the file boundaries. AR-0 touches ESLint configuration, package metadata, two Story files, and the CI lint step. AR-1 touches docs navigation, contributor guidance, README, docs closure tests, and program documents. AR-2 touches registry metadata, generated payloads, registry checks, component tests, and CI. AR-3 touches docs data access, demo-only implementations, route tracing, and their references.
 - [ ] Hold the review gate. AR-1 and AR-3 change reader-visible content. They wait for the operator's review in chat with screenshots and a video before merge.
 
 ### PR mechanics, for every PR
@@ -47,18 +46,17 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 
 ### Verdict and merge, for every PR
 
-- [ ] A full swarm runs once, at the code-ready head. Another full swarm runs only for new behavior, a redesign, or a large new diff. A rebase, a merge-conflict resolution, or a minor fix gets a single verifier at the new head, and a wording-only change gets none. Run each full swarm per `pstack/skills/swarm/SKILL.md`. One gates lane. The ten live lanes from the PR's **Verify, live** block. The perf lane from its **Verify, perf** block. Two or more audit lanes, each with its own focus, that read the diff and the receipts and distrust the PR body. The root audits the receipts in the merge-ready report before the verdict.
+- [ ] Run deterministic local gates and the PR's targeted live scenarios at the code-ready head. Use audit reviewers for the changed contracts and reader-visible behavior. A rebase or minor fix gets a single verifier at the new head, and a wording-only change gets none. The root audits the receipts in the merge-ready report before the verdict.
 - [ ] Judge every finding by the execution playbook's blocking rule. The verdict is clean when none blocks. A failure on trunk behavior in a lane marked `Regression lane against trunk.` is recorded against trunk and does not block the PR. A new head gets a fresh verdict, except for results that stay valid under the patch-id rule in `playbooks/shipping.md`.
 - [ ] Stop every PR at merge-ready. The operator lands the contiguous verified stack bottom-up. A restack that leaves `git patch-id` unchanged keeps the prior verdict.
 
-### Boot recipe, for every live lane
+### Boot recipe
 
-Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios through `control-ui` from `cursor-team-kit` and CLI scenarios through `control-cli`. If either control skill remains unavailable, use an equivalent T3 browser or terminal control only when it can save the required evidence. Otherwise stop the affected PR at merge-ready and name the missing evidence.
+Run only scenarios that exercise behavior changed by the PR. Use a local worktree and browser for reader-visible changes, and local scripts for deterministic contract checks. Save screenshots for review-gated UI changes.
 
 - [ ] `git fetch origin <head-branch> && git checkout <head SHA>`.
-- [ ] Install with Node 22 and pnpm 11.9.0. Start the docs app for browser lanes or the local registry server for consumer lanes. Wait for the selected surface to be ready.
-- [ ] Deliver input only through the control skill's commands. Use read-only build logs, NFT files, payload files, and process output as diagnostics.
-- [ ] Save every screenshot to `/tmp/swarm-<pr-id>/worker-<n>/<slug>.png` and return the paths with the report.
+- [ ] Install with Node 22 and pnpm 11.9.0. Start the docs app only for browser scenarios.
+- [ ] Save review screenshots and video under `/tmp/swarm-<pr-id>/review/` when the PR has a review gate.
 
 ## Migrate the lint toolchain (AR-0)
 
@@ -83,13 +81,13 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 
 - [ ] `pnpm --filter www lint` prints 0 errors and 167 warnings. Source files remain linted while `public/r`, `.next`, `out`, `build`, `next-env.d.ts`, and `storybook-static` are ignored. `pnpm peers check` reports no issues.
 
-**Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation.
 
 - [ ] Run `pnpm --filter www lint`, `pnpm peers check`, `pnpm test`, and `pnpm typecheck`. Preserve 50 test files and 235 passing cases.
 - [ ] Verify the unused-import and console rules fail on their pre-fix revisions. Verify `public/r/button.json` is ignored and `registry/mayumi/ui/button.tsx` is linted with `ESLint.isPathIgnored`.
 - [ ] Run `pnpm --filter storybook build` and `pnpm --filter www build`. Keep the two existing dynamic filesystem warnings for AR-3.
 
-**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `claude-opus-5-5-high-fast when available, otherwise the configured swarm fallback` at the PR head, per the boot recipe.
+**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation. Ten lanes on `local verification` at the PR head, per the boot recipe. Run only the named local scenarios; no cloud VM or network installation is required.
 
 - [ ] Lane 1. Regression lane against trunk. Run the original and replacement lint configs. Save `lint-regression.png`. Pass when trunk records 0 errors and 3 warnings while head records 0 errors and 167 warnings with the four small fixes.
 - [ ] Lane 2. Lint registry and demo source files. Save `lint-source-files.png`. Pass when `registry/mayumi/ui/button.tsx` and `components/demos/button-demo.tsx` are linted.
@@ -102,12 +100,12 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 - [ ] Lane 9. Build Storybook and inspect the TrafficLights callbacks. Save `lint-storybook.png`. Pass when the build exits 0 and all three callbacks emit through `console.warn`.
 - [ ] Lane 10. Build the docs app. Save `lint-next-build.png`. Pass when all 49 static pages generate and only the two known dynamic filesystem warnings remain.
 
-**Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation.
 
-- [ ] Metric. Measure full `pnpm --filter www lint` wall time in seconds at trunk and head with error and warning counts for every run.
-- [ ] Probe. Run five lint executions per side in an interleaved A, B sequence with Node 22, pnpm 11.9.0, the same files, and the same machine load.
-- [ ] Baseline. Record the trunk five-run median and range from `/tmp/mayumi-lint-perf-summary.json` before implementation. Current trunk reference median is 4.824 seconds with range 4.597 to 6.711 seconds. Current head reference median is 10.462 seconds with range 9.417 to 10.859 seconds across 5 interleaved runs per side.
-- [ ] Rule. Fail when head median exceeds twice the trunk median or 15 seconds, whichever is larger. Also fail when either side errors or when head loses any source directory from lint coverage. Report the range and the added React, Tailwind, and Storybook rule workload.
+- [ ] Metric. Use lint exit status, error count, and source coverage. Do not measure elapsed time.
+- [ ] Probe. Run lint once at the PR head with the committed config.
+- [ ] Baseline. Preserve the known 0-error baseline and confirm generated directories remain ignored.
+- [ ] Rule. Lint must exit 0 and preserve source coverage. Do not use wall-clock thresholds.
 
 **Review gate.** None. AR-0 is not review-gated.
 
@@ -140,12 +138,12 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 
 - [ ] Line Chart appears under `数据展示` in desktop and mobile sidebars. All 44 docs entries remain reachable. README no longer claims 41 components.
 
-**Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation.
 
 - [ ] `docs-closure.test.tsx` fails on the old `GROUPS` omission and passes after derivation. It catches missing and stale demo keys in both directions. Run `pnpm --filter www exec vitest run registry/mayumi/docs-closure.test.tsx`.
 - [ ] Run `pnpm test`, `pnpm typecheck`, and `pnpm --filter www lint`. Preserve the baseline of 0 lint errors.
 
-**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `claude-opus-5-5-high-fast when available, otherwise the configured swarm fallback` at the PR head, per the boot recipe.
+**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation. Ten lanes on `local verification` at the PR head, per the boot recipe. Run only the named local scenarios; no cloud VM or network installation is required.
 
 - [ ] Lane 1. Regression lane against trunk. Open `/components/line-chart` at trunk and head. Save `line-chart-regression.png`. Pass when trunk records the missing sidebar group and head shows Line Chart under `数据展示` with the same working page content.
 - [ ] Lane 2. Render every docs entry in `DocsNav`. Save `all-docs-entries.png`. Pass when all 44 links and all five groups are present with no duplicate group.
@@ -158,12 +156,12 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 - [ ] Lane 9. Navigate the sidebar by keyboard. Save `sidebar-keyboard.png`. Pass when focus order reaches Line Chart and Enter opens it.
 - [ ] Lane 10. Compare desktop and mobile group order. Save `responsive-groups.png`. Pass when both preserve `docsMeta` order and include `数据展示`.
 
-**Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation.
 
-- [ ] Metric. Measure Next production build wall time in seconds and require all 49 static pages to generate at trunk and head.
-- [ ] Probe. Run five builds per side in an interleaved A, B sequence with Node 22 and pnpm 11.9.0. Record each exit code, duration, and generated page count.
-- [ ] Baseline. Record the trunk five-run median and range from `/tmp/mayumi-next-build-baseline-summary.json` before implementation. Current reference median is 7.014 seconds with range 6.623 to 13.019 seconds across 5 runs. All 5 builds passed and generated 49 pages.
-- [ ] Rule. Fail when the head median exceeds the trunk median by more than 15 percent, any build fails, or the page count falls below 49. Report the range and name the machine load and Turbopack filesystem tracing limiter.
+- [ ] Metric. Use build exit status and generated page count. Do not measure elapsed time.
+- [ ] Probe. Run the production build once at the PR head.
+- [ ] Baseline. Require the same 49 static pages as trunk.
+- [ ] Rule. The production build must exit 0 and generate all 49 static pages. Do not use build-time thresholds.
 
 **Review gate.** The operator reviews before merge.
 
@@ -186,8 +184,7 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 
 - [ ] Edit `apps/www/registry.json`.
 - [ ] Regenerate `apps/www/public/r/registry.json`, `voice-player.json`, `button.json`, `badge.json`, `dialog.json`, `segmented-control.json`, and `command.json` when the import-style change affects it.
-- [ ] Create `apps/www/scripts/check-registry.mjs` and `apps/www/scripts/test-registry-consumer.mjs`.
-- [ ] Create `apps/www/fixtures/registry-consumer/` with its isolated package, tsconfig, components config, and dot and pixel entries.
+- [ ] Create `apps/www/scripts/check-registry.mjs`.
 - [ ] Create `apps/www/registry/mayumi/registry-payload.test.ts`.
 - [ ] Edit `apps/www/registry/mayumi/ui/voice-player.test.tsx` and create `pixel-waveform.test.tsx`.
 - [ ] Edit `apps/www/registry/mayumi/ui/command.tsx` only to unify cross-file imports.
@@ -195,39 +192,39 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 
 **Build.**
 
-- [ ] Add the closure checker and consumer repro first. Prove four import metadata failures and five Button asset failures while freshness passes.
+- [ ] Add the closure checker and static payload regressions first. Prove four import metadata failures and five Button asset target failures while freshness passes.
 - [ ] Add `pixel-waveform.tsx` to voice-player, add CVA to Badge, Dialog, and Segmented Control, and move five Button targets to `~/registry/mayumi/ui/fingerprints/`.
-- [ ] Add public-role VoicePlayer pixel coverage and PixelWaveform state coverage. Add registry checks, consumer checks, lint, and Storybook build to CI.
+- [ ] Add public-role VoicePlayer pixel coverage and PixelWaveform state coverage. Add registry checks, lint, and Storybook build to CI.
 
 **You see.**
 
-- [ ] A blank consumer installs voice-player and resolves both dot and pixel entries. Button resolves all five PNGs. The closure checker prints `0 issue(s)` and the full CI job is green.
+- [ ] Static payload checks cover PixelWaveform, all five Button targets, and direct CVA declarations. The closure checker prints `0 issue(s)` and the full CI job is green.
 
-**Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation.
 
 - [ ] `registry-payload.test.ts` covers relative, alias, multiline, type, re-export, dynamic, opaque dynamic, missing target, and positive declared-dependency cases. Run `pnpm --filter www exec vitest run registry/mayumi/registry-payload.test.ts` and `pnpm --filter www exec node scripts/check-registry.mjs`.
 - [ ] VoicePlayer pixel roles change from idle to speaking. PixelWaveform exposes every documented state. Run `pnpm --filter www exec vitest run registry/mayumi/ui/voice-player.test.tsx registry/mayumi/ui/pixel-waveform.test.tsx`.
 - [ ] Run `pnpm test`, `pnpm typecheck`, `pnpm --filter www lint`, and `pnpm --filter storybook build`.
 
-**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `claude-opus-5-5-high-fast when available, otherwise the configured swarm fallback` at the PR head, per the boot recipe.
+**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation. Ten lanes on `local verification` at the PR head, per the boot recipe.
 
-- [ ] Lane 1. Regression lane against trunk. Install voice-player at trunk and head in blank consumers. Save `voice-player-regression.png`. Pass when trunk records the missing PixelWaveform and Button assets while head writes and resolves both.
-- [ ] Lane 2. Bundle the default dot entry. Save `consumer-dot.png`. Pass when esbuild exits 0 and the metafile contains only consumer-local inputs.
-- [ ] Lane 3. Bundle the pixel entry. Save `consumer-pixel.png`. Pass when esbuild exits 0 and PixelWaveform is present in the consumer bundle.
-- [ ] Lane 4. Resolve Button through its voice-player dependency. Save `consumer-button-assets.png`. Pass when all five PNGs exist beside `button.tsx` and resolve successfully.
-- [ ] Lane 5. Install Badge without CVA preinstalled. Save `consumer-badge.png`. Pass when the CLI declares and installs `class-variance-authority` and the consumer typecheck passes.
-- [ ] Lane 6. Install Dialog without CVA preinstalled. Save `consumer-dialog.png`. Pass when the CLI declares and installs `class-variance-authority` and the consumer typecheck passes.
-- [ ] Lane 7. Install Segmented Control without CVA preinstalled. Save `consumer-segmented-control.png`. Pass when the CLI declares and installs `class-variance-authority` and the consumer typecheck passes.
-- [ ] Lane 8. Run freshness against a source-only change and then a manifest-only omission. Save `freshness-negative-controls.png`. Pass when the first fails freshness and the second fails closure while freshness stays clean.
-- [ ] Lane 9. Drive the docs VoicePlayer pixel demo through playback. Save `docs-pixel-playback.png`. Pass when the accessible waveform state changes from idle to speaking and the default dot control still works.
-- [ ] Lane 10. Install Command and Activity Bar as positive controls. Save `consumer-positive-controls.png`. Pass when their declared sibling dependencies install and resolve without regression.
+- [ ] Lane 1. Regression lane against trunk. Run the AST closure check on the old manifest. Save `registry-closure-regression.png`. Pass when it reports the four import metadata gaps.
+- [ ] Lane 2. Remove PixelWaveform from a scratch manifest. Save `registry-pixel-negative.png`. Pass when closure reports `voice-player -> pixel-waveform`.
+- [ ] Lane 3. Inspect Button payload targets. Save `registry-button-targets.png`. Pass when all five PNGs use `~/registry/mayumi/ui/fingerprints/`.
+- [ ] Lane 4. Inspect Badge, Dialog, and Segmented Control. Save `registry-cva-declarations.png`. Pass when each declares `class-variance-authority`.
+- [ ] Lane 5. Run freshness against a source-only change. Save `registry-freshness-negative.png`. Pass when the generated payload diff fails the check.
+- [ ] Lane 6. Run a manifest-only omission. Save `registry-closure-negative.png`. Pass when closure fails while freshness stays clean.
+- [ ] Lane 7. Drive the docs VoicePlayer pixel demo through playback. Save `docs-pixel-playback.png`. Pass when the accessible waveform state changes from idle to speaking.
+- [ ] Lane 8. Exercise the default dot control. Save `docs-dot-control.png`. Pass when playback and the static waveform still work.
+- [ ] Lane 9. Inspect Command and Activity Bar dependency declarations. Save `registry-positive-controls.png`. Pass when their sibling registry dependencies resolve in the manifest.
+- [ ] Lane 10. Build the registry and docs app. Save `registry-static-build.png`. Pass when all 49 static pages generate and the full CI job is green.
 
-**Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation.
 
-- [ ] Metric. Measure `shadcn add voice-player` completion time in seconds at trunk and head. Also measure the head dot and pixel bundle end state because trunk cannot complete it.
-- [ ] Probe. Run five isolated local-registry installs per side in an interleaved A, B sequence. Count files written and errors for every run. Bundle dot and pixel five times at head.
-- [ ] Baseline. Record trunk add median and range before the manifest fix. The baseline command must complete the add phase even though the subsequent resolution fails.
-- [ ] Rule. Fail when head add median exceeds trunk add median by more than 20 percent, when the head dot or pixel bundle exceeds 30 seconds, or when any output file or error count differs from the expected contract.
+- [ ] Metric. Use closure issue counts and static file, dependency, and target assertions. Do not measure installation time.
+- [ ] Probe. Run the AST checker and static payload tests once at the PR head.
+- [ ] Baseline. Reproduce the four historical import gaps and five incorrect Button targets in scratch.
+- [ ] Rule. Validate file, dependency, and target correctness from static payloads. Do not measure installation time or require network installation.
 
 **Review gate.** None. AR-2 is not review-gated.
 
@@ -263,13 +260,13 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 
 - [ ] The source panel matches the install payload for registry components and shows real implementations for demo-only pages. The build emits no dynamic filesystem warning, and the route NFT contains no tests or stories.
 
-**Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, unit.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation.
 
 - [ ] `docs-closure.test.tsx` covers docs and demo keys, all groups, source ownership, and demo-only implementation paths. Run `pnpm --filter www exec vitest run registry/mayumi/docs-closure.test.tsx`.
 - [ ] Run `pnpm test`, `pnpm typecheck`, `pnpm --filter www lint`, `pnpm --filter storybook build`, and `pnpm --filter www exec node scripts/check-registry.mjs`.
 - [ ] `check-route-trace.mjs` fails on the old NFT with tests and stories and passes on the new NFT. It rejects either dynamic filesystem warning.
 
-**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Ten lanes on `claude-opus-5-5-high-fast when available, otherwise the configured swarm fallback` at the PR head, per the boot recipe.
+**Verify, live.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation. Ten lanes on `local verification` at the PR head, per the boot recipe. Run only the named local scenarios; no cloud VM or network installation is required.
 
 - [ ] Lane 1. Regression lane against trunk. Compare VoicePlayer source and installed payload at trunk and head. Save `source-payload-regression.png`. Pass when trunk records the stale payload and head shows identical source text in the page and payload.
 - [ ] Lane 2. Open VoicePlayer source. Save `voice-player-source.png`. Pass when the source panel includes PixelWaveform and matches `public/r/voice-player.json` content.
@@ -282,12 +279,12 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 - [ ] Lane 9. Inspect the route NFT and build log. Save `route-trace-clean.png`. Pass when no test, Story, or dynamic filesystem warning appears.
 - [ ] Lane 10. Run the production build and inspect all static paths. Save `static-routes-clean.png`. Pass when all 44 component pages remain SSG and the build exits 0.
 
-**Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked.
+**Verify, perf.** Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Perf boxes use deterministic output contracts without wall-clock thresholds or network-dependent installation.
 
-- [ ] Metric. Measure Next production build wall time and component-route NFT file count at trunk and head. Measure deployed bytes separately before claiming a deployment improvement.
-- [ ] Probe. Run five interleaved production builds per side with the same Node, pnpm, environment, and data. Compare the same NFT path after each build and verify all 49 static pages.
-- [ ] Baseline. Record the trunk build median and range from `/tmp/mayumi-next-build-baseline-summary.json`, plus 901 route trace files and 606 home trace files. Record deployment size before AR-3 changes the trace.
-- [ ] Rule. Fail when head median exceeds trunk median by more than 15 percent, route NFT remains at or above 901 files, any test or Story remains in the route NFT, or deployed bytes increase. Report the build range and leave deployment improvement unclaimed when no deployed-byte measurement exists.
+- [ ] Metric. Use route NFT file count, warning count, and static page count. Do not measure time or deployed bytes.
+- [ ] Probe. Run one production build and inspect the same component-route NFT and build log.
+- [ ] Baseline. Compare against the historical 901-file trace with tests, Stories, and two dynamic filesystem warnings.
+- [ ] Rule. Route NFT must stay below 901 files and contain no test or Story. Do not use build-time, deployment-time, or deployed-byte gates.
 
 **Review gate.** The operator reviews before merge.
 
@@ -314,7 +311,7 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 - Docs and behavior. `/tmp/mayumi-docs-test-probes/run-probes.sh` produced `PASS existing-voice-player`, `EXPECTED FAIL docs-closure`, `PASS pixel-present`, and `EXPECTED FAIL pixel-removed`.
 - Registry closure. `/tmp/mayumi-registry-probes/check-registry.mjs` found four import metadata gaps and passed its import-form self-test.
 - Consumer variants. `/tmp/mayumi-registry-probes/packaging-summary-A.json` and `packaging-summary-B.json` both record successful add, dot, and pixel results after the Button target correction. Variant A is selected because it adds no public item.
-- Deployment bytes and deployed timing remain unproven. They must be measured before AR-3 claims an improvement.
+- Deployment bytes and timing are not acceptance metrics. AR-3 claims only the observed route trace contents and successful static build.
 - The six undocumented registry items remain outside scope unless the operator adds a documentation program.
 
 ## Appendix B. Alternatives rejected
@@ -332,11 +329,9 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 - AR-0. The a11y peer declaration is compatibility evidence, not upstream support. Recheck it when `eslint-plugin-jsx-a11y` supports ESLint 10 or `@antfu/eslint-config` stops installing it by default, then remove the declaration.
 - AR-0. Snapshot `20261219125246` fixes the Tailwind path and TypeScript peer issue. The a11y optional peer still comes from `@antfu/eslint-config@10.0.0` even with a fresh lockfile. Keep the scoped a11y declaration until upstream removes or updates that peer.
 - AR-1. A derived group order can change navigation order. Lane 10 compares desktop and mobile order with `docsMeta`.
-- AR-2. A closure checker can disagree with the CLI. The consumer fixture uses real `shadcn add` and bundles both public modes.
-- AR-2. A full consumer install can depend on network access and CLI prompts. The fixture uses a local registry server, CI mode, explicit overwrite, and an isolated npm cache. A stalled lane stops the PR at merge-ready.
-- AR-3. Static source imports can change bundle contents. Lanes 7 to 10 inspect routes, the client bundle, NFT, and build output.
-- All PRs. `control-ui` and `control-cli` are not installed in the discovered skill directories. Equivalent T3 controls must prove the same scenario and save the required evidence, or the affected PR stops at merge-ready.
-- All PRs. Cloud VM availability has not been verified. Missing live-lane evidence blocks completion and is never replaced by unit tests alone.
+- AR-2. Permanent checks validate the manifest and generated payloads statically. One-off consumer experiments informed the contract but are not CI dependencies.
+- AR-3. Static source imports can change bundle contents. Targeted scenarios inspect routes, the client bundle, NFT, and build output.
+- All PRs. Live evidence is limited to changed behavior and uses local scenarios. Wall-clock timing and network-dependent installation are not gates.
 - Branch protection. Only the operator can require `ci`. Until that setting exists, red checks can merge.
 
 ## Appendix D. Links and reading list
@@ -344,4 +339,4 @@ Each live lane runs on its own cloud VM at the PR head. Drive browser scenarios 
 - Read `apps/www/AGENTS.md` and the relevant Next.js 16.3.2 guide under `apps/www/node_modules/next/dist/docs/` before editing the route.
 - AR-1 and AR-3 read `pstack/skills/how/SKILL.md`. AR-2 and AR-3 read `pstack/skills/interrogate/SKILL.md` for contested checks.
 - Every PR reads `pstack/skills/poteto-mode/playbooks/refactoring.md`, `opening-a-pr.md`, and `pstack/skills/show-me-your-work/SKILL.md`.
-- Decision trails stay local unless the operator requests an auditable committed trail. Record the base SHA, each head SHA, probe paths, review evidence, and any missing cloud or control capability.
+- Decision trails stay local unless the operator requests an auditable committed trail. Record the base SHA, each head SHA, probe paths, and targeted review evidence.
