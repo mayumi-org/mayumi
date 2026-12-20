@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { VoiceInputDemo } from "@/components/demos/voice-input-demo"
+import { VoiceInputDemo } from "@/components/demos/impl/voice-input"
 import { PixelWaveform } from "./pixel-waveform"
 
 const meta: Meta = {

@@ -25,7 +25,7 @@
 ## 2. AIFill + AI Sheet Fill
 
 - **来源**：AI Spreadsheet Fill 视频（光晕涌起 → 表格填充）
-- **文件**：`registry/mayumi/ui/ai-fill.tsx`（通用容器）、`components/demos/ai-sheet-fill-demo.tsx`
+- **文件**：`components/demos/impl/ai-sheet-fill.tsx`（通用容器）、`components/demos/ai-sheet-fill-demo.tsx`
 - **API**：`trigger`（边沿触发）、`onCovered`（光晕遮住内容的隐形换数据时机，~300ms）、`onComplete`（~1.9s）、`stagger`
 - **流程**：Generate → 1.2s loading（spinner/Stop）→ 光晕自底部涌起覆盖 → 掩护下换数据 → 行自下而上 blur 显影 → Clear 复位
 - **审查要点**：
@@ -37,7 +37,7 @@
 ## 3. PixelWaveform + VoiceInput + VoicePlayer 变体
 
 - **来源**：Voice UI Library 视频（聆听/思考/回答的彩色像素均衡器）
-- **文件**：`registry/mayumi/ui/pixel-waveform.tsx`、`components/demos/voice-input-demo.tsx`、VoicePlayer 的 `waveform` prop
+- **文件**：`registry/mayumi/ui/pixel-waveform.tsx`、`components/demos/impl/voice-input.tsx`、VoicePlayer 的 `waveform` prop
 - **API**：`state`（idle/listening/thinking/speaking）、`analyser?`（Web Audio AnalyserNode，可选）、`height`
 - **结构**：4px 像素 + 1px 间隙按列堆叠；色相沿 x 轴彩虹分布并随状态漂移；列顶高光；高振幅列飘出粒子；listening 中央高斯活跃
 - **真实输入**：点 mic 请求麦克风权限，listening 期间列振幅来自实时频谱（前 1/3 频段），离开/卸载时停止音轨关闭 AudioContext；无权限回退合成波形
@@ -47,7 +47,7 @@
 ## 4. ClickRipple
 
 - **来源**：Spin to Reveal Reward 视频。注意：最终确认的方向是「点击波纹」，不是旋转揭示（SpinReveal 曾误建后已删除）
-- **文件**：`registry/mayumi/ui/click-ripple.tsx`
+- **文件**：`components/demos/impl/click-ripple.tsx`
 - **API**：`duration`（默认 650ms）、`children`（任意内容）
 - **行为**：pointerdown 时按点击坐标生成波纹——中心亮色细环 + 模糊彩虹光晕，扩散淡出；多次点击叠加
 - **审查要点**：仅 transform/opacity；reduced-motion 不生成
@@ -55,7 +55,7 @@
 ## 5. ThinkingOrb + ThinkingLoader（当前为 Claude 重写版）
 
 - **来源**：Inception AI Thinking States 视频（8 种思考状态像素球）
-- **文件**：`registry/mayumi/ui/thinking-orb.tsx`
+- **文件**：`components/demos/impl/thinking-orb.tsx`
 - **API**：`state`（八态）、`size`；Loader 增加 `interval`（默认 1400ms 每态）
 - **模型**：经向 14 格、纬向 7 格贴在真实球面上（正交投影）；格子为弧边四边形，越靠边缘越扁；受光侧大亮块、背光侧小灰点（半色调）
 - **各态运动**：thinking 慢速自转 + 随机明灭、searching 亮点游走、deciding 往复摆动、generating 纵向翻滚、extracting 缩放脉冲、accelerating 高速等；切换时从 60% 弹出

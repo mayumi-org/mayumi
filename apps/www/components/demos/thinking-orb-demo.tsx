@@ -8,7 +8,7 @@ import {
   THINKING_LOADER_STATES,
   THINKING_STATE_LABELS,
   type ThinkingState,
-} from "@/registry/mayumi/ui/thinking-orb"
+} from "./impl/thinking-orb"
 import { cn } from "@/registry/mayumi/lib/utils"
 
 export function ThinkingOrbDemo() {

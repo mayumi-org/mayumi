@@ -13,7 +13,7 @@ import { cn } from "@/registry/mayumi/lib/utils"
  * 移动端文档导航：顶部栏的菜单按钮 + 左侧滑出抽屉。
  * 常驻挂载、transform 驱动开关，避免挂载抖动；路由变化自动关闭。
  */
-export function MobileDocsNav({ entries }: { entries: DocMeta[] }) {
+export function MobileDocsNav({ entries }: { entries: readonly DocMeta[] }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 

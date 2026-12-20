@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: "./vitest.setup.ts",
-    include: ["registry/**/*.test.{ts,tsx}"],
+    include: ["registry/**/*.test.{ts,tsx}", "components/demos/impl/**/*.test.{ts,tsx}"],
   },
   resolve: { alias: { "@": path.resolve(import.meta.dirname, ".") } },
 })

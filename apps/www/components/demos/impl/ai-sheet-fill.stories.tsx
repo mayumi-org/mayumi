@@ -5,7 +5,7 @@ import { useState } from "react"
 import { cn } from "@/registry/mayumi/lib/utils"
 import { Button } from "@/registry/mayumi/ui/button"
 
-import { AIFill } from "./ai-fill"
+import { AIFill } from "./ai-sheet-fill"
 
 const meta: Meta<typeof AIFill> = {
   title: "ui/AIFill",

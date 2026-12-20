@@ -15,7 +15,7 @@ import { NumberStepperDemo } from "@/components/demos/number-stepper-demo"
 import { LineChartDemo } from "@/components/demos/line-chart-demo"
 import { VoicePlayerDemo } from "@/components/demos/voice-player-demo"
 import { AISheetFillDemo } from "@/components/demos/ai-sheet-fill-demo"
-import { VoiceInputDemo } from "@/components/demos/voice-input-demo"
+import { VoiceInputDemo } from "@/components/demos/impl/voice-input"
 import { ClickRippleDemo } from "@/components/demos/click-ripple-demo"
 import { ThinkingOrbDemo } from "@/components/demos/thinking-orb-demo"
 import { SelectDemo } from "@/components/demos/select-demo"
@@ -44,7 +44,7 @@ import { ListToolbarDemo } from "@/components/demos/list-toolbar-demo"
 import { ActivityBarDemo } from "@/components/demos/activity-bar-demo"
 import { BadgeDemo } from "@/components/demos/badge-demo"
 import { SeparatorDemo } from "@/components/demos/separator-demo"
-import { docsMeta, type DocMeta } from "@/lib/docs-meta"
+import { docsMeta, type DocMeta, type DocSlug } from "@/lib/docs-meta"
 
 export type { DocMeta }
 
@@ -54,7 +54,7 @@ export type DocEntry = DocMeta & { Demo: ComponentType }
 // 静态导入 —— 每个 Demo 自身及其依赖都会被打进导入方的模块图。客户端组件（如
 // command-menu.tsx）和跨路由共享的 layout 应改用 @/lib/docs-meta 里纯数据的
 // docsMeta，避免把全部 demo 一起塞进每个页面的 client bundle。
-const demos: Record<string, ComponentType> = {
+const demos: Record<DocSlug, ComponentType> = {
   window: WindowDemo,
   titlebar: TitlebarDemo,
   toolbar: ToolbarDemo,

@@ -25,5 +25,41 @@ export default await aiou(
       "test/prefer-lowercase-title": "off",
       "ts/consistent-type-definitions": "off",
     },
+  },
+  {
+    files: ["registry/mayumi/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/app/**", "@/components/**", "@/lib/docs", "@/lib/docs-source"],
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["registry/mayumi/**/*.test.{ts,tsx}", "registry/mayumi/**/*.stories.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": "off",
+    },
+  },
+  {
+    files: ["components/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/lib/docs", "@/lib/docs-source"],
+            },
+          ],
+        },
+      ],
+    },
   }
 )
