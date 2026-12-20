@@ -86,7 +86,13 @@ describe("docs registry closure", () => {
   it("reads registry source from the install payload", async () => {
     for (const slug of ["voice-player", "line-chart"] as const) {
       const payload = JSON.parse(readFileSync(path.resolve(process.cwd(), `public/r/${slug}.json`), "utf8"))
-      expect(await getDocSource(slug)).toBe(payload.files[0].content)
+      const expected = payload.files
+        .filter((file: { path: string }) => file.path.endsWith(".tsx"))
+        .map((file: { path: string; content: string }) => ({
+          path: file.path,
+          content: file.content,
+        }))
+      expect(await getDocSource(slug)).toEqual(expected)
     }
   })
 
@@ -96,7 +102,9 @@ describe("docs registry closure", () => {
         path.resolve(process.cwd(), `components/demos/impl/${slug}.tsx`),
         "utf8"
       )
-      expect(await getDocSource(slug)).toBe(expected)
+      expect(await getDocSource(slug)).toEqual([
+        { path: `components/demos/impl/${slug}.tsx`, content: expected },
+      ])
     }
   })
 
