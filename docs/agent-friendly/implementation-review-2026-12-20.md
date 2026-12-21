@@ -26,14 +26,14 @@ The merged AR-0 through AR-3 implementation passes its local gates, but the revi
 
 One-off `shadcn add` experiments remain valid historical evidence for the packaging decision. They are not permanent checks.
 
-## Proposed follow-ups awaiting approval
+## Follow-up fixes
 
 1. **Fixed: VoicePlayer omitted PixelWaveform source.** `apps/www/lib/docs-source.ts` now returns every TSX payload file, and the page renders each file with its path. `docs-closure.test.tsx` requires the complete ordered file list, and the built VoicePlayer HTML contains both implementation files.
 2. **Fixed: Relative imports bypassed ownership boundaries.** `apps/www/eslint.config.mjs` now rejects both aliases and equivalent relative paths for registry-to-application and components-to-server-docs imports. `import-boundaries.test.ts` covers nine restricted forms and four allowed controls with the real ESLint API.
-3. **Medium: Route trace accepts malformed input.** `apps/www/scripts/check-route-trace.mjs:6-21` accepts string or empty `files` and a missing build log. Validate input shape and required arguments first.
-4. **Medium: Registry self-test misses branches.** `apps/www/scripts/check-registry.mjs:149-192` lacks module re-export and missing-file fixtures. Add those negative controls before changing the checker.
-5. **Low: ReactDOM subpath false positive.** `apps/www/scripts/check-registry.mjs:123-127` checks implicit packages by full specifier. Compare the extracted package root and add a `react-dom/client` fixture.
-6. **Low: Ownership documentation is stale.** `apps/www/AGENTS.md:19` omits `components/demos/impl/` test and Story locations. Update the existing globs without adding another permanent check.
+3. **Fixed: Route trace accepted malformed input.** `apps/www/scripts/check-route-trace.mjs` now requires a build log and a nonempty string array for `files`. `route-trace.test.ts` covers clean input, contamination, dynamic warnings, malformed shapes, and missing arguments.
+4. **Fixed: Registry self-test missed branches.** `apps/www/scripts/check-registry.mjs` now covers module re-export and missing-file issues. Scratch mutations that disable either branch fail the strengthened self-test.
+5. **Fixed: ReactDOM subpath false positive.** The checker compares implicit packages by package root. `react-dom/client` passes while an undeclared non-React package subpath still fails.
+6. **Fixed: Ownership documentation was stale.** `apps/www/AGENTS.md` now includes `components/demos/impl/` test and Story locations, the import-boundary test, and the route-trace test.
 
 CommonJS and TypeScript import-equals support is deferred until the repository uses those module forms. External URL availability checks and wall-clock performance gates remain excluded.
 

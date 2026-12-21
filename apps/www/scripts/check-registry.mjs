@@ -122,7 +122,7 @@ function checkRegistry(appRoot) {
         }
         if (edge.specifier.startsWith("@/") || edge.specifier.startsWith("node:")) continue
         const dependency = packageName(edge.specifier)
-        if (!IMPLICIT_PACKAGES.has(edge.specifier) && !declaredPackages.has(dependency)) {
+        if (!IMPLICIT_PACKAGES.has(dependency) && !declaredPackages.has(dependency)) {
           issues.push({ kind: "missing-package-dependency", source: item.name, target: dependency, location })
         }
       }
@@ -156,10 +156,14 @@ function selfTest() {
       '} from "./multiline"',
       'import type { TypeOnly } from "./type-only"',
       'import { declared } from "./declared"',
+      'import { missing } from "./missing"',
       'import { cva } from "class-variance-authority"',
+      'import { createRoot } from "react-dom/client"',
+      'import { utility } from "some-package/subpath"',
       'const lazy = import("./dynamic")',
       "const opaque = import(dynamicName)",
-      "export { relative, aliased, multiline, declared, cva, lazy, opaque }",
+      'export { value } from "./re-export"',
+      "export { relative, aliased, multiline, declared, missing, cva, createRoot, utility, lazy, opaque }",
     ].join("\n"),
     "relative.tsx": "export const relative = true",
     "alias.tsx": "export const aliased = true",
@@ -167,6 +171,7 @@ function selfTest() {
     "type-only.tsx": "export type TypeOnly = boolean",
     "dynamic.tsx": "export default true",
     "declared.tsx": "export const declared = true",
+    "re-export.tsx": "export const value = true",
   }
   for (const [name, content] of Object.entries(files)) {
     const target = path.join(appRoot, "registry/mayumi/ui", name)
@@ -182,10 +187,13 @@ function selfTest() {
   fs.writeFileSync(path.join(appRoot, "registry.json"), JSON.stringify({ items }, null, 2))
   const actual = checkRegistry(appRoot).map((issue) => `${issue.kind}:${issue.target}`)
   const expected = [
+    "missing-file:./missing",
     "missing-package-dependency:class-variance-authority",
+    "missing-package-dependency:some-package",
     "missing-registry-dependency:alias",
     "missing-registry-dependency:dynamic",
     "missing-registry-dependency:multiline",
+    "missing-registry-dependency:re-export",
     "missing-registry-dependency:relative",
     "missing-registry-dependency:type-only",
     "opaque-dynamic:dynamicName",
@@ -197,7 +205,7 @@ function selfTest() {
     process.exitCode = 1
     return
   }
-  console.log("SELF-TEST PASS relative, alias, multiline, type, dynamic, opaque dynamic, package dependency, declared dependency control")
+  console.log("SELF-TEST PASS relative, alias, multiline, type, dynamic, re-export, missing file, opaque dynamic, package dependency, package subpath, React subpath, declared dependency control")
 }
 
 if (process.argv.includes("--self-test")) {
