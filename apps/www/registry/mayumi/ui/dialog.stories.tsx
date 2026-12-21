@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Button } from "./button"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Button } from './button'
 import {
   Dialog,
   DialogClose,
@@ -7,9 +7,9 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "./dialog"
+} from './dialog'
 
-const meta: Meta<typeof Dialog> = { title: "ui/Dialog", component: Dialog }
+const meta: Meta<typeof Dialog> = { title: 'ui/Dialog', component: Dialog }
 export default meta
 
 export const Default: StoryObj<typeof Dialog> = {

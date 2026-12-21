@@ -1,7 +1,7 @@
-import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible"
-import { ChevronRight } from "lucide-react"
+import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
+import { ChevronRight } from 'lucide-react'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 function CollapsibleSection({
   className,
@@ -11,7 +11,7 @@ function CollapsibleSection({
     <BaseCollapsible.Root
       {...props}
       data-slot="collapsible-section"
-      className={cn("flex flex-col", className)}
+      className={cn('flex flex-col', className)}
     />
   )
 }
@@ -27,8 +27,8 @@ function CollapsibleSectionTrigger({
       {...props}
       data-slot="collapsible-section-trigger"
       className={cn(
-        "group flex h-7 w-full items-center gap-1 rounded-control px-1 text-left text-xs leading-tight text-fg-tertiary outline-none transition-colors duration-150 ease-out select-none hover:text-fg-secondary focus-visible:ring-2 focus-visible:ring-accent/60",
-        className
+        'group flex h-7 w-full items-center gap-1 rounded-control px-1 text-left text-xs leading-tight text-fg-tertiary outline-none transition-colors duration-150 ease-out select-none hover:text-fg-secondary focus-visible:ring-2 focus-visible:ring-accent/60',
+        className,
       )}
     >
       <ChevronRight
@@ -53,8 +53,8 @@ function CollapsibleSectionPanel({
       {...props}
       data-slot="collapsible-section-panel"
       className={cn(
-        "h-(--collapsible-panel-height) overflow-hidden data-ending-style:h-0 data-starting-style:h-0 motion-safe:transition-[height] motion-safe:duration-200 motion-safe:ease-out",
-        className
+        'h-(--collapsible-panel-height) overflow-hidden data-ending-style:h-0 data-starting-style:h-0 motion-safe:transition-[height] motion-safe:duration-200 motion-safe:ease-out',
+        className,
       )}
     />
   )

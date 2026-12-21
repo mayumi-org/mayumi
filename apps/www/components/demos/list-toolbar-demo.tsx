@@ -1,14 +1,14 @@
-"use client"
+'use client'
 
-import { Ellipsis, Minus, Plus } from "lucide-react"
+import { Ellipsis, Minus, Plus } from 'lucide-react'
 
-import { GroupedList, GroupedListItem } from "@/registry/mayumi/ui/grouped-list"
+import { GroupedList, GroupedListItem } from '@/registry/mayumi/ui/grouped-list'
 import {
   ListToolbar,
   ListToolbarButton,
   ListToolbarSeparator,
   ListToolbarSpacer,
-} from "@/registry/mayumi/ui/list-toolbar"
+} from '@/registry/mayumi/ui/list-toolbar'
 
 export function ListToolbarDemo() {
   return (

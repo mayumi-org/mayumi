@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { AppWindow, Moon, Zap } from "lucide-react"
-import { GroupedList, GroupedListItem } from "./grouped-list"
-import { SidebarNavIcon } from "./sidebar-nav"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { AppWindow, Moon, Zap } from 'lucide-react'
+import { GroupedList, GroupedListItem } from './grouped-list'
+import { SidebarNavIcon } from './sidebar-nav'
 
 const meta: Meta<typeof GroupedList> = {
-  title: "ui/GroupedList",
+  title: 'ui/GroupedList',
   component: GroupedList,
 }
 export default meta
@@ -16,33 +16,33 @@ export const Settings: Story = {
     <div className="w-[480px] space-y-4 p-6">
       <GroupedList>
         <GroupedListItem
-          icon={
+          icon={(
             <SidebarNavIcon className="bg-traffic-minimize">
               <Moon aria-hidden="true" />
             </SidebarNavIcon>
-          }
+          )}
           label="专注模式"
           value="0"
           chevron
           onClick={() => {}}
         />
         <GroupedListItem
-          icon={
+          icon={(
             <SidebarNavIcon>
               <Zap aria-hidden="true" />
             </SidebarNavIcon>
-          }
+          )}
           label="自动化"
           value="10"
           chevron
           onClick={() => {}}
         />
         <GroupedListItem
-          icon={
+          icon={(
             <SidebarNavIcon className="bg-traffic-close">
               <AppWindow aria-hidden="true" />
             </SidebarNavIcon>
-          }
+          )}
           label="App 管理"
           value="2"
           chevron

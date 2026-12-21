@@ -1,6 +1,6 @@
-import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area"
+import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 type RawViewportProps = React.ComponentProps<typeof BaseScrollArea.Viewport> & {
   [key: `data-${string}`]: unknown
@@ -8,41 +8,41 @@ type RawViewportProps = React.ComponentProps<typeof BaseScrollArea.Viewport> & {
 
 export interface ScrollAreaProps
   extends React.ComponentProps<typeof BaseScrollArea.Root> {
-  orientation?: "vertical" | "horizontal" | "both"
+  orientation?: 'vertical' | 'horizontal' | 'both'
   hideScrollbar?: boolean
-  viewportRef?: RawViewportProps["ref"]
-  viewportProps?: Omit<RawViewportProps, "ref">
+  viewportRef?: RawViewportProps['ref']
+  viewportProps?: Omit<RawViewportProps, 'ref'>
 }
 
 function ScrollArea({
   className,
   children,
-  orientation = "vertical",
+  orientation = 'vertical',
   hideScrollbar = false,
   viewportRef,
   viewportProps,
   ...props
 }: ScrollAreaProps) {
-  const showVertical =
-    !hideScrollbar && (orientation === "vertical" || orientation === "both")
-  const showHorizontal =
-    !hideScrollbar && (orientation === "horizontal" || orientation === "both")
-  const { className: viewportClassName, ...restViewportProps } =
-    viewportProps ?? {}
+  const showVertical
+    = !hideScrollbar && (orientation === 'vertical' || orientation === 'both')
+  const showHorizontal
+    = !hideScrollbar && (orientation === 'horizontal' || orientation === 'both')
+  const { className: viewportClassName, ...restViewportProps }
+    = viewportProps ?? {}
 
   return (
     <BaseScrollArea.Root
       {...props}
       data-slot="scroll-area"
-      className={cn("relative overflow-hidden", className)}
+      className={cn('relative overflow-hidden', className)}
     >
       <BaseScrollArea.Viewport
         {...restViewportProps}
         ref={viewportRef}
         data-slot="scroll-area-viewport"
         className={cn(
-          "size-full overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-          viewportClassName
+          'size-full overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+          viewportClassName,
         )}
       >
         {children}

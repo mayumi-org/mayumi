@@ -1,10 +1,10 @@
-"use client"
+'use client'
 
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/registry/mayumi/ui/avatar"
+} from '@/registry/mayumi/ui/avatar'
 
 export function AvatarDemo() {
   return (

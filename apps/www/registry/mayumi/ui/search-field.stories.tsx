@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { SearchField } from "./search-field"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { SearchField } from './search-field'
 
 const meta: Meta<typeof SearchField> = {
-  title: "ui/SearchField",
+  title: 'ui/SearchField',
   component: SearchField,
 }
 export default meta

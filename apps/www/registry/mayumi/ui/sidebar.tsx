@@ -1,13 +1,13 @@
-"use client"
+'use client'
 
-import { type VariantProps, cva } from "class-variance-authority"
-import type { HTMLMotionProps } from "motion/react"
-import { motion, useReducedMotion } from "motion/react"
+import { type VariantProps, cva } from 'class-variance-authority'
+import type { HTMLMotionProps } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 
-import { springs } from "@/registry/mayumi/lib/motion"
-import { cn } from "@/registry/mayumi/lib/utils"
+import { springs } from '@/registry/mayumi/lib/motion'
+import { cn } from '@/registry/mayumi/lib/utils'
 
-const sidebarVariants = cva("flex shrink-0 flex-col overflow-hidden", {
+const sidebarVariants = cva('flex shrink-0 flex-col overflow-hidden', {
   variants: {
     /**
      * default：通栏贴边 + 右边框（Ventura 设置风格）
@@ -16,17 +16,17 @@ const sidebarVariants = cva("flex shrink-0 flex-col overflow-hidden", {
      */
     variant: {
       default:
-        "mayumi-vibrancy h-full border-r border-border data-collapsed:border-r-0",
+        'mayumi-vibrancy h-full border-r border-border data-collapsed:border-r-0',
       floating:
-        "mayumi-vibrancy m-2 h-auto self-stretch rounded-card border border-border shadow-[var(--shadow-raised)] data-collapsed:mx-0 data-collapsed:border-0 data-collapsed:shadow-none",
-      plain: "h-full bg-transparent",
+        'mayumi-vibrancy m-2 h-auto self-stretch rounded-card border border-border shadow-[var(--shadow-raised)] data-collapsed:mx-0 data-collapsed:border-0 data-collapsed:shadow-none',
+      plain: 'h-full bg-transparent',
     },
   },
-  defaultVariants: { variant: "default" },
+  defaultVariants: { variant: 'default' },
 })
 
-type SidebarProps = Omit<HTMLMotionProps<"aside">, "children"> &
-  VariantProps<typeof sidebarVariants> & {
+type SidebarProps = Omit<HTMLMotionProps<'aside'>, 'children'>
+  & VariantProps<typeof sidebarVariants> & {
     collapsed?: boolean
     width?: number
     children?: React.ReactNode
@@ -35,7 +35,7 @@ type SidebarProps = Omit<HTMLMotionProps<"aside">, "children"> &
 function Sidebar({
   collapsed = false,
   width = 240,
-  variant = "default",
+  variant = 'default',
   className,
   children,
   ...props
@@ -46,7 +46,7 @@ function Sidebar({
       {...props}
       data-slot="sidebar"
       data-collapsed={collapsed || undefined}
-      data-variant={variant ?? "default"}
+      data-variant={variant ?? 'default'}
       aria-hidden={collapsed || undefined}
       inert={collapsed || undefined}
       initial={false}
@@ -54,14 +54,23 @@ function Sidebar({
       // 收起先淡出再瞬时收宽，展开先瞬时展宽再淡入。
       animate={
         reduce
-          ? { width: collapsed ? 0 : width, opacity: collapsed ? 0 : 1 }
-          : { width: collapsed ? 0 : width, opacity: 1 }
+          ? {
+              width: collapsed ? 0 : width,
+              opacity: collapsed ? 0 : 1,
+            }
+          : {
+              width: collapsed ? 0 : width,
+              opacity: 1,
+            }
       }
       transition={
         reduce
           ? {
-              width: { duration: 0, delay: collapsed ? 0.15 : 0 },
-              opacity: { duration: 0.15, ease: "linear" },
+              width: {
+                duration: 0,
+                delay: collapsed ? 0.15 : 0,
+              },
+              opacity: { duration: 0.15, ease: 'linear' },
             }
           : springs.smooth
       }

@@ -1,13 +1,13 @@
-import { notFound } from "next/navigation"
+import { notFound } from 'next/navigation'
 
-import { CodeBlock } from "@/components/code-block"
-import { docs, getDoc } from "@/lib/docs"
-import { getDocSource } from "@/lib/docs-source"
+import { CodeBlock } from '@/components/code-block'
+import { docs, getDoc } from '@/lib/docs'
+import { getDocSource } from '@/lib/docs-source'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return docs.map((d) => ({ slug: d.slug }))
+  return docs.map(d => ({ slug: d.slug }))
 }
 
 export default async function ComponentPage({
@@ -17,7 +17,8 @@ export default async function ComponentPage({
 }) {
   const { slug } = await params
   const doc = getDoc(slug)
-  if (!doc) notFound()
+  if (!doc)
+    notFound()
   const source = await getDocSource(slug)
   return (
     <article className="space-y-8">
@@ -32,52 +33,62 @@ export default async function ComponentPage({
         <doc.Demo />
       </section>
 
-      {doc.demoOnly ? null : (
-        <section className="space-y-2">
-          <h2 className="text-ui font-semibold text-fg">安装</h2>
-          <CodeBlock
-            lang="bash"
-            code={`npx shadcn@latest add https://mayumi.netlify.app/r/${slug}.json`}
-          />
-          <p className="text-xs text-fg-tertiary">
-            在 components.json 配置 registries 后也可用{" "}
-            <code>{`npx shadcn add @mayumi/${slug}`}</code>（见首页快速开始）。
-          </p>
-        </section>
-      )}
+      {doc.demoOnly
+        ? null
+        : (
+            <section className="space-y-2">
+              <h2 className="text-ui font-semibold text-fg">安装</h2>
+              <CodeBlock
+                lang="bash"
+                code={`npx shadcn@latest add https://mayumi.netlify.app/r/${slug}.json`}
+              />
+              <p className="text-xs text-fg-tertiary">
+                在 components.json 配置 registries 后也可用
+                {' '}
+                <code>{`npx shadcn add @mayumi/${slug}`}</code>
+                （见首页快速开始）。
+              </p>
+            </section>
+          )}
 
-      {doc.notes?.length ? (
-        <section className="space-y-2">
-          <h2 className="text-ui font-semibold text-fg">注意事项</h2>
-          <ul className="list-disc space-y-1 pl-5 text-ui leading-relaxed text-fg-secondary">
-            {doc.notes.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      {doc.notes?.length
+        ? (
+            <section className="space-y-2">
+              <h2 className="text-ui font-semibold text-fg">注意事项</h2>
+              <ul className="list-disc space-y-1 pl-5 text-ui leading-relaxed text-fg-secondary">
+                {doc.notes.map(n => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        : null}
 
-      {doc.wiring?.length ? (
-        <section className="space-y-4">
-          <h2 className="text-ui font-semibold text-fg">接线示例</h2>
-          {doc.wiring.map((w) => (
-            <div key={w.label} className="space-y-2">
-              <h3 className="text-xs font-medium text-fg-secondary">
-                {w.label}
-              </h3>
-              <CodeBlock lang="tsx" code={w.code} />
-            </div>
-          ))}
-        </section>
-      ) : null}
+      {doc.wiring?.length
+        ? (
+            <section className="space-y-4">
+              <h2 className="text-ui font-semibold text-fg">接线示例</h2>
+              {doc.wiring.map(w => (
+                <div key={w.label} className="space-y-2">
+                  <h3 className="text-xs font-medium text-fg-secondary">
+                    {w.label}
+                  </h3>
+                  <CodeBlock lang="tsx" code={w.code} />
+                </div>
+              ))}
+            </section>
+          )
+        : null}
 
       <section className="space-y-2">
         <h2 className="text-ui font-semibold text-fg">源码</h2>
-        {source.map((file) => (
+        {source.map(file => (
           <div key={file.path} className="space-y-2">
-            {source.length > 1 ? (
-              <h3 className="text-xs font-medium text-fg-secondary">{file.path}</h3>
-            ) : null}
+            {source.length > 1
+              ? (
+                  <h3 className="text-xs font-medium text-fg-secondary">{file.path}</h3>
+                )
+              : null}
             <CodeBlock code={file.content} />
           </div>
         ))}

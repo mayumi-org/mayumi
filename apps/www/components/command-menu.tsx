@@ -1,9 +1,9 @@
-"use client"
+'use client'
 
-import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 
-import { docsMeta } from "@/lib/docs-meta"
+import { docsMeta } from '@/lib/docs-meta'
 import {
   CommandDialog,
   CommandEmpty,
@@ -11,7 +11,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/registry/mayumi/ui/command"
+} from '@/registry/mayumi/ui/command'
 
 export function CommandMenu() {
   const [open, setOpen] = useState(false)
@@ -19,13 +19,13 @@ export function CommandMenu() {
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
-        setOpen((o) => !o)
+        setOpen(o => !o)
       }
     }
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
   return (
@@ -34,7 +34,7 @@ export function CommandMenu() {
       <CommandList>
         <CommandEmpty>无结果</CommandEmpty>
         <CommandGroup heading="组件">
-          {docsMeta.map((d) => (
+          {docsMeta.map(d => (
             <CommandItem
               key={d.slug}
               value={`${d.title} ${d.slug}`}

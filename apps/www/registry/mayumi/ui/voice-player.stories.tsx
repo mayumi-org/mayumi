@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { VoicePlayer, VoiceWaveform } from "./voice-player"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { VoicePlayer, VoiceWaveform } from './voice-player'
 
 const meta: Meta<typeof VoicePlayer> = {
-  title: "ui/VoicePlayer",
+  title: 'ui/VoicePlayer',
   component: VoicePlayer,
 }
 export default meta
@@ -23,7 +23,16 @@ export const Default: StoryObj<typeof VoicePlayer> = {
 export const StaticWaveform: StoryObj = {
   render: () => (
     <div className="w-full max-w-lg rounded-card border border-border bg-surface p-6">
-      <VoiceWaveform levels={[0.08, 0.16, 0.4, 0.72, 0.38, 0.18, 0.08]} />
+      <VoiceWaveform levels={[
+        0.08,
+        0.16,
+        0.4,
+        0.72,
+        0.38,
+        0.18,
+        0.08,
+      ]}
+      />
     </div>
   ),
 }
@@ -33,7 +42,15 @@ export const ActiveWaveform: StoryObj = {
     <div className="w-full max-w-lg rounded-card border border-border bg-surface p-6">
       <VoiceWaveform
         active
-        levels={[0.08, 0.16, 0.4, 0.72, 0.38, 0.18, 0.08]}
+        levels={[
+          0.08,
+          0.16,
+          0.4,
+          0.72,
+          0.38,
+          0.18,
+          0.08,
+        ]}
       />
     </div>
   ),

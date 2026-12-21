@@ -1,6 +1,6 @@
-import { Separator as BaseSeparator } from "@base-ui/react/separator"
+import { Separator as BaseSeparator } from '@base-ui/react/separator'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 type SeparatorProps = React.ComponentProps<typeof BaseSeparator>
 
@@ -10,18 +10,18 @@ type SeparatorProps = React.ComponentProps<typeof BaseSeparator>
  */
 function Separator({
   className,
-  orientation = "horizontal",
+  orientation = 'horizontal',
   children,
   ...props
 }: SeparatorProps) {
   if (children != null) {
     return (
       <div
-        {...(props as React.ComponentProps<"div">)}
+        {...(props as React.ComponentProps<'div'>)}
         data-slot="separator"
         className={cn(
-          "flex w-full items-center gap-3 text-xs text-fg-tertiary",
-          className
+          'flex w-full items-center gap-3 text-xs text-fg-tertiary',
+          className,
         )}
       >
         <span aria-hidden="true" className="h-px flex-1 bg-border" />
@@ -37,9 +37,11 @@ function Separator({
       data-slot="separator"
       orientation={orientation}
       className={cn(
-        "shrink-0 bg-border",
-        orientation === "vertical" ? "w-px self-stretch" : "h-px w-full",
-        className
+        'shrink-0 bg-border',
+        orientation === 'vertical'
+          ? 'w-px self-stretch'
+          : 'h-px w-full',
+        className,
       )}
     />
   )

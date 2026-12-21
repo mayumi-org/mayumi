@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Slider } from "./slider"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Slider } from './slider'
 
-const meta: Meta<typeof Slider> = { title: "ui/Slider", component: Slider }
+const meta: Meta<typeof Slider> = { title: 'ui/Slider', component: Slider }
 export default meta
 
 export const Default: StoryObj<typeof Slider> = {

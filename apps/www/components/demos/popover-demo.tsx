@@ -1,12 +1,12 @@
-"use client"
+'use client'
 
-import { Button } from "@/registry/mayumi/ui/button"
+import { Button } from '@/registry/mayumi/ui/button'
 import {
   Popover,
   PopoverClose,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/mayumi/ui/popover"
+} from '@/registry/mayumi/ui/popover'
 
 export function PopoverDemo() {
   return (

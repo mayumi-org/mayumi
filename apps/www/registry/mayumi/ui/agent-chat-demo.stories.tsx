@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   ArrowUp,
   AtSign,
@@ -20,64 +20,69 @@ import {
   Plus,
   Search,
   SquarePen,
-} from "lucide-react"
-import { ActivityBar, ActivityBarItem, ActivityBarSpacer } from "./activity-bar"
-import { Avatar, AvatarFallback } from "./avatar"
-import { Badge } from "./badge"
-import { Button } from "./button"
+} from 'lucide-react'
+import { ActivityBar, ActivityBarItem, ActivityBarSpacer } from './activity-bar'
+import { Avatar, AvatarFallback } from './avatar'
+import { Badge } from './badge'
+import { Button } from './button'
 import {
   CollapsibleSection,
   CollapsibleSectionPanel,
   CollapsibleSectionTrigger,
-} from "./collapsible-section"
-import { ScrollArea } from "./scroll-area"
-import { Separator } from "./separator"
-import { Sidebar } from "./sidebar"
-import { SidebarNav, SidebarNavItem } from "./sidebar-nav"
-import { TitleBar } from "./titlebar"
-import { TrafficLights } from "./traffic-lights"
-import { Window } from "./window"
+} from './collapsible-section'
+import { ScrollArea } from './scroll-area'
+import { Separator } from './separator'
+import { Sidebar } from './sidebar'
+import { SidebarNav, SidebarNavItem } from './sidebar-nav'
+import { TitleBar } from './titlebar'
+import { TrafficLights } from './traffic-lights'
+import { Window } from './window'
 
-const meta: Meta = { title: "demo/AgentChat" }
+const meta: Meta = { title: 'demo/AgentChat' }
 export default meta
 
 const RAIL = [
-  { icon: House, label: "首页", active: true },
-  { icon: Library, label: "资料库" },
-  { icon: Clock, label: "历史" },
-  { icon: AtSign, label: "提及" },
-  { icon: Ellipsis, label: "更多" },
+  { icon: House, label: '首页', active: true },
+  { icon: Library, label: '资料库' },
+  { icon: Clock, label: '历史' },
+  { icon: AtSign, label: '提及' },
+  { icon: Ellipsis, label: '更多' },
 ]
 
 const PINNED = [
-  { title: "创建 make icon skill 路由", status: GitPullRequest },
-  { title: "确认分支是否已合并", status: GitMerge },
-  { title: "整理订阅管理" },
+  { title: '创建 make icon skill 路由', status: GitPullRequest },
+  { title: '确认分支是否已合并', status: GitMerge },
+  { title: '整理订阅管理' },
 ]
 
 const PROJECTS = [
   {
-    name: "supermario",
+    name: 'supermario',
     threads: [
-      { title: "拉取最新代码", status: GitPullRequest },
-      { title: "接入 claude-plugin", status: GitPullRequest },
-      { title: "按 DESIGN.md 重做 HTML 模板", status: GitPullRequest },
-      { title: "转成可预览 HTML" },
-    ],
-  },
-  { name: "ohmyc-plugins", threads: [{ title: "检查会话统计" }] },
-  {
-    name: "viberss",
-    threads: [
-      { title: "同步 macOS 构建分支", status: GitPullRequest },
-      { title: "生成 Linear 风格设计稿" },
+      { title: '拉取最新代码', status: GitPullRequest },
+      { title: '接入 claude-plugin', status: GitPullRequest },
+      { title: '按 DESIGN.md 重做 HTML 模板', status: GitPullRequest },
+      { title: '转成可预览 HTML' },
     ],
   },
   {
-    name: "claudeui",
+    name: 'ohmyc-plugins',
     threads: [
-      { title: "新增猫咪和蜘蛛侠页面", status: GitBranch },
-      { title: "整合 4 个 App 截图制作宣传图", status: GitPullRequest },
+      { title: '检查会话统计' },
+    ],
+  },
+  {
+    name: 'viberss',
+    threads: [
+      { title: '同步 macOS 构建分支', status: GitPullRequest },
+      { title: '生成 Linear 风格设计稿' },
+    ],
+  },
+  {
+    name: 'claudeui',
+    threads: [
+      { title: '新增猫咪和蜘蛛侠页面', status: GitBranch },
+      { title: '整合 4 个 App 截图制作宣传图', status: GitPullRequest },
     ],
   },
 ]
@@ -90,7 +95,7 @@ function ThreadItem({
   inset,
 }: {
   title: string
-  status?: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+  status?: React.ComponentType<{ 'className'?: string, 'aria-hidden'?: boolean }>
   active?: boolean
   inset?: boolean
 }) {
@@ -98,8 +103,10 @@ function ThreadItem({
     <SidebarNavItem
       variant="neutral"
       active={active}
-      className={inset ? "pl-7" : undefined}
-      trailing={Status ? <Status aria-hidden className="text-accent" /> : null}
+      className={inset ? 'pl-7' : undefined}
+      trailing={Status
+        ? <Status aria-hidden className="text-accent" />
+        : null}
     >
       <span className="min-w-0 truncate">{title}</span>
     </SidebarNavItem>
@@ -126,9 +133,11 @@ function UserBubble({
       <div className="rounded-card bg-accent px-3 py-2 text-ui leading-relaxed text-accent-fg">
         {children}
       </div>
-      {receipt ? (
-        <span className="text-xs text-fg-tertiary">{receipt}</span>
-      ) : null}
+      {receipt
+        ? (
+            <span className="text-xs text-fg-tertiary">{receipt}</span>
+          )
+        : null}
     </div>
   )
 }
@@ -137,7 +146,7 @@ function Attachment({ name }: { name: string }) {
   return (
     <button
       type="button"
-      className="flex items-center gap-2 self-start rounded-control border border-border bg-surface-2 px-2.5 py-1.5 text-ui text-fg outline-none transition-colors duration-150 ease-out hover:bg-surface-2-hover focus-visible:ring-2 focus-visible:ring-accent/60"
+      className="flex items-center gap-2 self-start rounded-control border border-border bg-surface-2 px-2.5 py-1.5 text-ui text-fg transition-colors duration-150 ease-out outline-none hover:bg-surface-2-hover focus-visible:ring-2 focus-visible:ring-accent/60"
     >
       <FileArchive aria-hidden="true" className="size-3.5 text-fg-secondary" />
       {name}
@@ -151,7 +160,7 @@ export const Conversation: StoryObj = {
       <Window className="h-[680px] w-[1080px] flex-col">
         <TitleBar className="h-10 gap-3">
           <TrafficLights />
-          <div className="app-region-no-drag flex items-center gap-0.5">
+          <div className="flex items-center gap-0.5 app-region-no-drag">
             <Button variant="ghost" size="icon-sm" aria-label="后退">
               <ChevronLeft aria-hidden="true" />
             </Button>
@@ -162,7 +171,7 @@ export const Conversation: StoryObj = {
               <PanelLeft aria-hidden="true" />
             </Button>
           </div>
-          <div className="app-region-no-drag ml-auto flex items-center gap-0.5">
+          <div className="ml-auto flex items-center gap-0.5 app-region-no-drag">
             <Button variant="ghost" size="icon-sm" aria-label="更多">
               <Ellipsis aria-hidden="true" />
             </Button>
@@ -177,9 +186,13 @@ export const Conversation: StoryObj = {
             {RAIL.map(({ icon: Icon, label, active }) => (
               <ActivityBarItem
                 key={label}
-                label={active ? `${label}，有新动态` : label}
+                label={active
+                  ? `${label}，有新动态`
+                  : label}
                 active={active}
-                badge={active ? <Badge /> : undefined}
+                badge={active
+                  ? <Badge />
+                  : undefined}
               >
                 <Icon aria-hidden="true" />
               </ActivityBarItem>
@@ -203,7 +216,7 @@ export const Conversation: StoryObj = {
             <div className="flex items-center justify-between px-1">
               <button
                 type="button"
-                className="flex items-center gap-1 rounded-icon px-1 py-1 text-ui font-semibold text-fg outline-none transition-colors duration-150 ease-out hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-accent/60"
+                className="flex items-center gap-1 rounded-icon p-1 text-ui font-semibold text-fg transition-colors duration-150 ease-out outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-accent/60"
               >
                 Codex
                 <ChevronDown aria-hidden="true" className="size-3 text-fg-tertiary" />
@@ -235,7 +248,7 @@ export const Conversation: StoryObj = {
               <div className="pt-4">
                 <p className="px-2 pb-1 text-xs text-fg-tertiary">置顶</p>
                 <SidebarNav aria-label="置顶">
-                  {PINNED.map((t) => (
+                  {PINNED.map(t => (
                     <ThreadItem key={t.title} {...t} />
                   ))}
                 </SidebarNav>
@@ -243,7 +256,7 @@ export const Conversation: StoryObj = {
 
               <div className="pt-4">
                 <p className="px-2 pb-1 text-xs text-fg-tertiary">项目</p>
-                {PROJECTS.map((project) => (
+                {PROJECTS.map(project => (
                   <CollapsibleSection key={project.name} defaultOpen>
                     <CollapsibleSectionTrigger className="px-2 text-ui text-fg-secondary">
                       <Folder aria-hidden="true" className="size-3.5" />
@@ -251,7 +264,7 @@ export const Conversation: StoryObj = {
                     </CollapsibleSectionTrigger>
                     <CollapsibleSectionPanel>
                       <SidebarNav aria-label={project.name}>
-                        {project.threads.map((t) => (
+                        {project.threads.map(t => (
                           <ThreadItem key={t.title} {...t} inset />
                         ))}
                       </SidebarNav>

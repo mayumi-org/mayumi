@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   AlertDialog,
   AlertDialogClose,
@@ -6,11 +6,11 @@ import {
   AlertDialogDescription,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "./alert-dialog"
-import { Button } from "./button"
+} from './alert-dialog'
+import { Button } from './button'
 
 const meta: Meta<typeof AlertDialog> = {
-  title: "ui/AlertDialog",
+  title: 'ui/AlertDialog',
   component: AlertDialog,
 }
 export default meta

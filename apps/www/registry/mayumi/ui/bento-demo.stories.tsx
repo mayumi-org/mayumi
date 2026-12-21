@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   AlignCenter,
   AlignLeft,
@@ -26,54 +26,54 @@ import {
   Wallet,
   X,
   Zap,
-} from "lucide-react"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
-import { useEffect, useState } from "react"
+} from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useEffect, useState } from 'react'
 
-import { springs } from "@/registry/mayumi/lib/motion"
-import { Avatar, AvatarFallback, AvatarImage } from "./avatar"
-import { Bento, BentoCell } from "./bento"
-import { Tabs, TabsList, TabsTab } from "./tabs"
+import { springs } from '@/registry/mayumi/lib/motion'
+import { Avatar, AvatarFallback, AvatarImage } from './avatar'
+import { Bento, BentoCell } from './bento'
+import { Tabs, TabsList, TabsTab } from './tabs'
 
-const meta: Meta = { title: "demo/Bento" }
+const meta: Meta = { title: 'demo/Bento' }
 export default meta
 
 const PEOPLE = [
-  { dept: "Finance", name: "Maximilian Thompson" },
-  { dept: "Product", name: "Emma Williams" },
-  { dept: "Sales", name: "Benjamin Scott" },
-  { dept: "People", name: "Zoe Mitchell" },
-  { dept: "Legal", name: "Samuel Reed" },
-  { dept: "Marketing", name: "Lily Turner" },
+  { dept: 'Finance', name: 'Maximilian Thompson' },
+  { dept: 'Product', name: 'Emma Williams' },
+  { dept: 'Sales', name: 'Benjamin Scott' },
+  { dept: 'People', name: 'Zoe Mitchell' },
+  { dept: 'Legal', name: 'Samuel Reed' },
+  { dept: 'Marketing', name: 'Lily Turner' },
 ]
 
 const FEATURES = [
   {
     icon: SquareDashed,
-    title: "Expand at your pace.",
-    body: "Start with one floor or exec group and expand. Every card moved to a phone is one less to clone or replace.",
+    title: 'Expand at your pace.',
+    body: 'Start with one floor or exec group and expand. Every card moved to a phone is one less to clone or replace.',
   },
   {
     icon: UserRoundCheck,
-    title: "Identity integrated.",
-    body: "Access follows the employee record — issued before day one, revoked as offboarding starts.",
+    title: 'Identity integrated.',
+    body: 'Access follows the employee record — issued before day one, revoked as offboarding starts.',
   },
   {
     icon: Wallet,
-    title: "Upgrade your keys.",
-    body: "Mobile is additive, not a rip-and-replace. Keep your access control system — move the keys to the phone.",
+    title: 'Upgrade your keys.',
+    body: 'Mobile is additive, not a rip-and-replace. Keep your access control system — move the keys to the phone.',
   },
   {
     icon: ScanFace,
-    title: "Biometrics on device.",
-    body: "Face ID unlocks the credential, so there's no biometric database to own, defend or manage.",
+    title: 'Biometrics on device.',
+    body: 'Face ID unlocks the credential, so there\'s no biometric database to own, defend or manage.',
   },
 ]
 
-const GLYPHS = "abcdefghjkmnpqrstuvwxyz23456789#%&*+<>/="
+const GLYPHS = 'abcdefghjkmnpqrstuvwxyz23456789#%&*+<>/='
 
 function randomCode(length: number) {
-  let out = ""
+  let out = ''
   for (let i = 0; i < length; i++) {
     out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
   }
@@ -94,7 +94,8 @@ function ScrambleText({
   const [text, setText] = useState(() => randomCode(length))
 
   useEffect(() => {
-    if (reduceMotion) return
+    if (reduceMotion)
+      return
     let id: ReturnType<typeof setInterval> | undefined
     // 各实例错开节拍，格子才不会同步闪
     const start = setTimeout(() => {
@@ -103,7 +104,8 @@ function ScrambleText({
     }, Math.random() * interval)
     return () => {
       clearTimeout(start)
-      if (id) clearInterval(id)
+      if (id)
+        clearInterval(id)
     }
   }, [length, interval, reduceMotion])
 
@@ -139,7 +141,7 @@ function BuildingArt({ className }: { className?: string }) {
   )
 }
 
-function IdBadge({ dept, name }: { dept: string; name: string }) {
+function IdBadge({ dept, name }: { dept: string, name: string }) {
   return (
     <div className="flex aspect-[8/5] w-full max-w-[240px] flex-col justify-between rounded-xl border border-white/15 bg-[linear-gradient(140deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04)_55%,rgba(255,255,255,0.09))] p-3 shadow-(--shadow-raised)">
       <div className="flex items-start justify-between text-white/80">
@@ -161,7 +163,7 @@ function CyclingBadge() {
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % PEOPLE.length), 2200)
+    const id = setInterval(() => setIndex(i => (i + 1) % PEOPLE.length), 2200)
     return () => clearInterval(id)
   }, [])
 
@@ -171,9 +173,13 @@ function CyclingBadge() {
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={person.name}
-        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
+        initial={reduceMotion
+          ? { opacity: 0 }
+          : { opacity: 0, y: 8, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+        exit={reduceMotion
+          ? { opacity: 0 }
+          : { opacity: 0, y: -8, scale: 0.98 }}
         transition={springs.snappy}
         className="flex w-full justify-center"
       >
@@ -183,9 +189,9 @@ function CyclingBadge() {
   )
 }
 
-function ScrambleCell({ length, className }: { length?: number; className?: string }) {
+function ScrambleCell({ length, className }: { length?: number, className?: string }) {
   return (
-    <BentoCell className={`flex items-center justify-center p-3 ${className ?? ""}`}>
+    <BentoCell className={`flex items-center justify-center p-3 ${className ?? ''}`}>
       <ScrambleText
         length={length}
         className="font-mono text-[11px] tracking-wider text-fg-tertiary/70"
@@ -194,9 +200,9 @@ function ScrambleCell({ length, className }: { length?: number; className?: stri
   )
 }
 
-function IconCell({ icon: Icon, className }: { icon: typeof Nfc; className?: string }) {
+function IconCell({ icon: Icon, className }: { icon: typeof Nfc, className?: string }) {
   return (
-    <BentoCell className={`flex items-center justify-center p-3 ${className ?? ""}`}>
+    <BentoCell className={`flex items-center justify-center p-3 ${className ?? ''}`}>
       <Icon aria-hidden="true" className="size-5 text-fg-tertiary" />
     </BentoCell>
   )
@@ -220,7 +226,7 @@ export const CorporateId: StoryObj = {
           </TabsList>
         </Tabs>
 
-        <Bento divided className="w-full grid-cols-4 auto-rows-[100px] rounded-2xl">
+        <Bento divided className="w-full auto-rows-[100px] grid-cols-4 rounded-2xl">
           <IconCell icon={SquareDashed} />
           <ScrambleCell length={12} />
           <ScrambleCell length={9} className="opacity-60" />
@@ -246,7 +252,8 @@ export const CorporateId: StoryObj = {
             <div key={title}>
               <Icon aria-hidden="true" className="size-4 text-fg-secondary" />
               <p className="mt-2 text-ui leading-relaxed">
-                <span className="font-semibold text-fg">{title}</span>{" "}
+                <span className="font-semibold text-fg">{title}</span>
+                {' '}
                 <span className="text-fg-secondary">{body}</span>
               </p>
             </div>
@@ -262,9 +269,9 @@ export const CorporateId: StoryObj = {
  * --------------------------------------------------------------------- */
 
 const INTEGRATIONS = [
-  { name: "Tatsua", time: "6:38 pm, 10 Oct 2025", avatar: "https://i.pravatar.cc/64?img=12" },
-  { name: "Mariana", time: "7:15 pm, 10 Oct 2025", avatar: "https://i.pravatar.cc/64?img=32" },
-  { name: "Hayato", time: "8:00 pm, 10 Oct 2025", avatar: "https://i.pravatar.cc/64?img=56" },
+  { name: 'Tatsua', time: '6:38 pm, 10 Oct 2025', avatar: 'https://i.pravatar.cc/64?img=12' },
+  { name: 'Mariana', time: '7:15 pm, 10 Oct 2025', avatar: 'https://i.pravatar.cc/64?img=32' },
+  { name: 'Hayato', time: '8:00 pm, 10 Oct 2025', avatar: 'https://i.pravatar.cc/64?img=56' },
 ]
 
 function IntegrationsTile() {
@@ -285,7 +292,7 @@ function IntegrationsTile() {
               Connect
             </button>
           </div>
-          {INTEGRATIONS.map((person) => (
+          {INTEGRATIONS.map(person => (
             <div
               key={person.name}
               className="flex items-center gap-2.5 border-t border-border py-2.5 first:border-t-0"
@@ -344,9 +351,9 @@ function InsightsTile() {
 }
 
 const SUPPORT_AVATARS = [
-  { src: "https://i.pravatar.cc/64?img=5", className: "top-6 right-16" },
-  { src: "https://i.pravatar.cc/64?img=15", className: "top-16 left-14" },
-  { src: "https://i.pravatar.cc/64?img=47", className: "top-24 right-8" },
+  { src: 'https://i.pravatar.cc/64?img=5', className: 'top-6 right-16' },
+  { src: 'https://i.pravatar.cc/64?img=15', className: 'top-16 left-14' },
+  { src: 'https://i.pravatar.cc/64?img=47', className: 'top-24 right-8' },
 ]
 
 function SupportTile() {
@@ -405,9 +412,24 @@ function GetPaidTile() {
 }
 
 const TEAM_ROWS = [
-  { name: "Pixa", members: "3 members", value: "60%", dot: "bg-[#f0abfc]" },
-  { name: "Rectang", members: "8 members", value: "30%", dot: "bg-[#bef264]" },
-  { name: "Loop", members: "4 members", value: "80%", dot: "bg-[#fdba74]" },
+  {
+    name: 'Pixa',
+    members: '3 members',
+    value: '60%',
+    dot: 'bg-[#f0abfc]',
+  },
+  {
+    name: 'Rectang',
+    members: '8 members',
+    value: '30%',
+    dot: 'bg-[#bef264]',
+  },
+  {
+    name: 'Loop',
+    members: '4 members',
+    value: '80%',
+    dot: 'bg-[#fdba74]',
+  },
 ]
 
 function TrackingTile() {
@@ -431,7 +453,7 @@ function TrackingTile() {
             </span>
           </div>
           <div className="space-y-2.5 px-4 py-3">
-            {TEAM_ROWS.map((row) => (
+            {TEAM_ROWS.map(row => (
               <div key={row.name} className="flex items-center gap-2.5">
                 <span
                   className={`flex size-6 items-center justify-center rounded-full text-[10px] font-semibold text-fg ${row.dot}`}
@@ -475,7 +497,7 @@ function TrackingTile() {
 }
 
 export const Fintech: StoryObj = {
-  globals: { theme: "light" },
+  globals: { theme: 'light' },
   render: () => (
     <div className="min-h-screen px-6 py-16">
       <Bento className="mx-auto max-w-5xl grid-cols-6 gap-4">
@@ -494,7 +516,7 @@ export const Fintech: StoryObj = {
  * 每块瓷砖底部是探出头来、被瓷砖下边裁掉的迷你 App 界面
  * --------------------------------------------------------------------- */
 
-function SuiteChip({ label, className }: { label: string; className: string }) {
+function SuiteChip({ label, className }: { label: string, className: string }) {
   return (
     <span
       className={`inline-flex h-6 items-center self-start rounded-full px-2.5 text-xs font-semibold ${className}`}
@@ -533,7 +555,7 @@ function MockSurface({
 }) {
   return (
     <div
-      className={`absolute rounded-t-xl border border-b-0 border-border bg-background shadow-(--shadow-raised) ${className ?? ""}`}
+      className={`absolute rounded-t-xl border border-b-0 border-border bg-background shadow-(--shadow-raised) ${className ?? ''}`}
     >
       {children}
     </div>
@@ -579,7 +601,7 @@ function CalendarMock() {
         </div>
         {/* 当前时刻红线 */}
         <div className="absolute top-[42%] right-0 left-6 border-t border-[#ef5350]">
-          <span className="absolute -top-[3px] -left-1 size-1.5 rounded-full bg-[#ef5350]" />
+          <span className="absolute top-[-3px] -left-1 size-1.5 rounded-full bg-[#ef5350]" />
         </div>
       </div>
     </MockSurface>
@@ -601,9 +623,9 @@ function DriveMock() {
             </div>
           </div>
           {[
-            { icon: Upload, label: "Upload" },
-            { icon: Search, label: "Search" },
-            { icon: Settings, label: "Settings" },
+            { icon: Upload, label: 'Upload' },
+            { icon: Search, label: 'Search' },
+            { icon: Settings, label: 'Settings' },
           ].map(({ icon: Icon, label }) => (
             <span key={label} className="flex items-center gap-2 rounded-md px-1.5 py-1 text-[11px] text-fg-secondary">
               <Icon aria-hidden="true" className="size-3" />
@@ -625,7 +647,7 @@ function DriveMock() {
             <span className="text-[10px] text-fg-tertiary">Sort by Name ⌄</span>
           </div>
           <div className="mt-2 grid grid-cols-3 gap-2">
-            {["Getting Started", "Project 02", "Project 03"].map((name) => (
+            {['Getting Started', 'Project 02', 'Project 03'].map(name => (
               <div key={name} className="rounded-lg border border-border p-1.5">
                 <div className="flex h-9 items-center justify-center rounded-md bg-fill">
                   <FileText aria-hidden="true" className="size-3.5 text-fg-tertiary" />
@@ -640,9 +662,9 @@ function DriveMock() {
       <div className="absolute top-2 right-6 w-40 rounded-xl border border-border bg-background p-1 shadow-(--shadow-overlay)">
         <p className="px-2 pt-1.5 pb-1 text-[10px] font-semibold text-fg">Import</p>
         {[
-          { icon: Upload, label: "Upload files" },
-          { icon: FileText, label: "Upload folder" },
-          { icon: HardDrive, label: "Google Drive" },
+          { icon: Upload, label: 'Upload files' },
+          { icon: FileText, label: 'Upload folder' },
+          { icon: HardDrive, label: 'Google Drive' },
         ].map(({ icon: Icon, label }) => (
           <span key={label} className="flex items-center gap-2 rounded-md px-2 py-1 text-[10px] text-fg-secondary">
             <Icon aria-hidden="true" className="size-3" />
@@ -655,11 +677,46 @@ function DriveMock() {
 }
 
 const MAIL_ROWS = [
-  { initial: "J", name: "Jones, me (5)", subject: "Startup seeking UI/UX Freelancer", color: "bg-[#ffcdd2]", checked: true, unread: true },
-  { initial: "R", name: "Ryan M.", subject: "New project help", color: "bg-[#b2dfdb]", checked: false, unread: false },
-  { initial: "M", name: "Max, me (3)", subject: "Team catchup", color: "bg-[#ffe0b2]", checked: true, unread: false },
-  { initial: "V", name: "me, Viktoria (4)", subject: "04/01/2024", color: "bg-[#b2ebf2]", checked: true, unread: true },
-  { initial: "B", name: "Ben Huffman", subject: "Our commitment to commission-free", color: "bg-[#f8bbd0]", checked: false, unread: true },
+  {
+    initial: 'J',
+    name: 'Jones, me (5)',
+    subject: 'Startup seeking UI/UX Freelancer',
+    color: 'bg-[#ffcdd2]',
+    checked: true,
+    unread: true,
+  },
+  {
+    initial: 'R',
+    name: 'Ryan M.',
+    subject: 'New project help',
+    color: 'bg-[#b2dfdb]',
+    checked: false,
+    unread: false,
+  },
+  {
+    initial: 'M',
+    name: 'Max, me (3)',
+    subject: 'Team catchup',
+    color: 'bg-[#ffe0b2]',
+    checked: true,
+    unread: false,
+  },
+  {
+    initial: 'V',
+    name: 'me, Viktoria (4)',
+    subject: '04/01/2024',
+    color: 'bg-[#b2ebf2]',
+    checked: true,
+    unread: true,
+  },
+  {
+    initial: 'B',
+    name: 'Ben Huffman',
+    subject: 'Our commitment to commission-free',
+    color: 'bg-[#f8bbd0]',
+    checked: false,
+    unread: true,
+  },
 ]
 
 function MailMock() {
@@ -667,16 +724,20 @@ function MailMock() {
     <>
       <MockSurface className="top-4 bottom-0 left-4 w-[62%] p-2.5">
         <p className="px-1 pb-2 text-xs font-semibold text-fg">
-          ⌄ Inbox <span className="text-[#e53935]">23</span>
+          ⌄ Inbox
+          {' '}
+          <span className="text-[#e53935]">23</span>
         </p>
-        {MAIL_ROWS.map((row) => (
+        {MAIL_ROWS.map(row => (
           <div key={row.name} className="flex items-center gap-2 border-t border-border py-1.5">
             <span
               className={`flex size-3 items-center justify-center rounded-[3px] border ${
-                row.checked ? "border-[#e53935] bg-[#e53935]" : "border-border"
+                row.checked ? 'border-[#e53935] bg-[#e53935]' : 'border-border'
               }`}
             >
-              {row.checked ? <span className="text-[8px] text-white">✓</span> : null}
+              {row.checked
+                ? <span className="text-[8px] text-white">✓</span>
+                : null}
             </span>
             <span className={`flex size-5 items-center justify-center rounded-md text-[9px] font-semibold text-fg ${row.color}`}>
               {row.initial}
@@ -685,7 +746,9 @@ function MailMock() {
             <span className="min-w-0 flex-1 truncate text-[10px] text-fg-secondary">
               <span className="font-medium text-fg">{row.subject}</span>
             </span>
-            {row.unread ? <span className="size-1.5 rounded-full bg-[#e53935]" /> : null}
+            {row.unread
+              ? <span className="size-1.5 rounded-full bg-[#e53935]" />
+              : null}
           </div>
         ))}
       </MockSurface>
@@ -750,7 +813,9 @@ function PagesMock() {
       </MockSurface>
       {/* 选中文字时浮出的深色小工具条 */}
       <div className="absolute top-[58%] left-1/3 flex items-center gap-2 rounded-md bg-[#1f2933] px-2 py-1 text-[10px] text-white shadow-(--shadow-overlay)">
-        Heading 2 ⌄<span className="text-fg-tertiary">●</span>⌄
+        Heading 2 ⌄
+        <span className="text-fg-tertiary">●</span>
+        ⌄
       </div>
     </>
   )
@@ -758,45 +823,45 @@ function PagesMock() {
 
 const SUITE_TILES = [
   {
-    chip: { label: "Calendar", className: "bg-[#fce4ec] text-[#d81b60]" },
-    title: "Your time, your way.",
+    chip: { label: 'Calendar', className: 'bg-[#fce4ec] text-[#d81b60]' },
+    title: 'Your time, your way.',
     description:
-      "We offer versatile calendar app crafted to empower you in managing your time.",
-    span: "col-span-2",
+      'We offer versatile calendar app crafted to empower you in managing your time.',
+    span: 'col-span-2',
     mock: <CalendarMock />,
   },
   {
-    chip: { label: "Drive", className: "bg-[#e0f2f1] text-[#00897b]" },
-    title: "Your secure digital safe.",
+    chip: { label: 'Drive', className: 'bg-[#e0f2f1] text-[#00897b]' },
+    title: 'Your secure digital safe.',
     description:
-      "Your all-in-one solution for secure data storage and management with military-grade encryption.",
-    span: "col-span-3",
+      'Your all-in-one solution for secure data storage and management with military-grade encryption.',
+    span: 'col-span-3',
     mock: <DriveMock />,
   },
   {
-    chip: { label: "Mail", className: "bg-[#eceff1] text-[#546e7a]" },
-    title: "Your email experience.",
+    chip: { label: 'Mail', className: 'bg-[#eceff1] text-[#546e7a]' },
+    title: 'Your email experience.',
     description:
-      "The ultimate mail app designed to revolutionize the way you manage your email.",
-    span: "col-span-3",
+      'The ultimate mail app designed to revolutionize the way you manage your email.',
+    span: 'col-span-3',
     mock: <MailMock />,
   },
   {
-    chip: { label: "Pages", className: "bg-[#e3f2fd] text-[#1e88e5]" },
-    title: "Your creativity empowered.",
+    chip: { label: 'Pages', className: 'bg-[#e3f2fd] text-[#1e88e5]' },
+    title: 'Your creativity empowered.',
     description:
-      "Your go-to app for crafting stunning pages with ease.",
-    span: "col-span-2",
+      'Your go-to app for crafting stunning pages with ease.',
+    span: 'col-span-2',
     mock: <PagesMock />,
   },
 ]
 
 export const ProductSuite: StoryObj = {
-  globals: { theme: "light" },
+  globals: { theme: 'light' },
   render: () => (
     <div className="min-h-screen px-6 py-16">
       <Bento className="mx-auto max-w-5xl grid-cols-5 gap-4">
-        {SUITE_TILES.map((tile) => (
+        {SUITE_TILES.map(tile => (
           <BentoCell
             key={tile.title}
             className={`relative flex h-[440px] flex-col overflow-hidden rounded-3xl p-6 ${tile.span}`}

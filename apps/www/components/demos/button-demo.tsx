@@ -1,6 +1,6 @@
-import { ArrowUp, Plus } from "lucide-react"
+import { ArrowUp, Plus } from 'lucide-react'
 
-import { Button } from "@/registry/mayumi/ui/button"
+import { Button } from '@/registry/mayumi/ui/button'
 
 export function ButtonDemo() {
   return (

@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Checkbox } from "./checkbox"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Checkbox } from './checkbox'
 
-const meta: Meta<typeof Checkbox> = { title: "ui/Checkbox", component: Checkbox }
+const meta: Meta<typeof Checkbox> = { title: 'ui/Checkbox', component: Checkbox }
 export default meta
 
 export const Default: StoryObj<typeof Checkbox> = {

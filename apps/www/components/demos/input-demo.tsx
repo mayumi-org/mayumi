@@ -1,4 +1,4 @@
-import { Input } from "@/registry/mayumi/ui/input"
+import { Input } from '@/registry/mayumi/ui/input'
 
 export function InputDemo() {
   return (

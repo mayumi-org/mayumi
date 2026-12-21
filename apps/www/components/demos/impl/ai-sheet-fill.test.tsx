@@ -1,26 +1,26 @@
-import { act, render, screen } from "@testing-library/react"
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { act, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { AIFill } from "./ai-sheet-fill"
+import { AIFill } from './ai-sheet-fill'
 
 afterEach(() => {
   vi.useRealTimers()
 })
 
-describe("AIFill", () => {
-  it("renders children statically when not triggered", () => {
+describe('AIFill', () => {
+  it('renders children statically when not triggered', () => {
     render(
       <AIFill trigger={false}>
         <p>row a</p>
         <p>row b</p>
       </AIFill>,
     )
-    expect(screen.getByText("row a")).toBeInTheDocument()
-    expect(document.querySelector(".aifill-bloomfield")).toBeNull()
-    expect(document.querySelector(".aifill-item")).toBeNull()
+    expect(screen.getByText('row a')).toBeInTheDocument()
+    expect(document.querySelector('.aifill-bloomfield')).toBeNull()
+    expect(document.querySelector('.aifill-item')).toBeNull()
   })
 
-  it("plays the effect on the trigger edge with bottom-up stagger and callbacks", () => {
+  it('plays the effect on the trigger edge with bottom-up stagger and callbacks', () => {
     vi.useFakeTimers()
     const onCovered = vi.fn()
     const onComplete = vi.fn()
@@ -30,13 +30,13 @@ describe("AIFill", () => {
         <p>bottom</p>
       </AIFill>,
     )
-    expect(document.querySelector(".aifill-bloomfield")).not.toBeNull()
+    expect(document.querySelector('.aifill-bloomfield')).not.toBeNull()
 
     // 自下而上 stagger：靠下的子节点延迟更短，先显影
-    const items = document.querySelectorAll<HTMLElement>(".aifill-item")
+    const items = document.querySelectorAll<HTMLElement>('.aifill-item')
     expect(items).toHaveLength(2)
-    expect(items[0].style.animationDelay).toBe("240ms")
-    expect(items[1].style.animationDelay).toBe("150ms")
+    expect(items[0].style.animationDelay).toBe('240ms')
+    expect(items[1].style.animationDelay).toBe('150ms')
 
     // 光晕遮住内容时回调（隐形换内容的时机）
     act(() => {
@@ -50,10 +50,10 @@ describe("AIFill", () => {
       vi.advanceTimersByTime(1600)
     })
     expect(onComplete).toHaveBeenCalledOnce()
-    expect(document.querySelector(".aifill-bloomfield")).toBeNull()
+    expect(document.querySelector('.aifill-bloomfield')).toBeNull()
   })
 
-  it("cancels cleanly when trigger resets mid-play", () => {
+  it('cancels cleanly when trigger resets mid-play', () => {
     vi.useFakeTimers()
     const onCovered = vi.fn()
     const onComplete = vi.fn()
@@ -70,7 +70,7 @@ describe("AIFill", () => {
         <p>row</p>
       </AIFill>,
     )
-    expect(document.querySelector(".aifill-bloomfield")).toBeNull()
+    expect(document.querySelector('.aifill-bloomfield')).toBeNull()
     act(() => {
       vi.advanceTimersByTime(3000)
     })
@@ -78,7 +78,7 @@ describe("AIFill", () => {
     expect(onComplete).not.toHaveBeenCalled()
   })
 
-  it("replays on the next trigger edge", () => {
+  it('replays on the next trigger edge', () => {
     vi.useFakeTimers()
     const onComplete = vi.fn()
     const { rerender } = render(
@@ -99,7 +99,7 @@ describe("AIFill", () => {
         <p>row</p>
       </AIFill>,
     )
-    expect(document.querySelector(".aifill-bloomfield")).not.toBeNull()
+    expect(document.querySelector('.aifill-bloomfield')).not.toBeNull()
     act(() => {
       vi.advanceTimersByTime(2000)
     })

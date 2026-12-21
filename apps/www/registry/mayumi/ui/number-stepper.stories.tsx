@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { NumberStepper } from "./number-stepper"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { NumberStepper } from './number-stepper'
 
 const meta: Meta<typeof NumberStepper> = {
-  title: "ui/NumberStepper",
+  title: 'ui/NumberStepper',
   component: NumberStepper,
 }
 export default meta

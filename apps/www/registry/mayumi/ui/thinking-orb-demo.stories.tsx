@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ThinkingOrbDemo } from "@/components/demos/thinking-orb-demo"
+import { ThinkingOrbDemo } from '@/components/demos/thinking-orb-demo'
 
 const meta: Meta = {
-  title: "demo/ThinkingOrb",
+  title: 'demo/ThinkingOrb',
   component: ThinkingOrbDemo,
 }
 export default meta

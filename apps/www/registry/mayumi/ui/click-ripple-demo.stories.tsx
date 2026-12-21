@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ClickRippleDemo } from "@/components/demos/click-ripple-demo"
+import { ClickRippleDemo } from '@/components/demos/click-ripple-demo'
 
 const meta: Meta = {
-  title: "demo/ClickRipple",
+  title: 'demo/ClickRipple',
   component: ClickRippleDemo,
 }
 export default meta

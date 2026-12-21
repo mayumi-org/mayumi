@@ -1,4 +1,4 @@
-import { Textarea } from "@/registry/mayumi/ui/textarea"
+import { Textarea } from '@/registry/mayumi/ui/textarea'
 
 export function TextareaDemo() {
   return (

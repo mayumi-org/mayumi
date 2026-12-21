@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Switch } from "./switch"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Switch } from './switch'
 
-const meta: Meta<typeof Switch> = { title: "ui/Switch", component: Switch }
+const meta: Meta<typeof Switch> = { title: 'ui/Switch', component: Switch }
 export default meta
 
 export const Default: StoryObj<typeof Switch> = {

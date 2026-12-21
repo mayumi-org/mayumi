@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import {
   Command,
@@ -9,8 +9,8 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@/registry/mayumi/ui/command"
-import { Window } from "@/registry/mayumi/ui/window"
+} from '@/registry/mayumi/ui/command'
+import { Window } from '@/registry/mayumi/ui/window'
 
 export function CommandDemo() {
   return (

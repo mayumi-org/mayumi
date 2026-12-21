@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 import {
   Card,
   CardContent,
@@ -7,10 +7,10 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "./card"
+} from './card'
 
-describe("Card", () => {
-  it("renders every slot", () => {
+describe('Card', () => {
+  it('renders every slot', () => {
     render(
       <Card data-testid="c">
         <CardHeader>
@@ -19,28 +19,28 @@ describe("Card", () => {
         </CardHeader>
         <CardContent>内容</CardContent>
         <CardFooter>底部</CardFooter>
-      </Card>
+      </Card>,
     )
-    expect(screen.getByTestId("c")).toHaveAttribute("data-slot", "card")
-    expect(screen.getByRole("heading", { name: "屏幕录制" })).toBeInTheDocument()
-    expect(screen.getByText("允许下列 App 录制屏幕")).toBeInTheDocument()
-    expect(screen.getByText("内容")).toBeInTheDocument()
-    expect(screen.getByText("底部")).toBeInTheDocument()
+    expect(screen.getByTestId('c')).toHaveAttribute('data-slot', 'card')
+    expect(screen.getByRole('heading', { name: '屏幕录制' })).toBeInTheDocument()
+    expect(screen.getByText('允许下列 App 录制屏幕')).toBeInTheDocument()
+    expect(screen.getByText('内容')).toBeInTheDocument()
+    expect(screen.getByText('底部')).toBeInTheDocument()
   })
 
-  it("defaults to the flat tint fill", () => {
+  it('defaults to the flat tint fill', () => {
     render(<Card data-testid="c" />)
-    const el = screen.getByTestId("c")
-    expect(el).toHaveAttribute("data-variant", "flat")
-    expect(el).toHaveClass("bg-fill")
+    const el = screen.getByTestId('c')
+    expect(el).toHaveAttribute('data-variant', 'flat')
+    expect(el).toHaveClass('bg-fill')
   })
 
-  it("raised carries a solid surface and a shadow", () => {
+  it('raised carries a solid surface and a shadow', () => {
     render(<Card data-testid="c" variant="raised" />)
-    const el = screen.getByTestId("c")
-    expect(el).toHaveAttribute("data-variant", "raised")
-    expect(el).toHaveClass("bg-surface")
+    const el = screen.getByTestId('c')
+    expect(el).toHaveAttribute('data-variant', 'raised')
+    expect(el).toHaveClass('bg-surface')
     // 抬离一层要靠投影读出来，只换底色不够
-    expect(el).toHaveClass("shadow-[var(--shadow-raised)]")
+    expect(el).toHaveClass('shadow-[var(--shadow-raised)]')
   })
 })

@@ -1,15 +1,15 @@
-"use client"
+'use client'
 
-import { Inbox } from "lucide-react"
+import { Inbox } from 'lucide-react'
 
-import { Button } from "@/registry/mayumi/ui/button"
+import { Button } from '@/registry/mayumi/ui/button'
 import {
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
   EmptyStateIcon,
   EmptyStateTitle,
-} from "@/registry/mayumi/ui/empty-state"
+} from '@/registry/mayumi/ui/empty-state'
 
 // 容器不带边框：文档页的预览框已经是同色描边，再来一层会读成两个同心框
 export function EmptyStateDemo() {

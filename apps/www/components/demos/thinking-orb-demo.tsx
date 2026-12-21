@@ -1,6 +1,6 @@
-"use client"
+'use client'
 
-import { useState } from "react"
+import { useState } from 'react'
 
 import {
   ThinkingLoader,
@@ -8,8 +8,8 @@ import {
   THINKING_LOADER_STATES,
   THINKING_STATE_LABELS,
   type ThinkingState,
-} from "./impl/thinking-orb"
-import { cn } from "@/registry/mayumi/lib/utils"
+} from './impl/thinking-orb'
+import { cn } from '@/registry/mayumi/lib/utils'
 
 export function ThinkingOrbDemo() {
   // null = 自动轮播；点选某个状态后大球锁定到该状态，再点一次恢复轮播
@@ -30,8 +30,10 @@ export function ThinkingOrbDemo() {
               aria-pressed={active}
               onClick={() => setSelected(active ? null : state)}
               className={cn(
-                "flex cursor-pointer flex-col items-center gap-3 rounded-lg px-3 py-3 transition-opacity duration-200 ease-out",
-                selected && !active ? "opacity-40 hover:opacity-80" : "opacity-100",
+                'flex cursor-pointer flex-col items-center gap-3 rounded-lg px-3 py-3 transition-opacity duration-200 ease-out',
+                selected && !active
+                  ? 'opacity-40 hover:opacity-80'
+                  : 'opacity-100',
               )}
             >
               <ThinkingOrb state={state} />

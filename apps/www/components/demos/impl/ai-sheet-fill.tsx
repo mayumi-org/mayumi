@@ -1,8 +1,8 @@
-"use client"
+'use client'
 
-import { Children, type ReactNode, useEffect, useRef, useState } from "react"
+import { Children, type ReactNode, useEffect, useRef, useState } from 'react'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 /**
  * AIFill —— 「AI 填充」特效容器。
@@ -174,17 +174,17 @@ export function AIFill({ trigger, onCovered, onComplete, stagger = 90, className
   const last = items.length - 1
 
   return (
-    <div className={cn("relative overflow-hidden", className)}>
+    <div className={cn('relative overflow-hidden', className)}>
       <style>{aiFillStyles}</style>
       {items.map((child, index) => (
         <div
           // 保持子节点的 key，内容切换（骨架 → 数据）时正确重挂载并重播显影
           key={(child as React.ReactElement)?.key ?? index}
-          className={trigger ? "aifill-item" : undefined}
+          className={trigger ? 'aifill-item' : undefined}
+          // 自下而上的 stagger：最后一个子节点最先显影
           style={
             trigger
-              ? // 自下而上的 stagger：最后一个子节点最先显影
-                { animationDelay: `${REVEAL_DELAY_MS + (last - index) * stagger}ms` }
+              ? { animationDelay: `${REVEAL_DELAY_MS + (last - index) * stagger}ms` }
               : undefined
           }
         >

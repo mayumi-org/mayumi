@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Window, WindowBody } from "./window"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Window, WindowBody } from './window'
 
 const meta: Meta<typeof Window> = {
-  title: "ui/Window",
+  title: 'ui/Window',
   component: Window,
 }
 export default meta

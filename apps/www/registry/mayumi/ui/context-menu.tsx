@@ -1,6 +1,6 @@
-import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu"
+import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 const ContextMenu = BaseContextMenu.Root
 
@@ -17,10 +17,10 @@ function ContextMenuTrigger({
   )
 }
 
-type ContextMenuContentProps = React.ComponentProps<typeof BaseContextMenu.Popup> &
-  Pick<
+type ContextMenuContentProps = React.ComponentProps<typeof BaseContextMenu.Popup>
+  & Pick<
     React.ComponentProps<typeof BaseContextMenu.Positioner>,
-    "side" | "align" | "sideOffset"
+    'side' | 'align' | 'sideOffset'
   >
 
 function ContextMenuContent({
@@ -38,8 +38,8 @@ function ContextMenuContent({
           {...props}
           data-slot="context-menu-content"
           className={cn(
-            "mayumi-vibrancy-thick origin-(--transform-origin) min-w-36 rounded-card border border-border p-1 shadow-[var(--shadow-overlay)] outline-none transition-[scale,opacity] duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95",
-            className
+            'mayumi-vibrancy-thick origin-(--transform-origin) min-w-36 rounded-card border border-border p-1 shadow-[var(--shadow-overlay)] outline-none transition-[scale,opacity] duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95',
+            className,
           )}
         >
           {children}
@@ -58,8 +58,8 @@ function ContextMenuItem({
       {...props}
       data-slot="context-menu-item"
       className={cn(
-        "flex h-6 cursor-default items-center gap-2 rounded-icon px-2 text-ui leading-tight text-fg outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-fg",
-        className
+        'flex h-6 cursor-default items-center gap-2 rounded-icon px-2 text-ui leading-tight text-fg outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-fg',
+        className,
       )}
     />
   )
@@ -73,7 +73,7 @@ function ContextMenuSeparator({
     <BaseContextMenu.Separator
       {...props}
       data-slot="context-menu-separator"
-      className={cn("mx-2 my-1 h-px bg-border", className)}
+      className={cn('mx-2 my-1 h-px bg-border', className)}
     />
   )
 }

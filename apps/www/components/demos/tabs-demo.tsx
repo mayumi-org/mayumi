@@ -1,6 +1,6 @@
-"use client"
+'use client'
 
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/mayumi/ui/tabs"
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/registry/mayumi/ui/tabs'
 
 export function TabsDemo() {
   return (

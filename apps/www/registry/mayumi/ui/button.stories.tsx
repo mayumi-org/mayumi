@@ -1,20 +1,20 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { ArrowUp, Plus } from "lucide-react"
+import { ArrowUp, Plus } from 'lucide-react'
 
-import { Button } from "./button"
+import { Button } from './button'
 
 const meta: Meta<typeof Button> = {
-  title: "ui/Button",
+  title: 'ui/Button',
   component: Button,
-  args: { children: "Button" },
+  args: { children: 'Button' },
 }
 export default meta
 
 type Story = StoryObj<typeof Button>
 
 export const Variants: Story = {
-  render: (args) => (
+  render: args => (
     <div className="flex items-center gap-2 p-6">
       <Button {...args} variant="primary">
         Primary
@@ -52,7 +52,7 @@ export const Tactile: Story = {
 }
 
 export const Sizes: Story = {
-  render: (args) => (
+  render: args => (
     <div className="flex items-center gap-2 p-6">
       <Button {...args} size="sm">
         Small

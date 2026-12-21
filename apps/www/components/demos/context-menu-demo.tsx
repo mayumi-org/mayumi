@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import {
   ContextMenu,
@@ -6,7 +6,7 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "@/registry/mayumi/ui/context-menu"
+} from '@/registry/mayumi/ui/context-menu'
 
 export function ContextMenuDemo() {
   return (
