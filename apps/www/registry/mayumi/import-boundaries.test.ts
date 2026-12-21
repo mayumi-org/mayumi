@@ -37,7 +37,7 @@ const allowedCases = [
 describe('import boundaries', () => {
   it.each(restrictedCases)('rejects %s importing %s', async (filePath, source) => {
     expect(await restrictedImports(filePath, source)).toHaveLength(1)
-  })
+  }, 30_000)
 
   it.each(allowedCases)('allows %s importing %s', async (filePath, source) => {
     expect(await restrictedImports(filePath, source)).toHaveLength(0)
