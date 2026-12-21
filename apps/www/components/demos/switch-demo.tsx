@@ -1,4 +1,4 @@
-import { Switch } from "@/registry/mayumi/ui/switch"
+import { Switch } from '@/registry/mayumi/ui/switch'
 
 export function SwitchDemo() {
   return (

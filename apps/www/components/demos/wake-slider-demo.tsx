@@ -1,4 +1,4 @@
-import { WakeSlider } from "@/registry/mayumi/ui/wake-slider"
+import { WakeSlider } from '@/registry/mayumi/ui/wake-slider'
 
 export function WakeSliderDemo() {
   return (

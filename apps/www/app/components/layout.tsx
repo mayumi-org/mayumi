@@ -1,11 +1,11 @@
-import Link from "next/link"
+import Link from 'next/link'
 
-import { DocsNav } from "@/components/docs-nav"
-import { MobileDocsNav } from "@/components/mobile-docs-nav"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { docsMeta } from "@/lib/docs-meta"
-import { Kbd } from "@/registry/mayumi/ui/kbd"
-import { Sidebar } from "@/registry/mayumi/ui/sidebar"
+import { DocsNav } from '@/components/docs-nav'
+import { MobileDocsNav } from '@/components/mobile-docs-nav'
+import { ThemeToggle } from '@/components/theme-toggle'
+import { docsMeta } from '@/lib/docs-meta'
+import { Kbd } from '@/registry/mayumi/ui/kbd'
+import { Sidebar } from '@/registry/mayumi/ui/sidebar'
 
 export default function ComponentsLayout({
   children,
@@ -23,7 +23,9 @@ export default function ComponentsLayout({
         </div>
         <DocsNav entries={docsMeta} />
         <p className="flex items-center gap-1 px-1 text-xs text-fg-tertiary">
-          随处可按 <Kbd>⌘</Kbd>
+          随处可按
+          {' '}
+          <Kbd>⌘</Kbd>
           <Kbd>K</Kbd>
         </p>
       </Sidebar>

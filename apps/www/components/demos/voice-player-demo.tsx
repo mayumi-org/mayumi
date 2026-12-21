@@ -1,12 +1,12 @@
-"use client"
+'use client'
 
-import { useState } from "react"
+import { useState } from 'react'
 
-import { Button } from "@/registry/mayumi/ui/button"
-import { VoicePlayer } from "@/registry/mayumi/ui/voice-player"
+import { Button } from '@/registry/mayumi/ui/button'
+import { VoicePlayer } from '@/registry/mayumi/ui/voice-player'
 
 export function VoicePlayerDemo() {
-  const [waveform, setWaveform] = useState<"dot" | "pixel">("dot")
+  const [waveform, setWaveform] = useState<'dot' | 'pixel'>('dot')
   return (
     <div className="mx-auto w-full max-w-lg space-y-5">
       <div>
@@ -17,14 +17,18 @@ export function VoicePlayerDemo() {
       </div>
       <div className="flex gap-2">
         <Button
-          variant={waveform === "dot" ? "secondary" : "ghost"}
-          onClick={() => setWaveform("dot")}
+          variant={waveform === 'dot'
+            ? 'secondary'
+            : 'ghost'}
+          onClick={() => setWaveform('dot')}
         >
           点阵波形
         </Button>
         <Button
-          variant={waveform === "pixel" ? "secondary" : "ghost"}
-          onClick={() => setWaveform("pixel")}
+          variant={waveform === 'pixel'
+            ? 'secondary'
+            : 'ghost'}
+          onClick={() => setWaveform('pixel')}
         >
           彩虹像素波形
         </Button>

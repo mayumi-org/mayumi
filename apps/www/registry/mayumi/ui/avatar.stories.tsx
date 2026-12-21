@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Avatar, AvatarFallback, AvatarImage } from "./avatar"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Avatar, AvatarFallback, AvatarImage } from './avatar'
 
-const meta: Meta<typeof Avatar> = { title: "ui/Avatar", component: Avatar }
+const meta: Meta<typeof Avatar> = { title: 'ui/Avatar', component: Avatar }
 export default meta
 
 export const Sizes: StoryObj<typeof Avatar> = {

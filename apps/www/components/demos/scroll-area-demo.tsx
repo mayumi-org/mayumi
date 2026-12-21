@@ -1,4 +1,4 @@
-import { ScrollArea } from "@/registry/mayumi/ui/scroll-area"
+import { ScrollArea } from '@/registry/mayumi/ui/scroll-area'
 
 export function ScrollAreaDemo() {
   return (
@@ -6,7 +6,9 @@ export function ScrollAreaDemo() {
       <div className="p-3 text-ui text-fg-secondary">
         {Array.from({ length: 30 }, (_, i) => (
           <p key={i} className="py-1">
-            列表行 {i + 1}
+            列表行
+            {' '}
+            {i + 1}
           </p>
         ))}
       </div>

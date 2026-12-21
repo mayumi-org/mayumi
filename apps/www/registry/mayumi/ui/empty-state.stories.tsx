@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Inbox } from "lucide-react"
-import { Button } from "./button"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Inbox } from 'lucide-react'
+import { Button } from './button'
 import {
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
   EmptyStateIcon,
   EmptyStateTitle,
-} from "./empty-state"
+} from './empty-state'
 
 const meta: Meta<typeof EmptyState> = {
-  title: "ui/EmptyState",
+  title: 'ui/EmptyState',
   component: EmptyState,
 }
 export default meta

@@ -1,11 +1,11 @@
-"use client"
+'use client'
 
 import {
   CollapsibleSection,
   CollapsibleSectionPanel,
   CollapsibleSectionTrigger,
-} from "@/registry/mayumi/ui/collapsible-section"
-import { SidebarNav, SidebarNavItem } from "@/registry/mayumi/ui/sidebar-nav"
+} from '@/registry/mayumi/ui/collapsible-section'
+import { SidebarNav, SidebarNavItem } from '@/registry/mayumi/ui/sidebar-nav'
 
 export function CollapsibleSectionDemo() {
   return (

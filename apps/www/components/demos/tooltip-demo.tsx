@@ -1,12 +1,12 @@
-"use client"
+'use client'
 
-import { Button } from "@/registry/mayumi/ui/button"
+import { Button } from '@/registry/mayumi/ui/button'
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/registry/mayumi/ui/tooltip"
+} from '@/registry/mayumi/ui/tooltip'
 
 export function TooltipDemo() {
   return (

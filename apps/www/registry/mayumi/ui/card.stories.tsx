@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Button } from "./button"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Button } from './button'
 import {
   Card,
   CardContent,
@@ -7,9 +7,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "./card"
+} from './card'
 
-const meta: Meta<typeof Card> = { title: "ui/Card", component: Card }
+const meta: Meta<typeof Card> = { title: 'ui/Card', component: Card }
 export default meta
 
 export const Variants: StoryObj<typeof Card> = {

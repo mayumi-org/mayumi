@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Input } from "./input"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Input } from './input'
 
-const meta: Meta<typeof Input> = { title: "ui/Input", component: Input }
+const meta: Meta<typeof Input> = { title: 'ui/Input', component: Input }
 export default meta
 
 export const Default: StoryObj<typeof Input> = {

@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Checklist } from "./checklist"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Checklist } from './checklist'
 
 const meta: Meta<typeof Checklist> = {
-  title: "ui/Checklist",
+  title: 'ui/Checklist',
   component: Checklist,
 }
 export default meta
 
 const items = [
-  { id: "design", label: "完成视觉走查" },
-  { id: "keyboard", label: "验证键盘操作" },
-  { id: "release", label: "准备发布构建" },
+  { id: 'design', label: '完成视觉走查' },
+  { id: 'keyboard', label: '验证键盘操作' },
+  { id: 'release', label: '准备发布构建' },
 ]
 
 export const Default: StoryObj<typeof Checklist> = {
@@ -27,7 +27,7 @@ export const Complete: StoryObj<typeof Checklist> = {
       <Checklist
         aria-label="已完成事项"
         items={items}
-        defaultValue={items.map((item) => item.id)}
+        defaultValue={items.map(item => item.id)}
         stackOnComplete
       />
     </div>

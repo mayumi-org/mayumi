@@ -1,14 +1,14 @@
-"use client"
+'use client'
 
-import { useState } from "react"
+import { useState } from 'react'
 
-import { Checklist } from "@/registry/mayumi/ui/checklist"
-import { Switch } from "@/registry/mayumi/ui/switch"
+import { Checklist } from '@/registry/mayumi/ui/checklist'
+import { Switch } from '@/registry/mayumi/ui/switch'
 
 const items = [
-  { id: "visual", label: "完成视觉走查" },
-  { id: "keyboard", label: "验证键盘操作" },
-  { id: "release", label: "准备发布构建" },
+  { id: 'visual', label: '完成视觉走查' },
+  { id: 'keyboard', label: '验证键盘操作' },
+  { id: 'release', label: '准备发布构建' },
 ]
 
 export function ChecklistDemo() {

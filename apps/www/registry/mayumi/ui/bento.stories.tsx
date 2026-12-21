@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Bento, BentoCell } from "./bento"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Bento, BentoCell } from './bento'
 
-const meta: Meta<typeof Bento> = { title: "ui/Bento", component: Bento }
+const meta: Meta<typeof Bento> = { title: 'ui/Bento', component: Bento }
 export default meta
 
 function Placeholder({ label }: { label: string }) {
@@ -39,7 +39,7 @@ export const Tiles: StoryObj<typeof Bento> = {
 export const Divided: StoryObj<typeof Bento> = {
   render: () => (
     <div className="w-[560px] p-6">
-      <Bento divided className="grid-cols-4 auto-rows-[72px]">
+      <Bento divided className="auto-rows-[72px] grid-cols-4">
         <BentoCell className="col-span-2 row-span-2">
           <Placeholder label="2 × 2" />
         </BentoCell>

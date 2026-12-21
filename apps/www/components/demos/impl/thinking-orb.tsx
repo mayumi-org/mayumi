@@ -1,9 +1,9 @@
-"use client"
+'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { useReducedMotion } from "motion/react"
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useReducedMotion } from 'motion/react'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 /**
  * ThinkingOrb —— 像素球：复刻 recent.design 的 Inception AI thinking states。
@@ -16,25 +16,25 @@ import { cn } from "@/registry/mayumi/lib/utils"
  * Canvas 2D 实现，每帧约 30 个多边形。
  */
 
-export type ThinkingState =
-  | "thinking"
-  | "searching"
-  | "exploring"
-  | "deciding"
-  | "generating"
-  | "extracting"
-  | "accelerating"
-  | "defining"
+export type ThinkingState
+  = | 'thinking'
+    | 'searching'
+    | 'exploring'
+    | 'deciding'
+    | 'generating'
+    | 'extracting'
+    | 'accelerating'
+    | 'defining'
 
 export const THINKING_STATE_LABELS: Record<ThinkingState, string> = {
-  thinking: "Thinking",
-  searching: "Searching",
-  exploring: "Exploring",
-  deciding: "Deciding",
-  generating: "Generating",
-  extracting: "Extracting",
-  accelerating: "Accelerating",
-  defining: "Defining",
+  thinking: 'Thinking',
+  searching: 'Searching',
+  exploring: 'Exploring',
+  deciding: 'Deciding',
+  generating: 'Generating',
+  extracting: 'Extracting',
+  accelerating: 'Accelerating',
+  defining: 'Defining',
 }
 
 // 球面棋盘格：经向 14 格、纬向 7 格，每格约 25.7°，与原片格距一致
@@ -78,12 +78,12 @@ interface StateConfig {
 const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   // 慢速自转，个别格子随机暗下去又亮回来
   thinking: {
-    pose: (t) => pose({ yaw: t * 0.12 }),
+    pose: t => pose({ yaw: t * 0.12 }),
     shade: (c, t) => 1 - 0.72 * smoothstep(0.45, 1, Math.sin(t * (1.3 + c.seed * 1.4) + c.seed * 50)),
   },
   // 整体压暗，一颗亮点在球面上游走，经过的格子依次点亮
   searching: {
-    pose: (t) => pose({ yaw: t * 0.08 }),
+    pose: t => pose({ yaw: t * 0.08 }),
     shade: (c, t) => {
       const lon = Math.sin(t * 1.3) * 1.0
       const lat = Math.sin(t * 2.1 + 1.3) * 0.75
@@ -97,7 +97,7 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   },
   // 全亮，匀速自转
   exploring: {
-    pose: (t) => pose({ yaw: t * 0.4 }),
+    pose: t => pose({ yaw: t * 0.4 }),
     shade: () => 1,
   },
   // 全亮，左右往复摆动：快速转过去、停住、再转回来
@@ -105,7 +105,9 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
     pose: (t) => {
       const { index, progress } = stepper(t, 0.95, 0.42)
       const swing = 0.44
-      return pose({ yaw: ((index % 2 === 0 ? progress : 1 - progress) - 0.5) * swing })
+      return pose({ yaw: ((index % 2 === 0
+        ? progress
+        : 1 - progress) - 0.5) * swing })
     },
     shade: () => 1,
   },
@@ -113,7 +115,9 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   generating: {
     pose: (t) => {
       const { index, progress } = stepper(t, 1.25, 0.6)
-      const direction = index % 2 === 0 ? 1 : -1
+      const direction = index % 2 === 0
+        ? 1
+        : -1
       return pose({ yaw: t * 0.06, pitch: direction * 0.55 * Math.sin(Math.PI * progress) })
     },
     shade: () => 1,
@@ -122,20 +126,28 @@ const STATE_CONFIGS: Record<ThinkingState, StateConfig> = {
   extracting: {
     pose: (t) => {
       const p = t % 2.2
-      const k =
-        p < 0.8 ? 0 : p < 1.1 ? easeInOutCubic((p - 0.8) / 0.3) : p < 1.9 ? 1 : 1 - easeInOutCubic((p - 1.9) / 0.3)
+      const k
+        = p < 0.8
+          ? 0
+          : p < 1.1
+            ? easeInOutCubic((p - 0.8) / 0.3)
+            : p < 1.9
+              ? 1
+              : 1 - easeInOutCubic((p - 1.9) / 0.3)
       return pose({ yaw: t * 0.15, scale: 1 - 0.42 * k, fill: 1 - 0.3 * k })
     },
     shade: () => 1,
   },
   // 一道光带从左向右加速扫过，过后留下渐暗的余辉
   accelerating: {
-    pose: (t) => pose({ yaw: t * 0.2 }),
+    pose: t => pose({ yaw: t * 0.2 }),
     shade: (c, t) => {
       const p = (t % 1.3) / 1.3
       const center = -1.25 + 2.7 * p * p * p
       const band = Math.exp(-((c.x - center) ** 2) / 0.1)
-      const trail = c.x < center ? 0.32 * Math.exp(-(center - c.x) / 0.7) : 0
+      const trail = c.x < center
+        ? 0.32 * Math.exp(-(center - c.x) / 0.7)
+        : 0
       return 0.18 + 0.12 * c.lit + 0.7 * band + trail
     },
   },
@@ -175,7 +187,7 @@ export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const ctx = canvas?.getContext("2d")
+    const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) {
       return
     }
@@ -193,9 +205,15 @@ export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
     const render = (now: number) => {
       const config = STATE_CONFIGS[stateRef.current]
       const elapsed = Math.max(0, now - enterRef.current)
-      const t = reducedMotion ? 0 : elapsed / 1000
-      const enter = reducedMotion ? 1 : ENTER_FROM + (1 - ENTER_FROM) * easeInOutCubic(elapsed / ENTER_MS)
-      const mountAlpha = reducedMotion ? 1 : smoothstep(0, MOUNT_FADE_MS, now - mountAt)
+      const t = reducedMotion
+        ? 0
+        : elapsed / 1000
+      const enter = reducedMotion
+        ? 1
+        : ENTER_FROM + (1 - ENTER_FROM) * easeInOutCubic(elapsed / ENTER_MS)
+      const mountAlpha = reducedMotion
+        ? 1
+        : smoothstep(0, MOUNT_FADE_MS, now - mountAt)
       const { yaw, pitch, scale, fill } = config.pose(t)
       const radius = baseRadius * scale * enter
       const cosP = Math.cos(pitch)
@@ -225,7 +243,8 @@ export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
         const sy = center - y * radius
         if (first) {
           ctx.moveTo(sx, sy)
-        } else {
+        }
+        else {
           ctx.lineTo(sx, sy)
         }
       }
@@ -289,7 +308,8 @@ export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
 
     if (reducedMotion) {
       render(performance.now())
-    } else {
+    }
+    else {
       const loop = (now: number) => {
         // 后台标签页不绘制，保持轻量 rAF 即可
         if (!document.hidden) {
@@ -308,7 +328,7 @@ export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
   return (
     <canvas
       ref={canvasRef}
-      className={cn("block", className)}
+      className={cn('block', className)}
       style={{ width: size, height: size }}
       role="img"
       aria-label={THINKING_STATE_LABELS[state]}
@@ -317,7 +337,13 @@ export function ThinkingOrb({ state, size = 88, className }: ThinkingOrbProps) {
 }
 
 function pose(partial: Partial<Pose>): Pose {
-  return { yaw: 0, pitch: 0, scale: 1, fill: 1, ...partial }
+  return {
+    yaw: 0,
+    pitch: 0,
+    scale: 1,
+    fill: 1,
+    ...partial,
+  }
 }
 
 function normalize(x: number, y: number, z: number): [number, number, number] {
@@ -336,24 +362,29 @@ function smoothstep(edge0: number, edge1: number, value: number) {
 
 function easeInOutCubic(value: number) {
   const k = clamp01(value)
-  return k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2
+  return k < 0.5
+    ? 4 * k * k * k
+    : 1 - (-2 * k + 2) ** 3 / 2
 }
 
 /** 步进运动：每 period 秒用 duration 秒缓动完成一步，其余时间停住 */
 function stepper(t: number, period: number, duration: number) {
   const index = Math.floor(t / period)
-  return { index, progress: easeInOutCubic((t - index * period) / duration) }
+  return {
+    index,
+    progress: easeInOutCubic((t - index * period) / duration),
+  }
 }
 
 export const THINKING_LOADER_STATES: ThinkingState[] = [
-  "thinking",
-  "searching",
-  "exploring",
-  "deciding",
-  "generating",
-  "extracting",
-  "accelerating",
-  "defining",
+  'thinking',
+  'searching',
+  'exploring',
+  'deciding',
+  'generating',
+  'extracting',
+  'accelerating',
+  'defining',
 ]
 
 /** 标签擦除退场的时长：退场结束后球才硬切到新状态（与原片节奏一致） */
@@ -377,18 +408,18 @@ function wipeMask(gradient: string): CSSProperties {
   return {
     WebkitMaskImage: gradient,
     maskImage: gradient,
-    WebkitMaskSize: "300% 100%",
-    maskSize: "300% 100%",
-    WebkitMaskRepeat: "no-repeat",
-    maskRepeat: "no-repeat",
+    WebkitMaskSize: '300% 100%',
+    maskSize: '300% 100%',
+    WebkitMaskRepeat: 'no-repeat',
+    maskRepeat: 'no-repeat',
   }
 }
 const LABEL_IN_STYLE: CSSProperties = {
-  ...wipeMask("linear-gradient(90deg, #000 33.4%, transparent 66.6%)"),
+  ...wipeMask('linear-gradient(90deg, #000 33.4%, transparent 66.6%)'),
   animation: `thinking-label-in ${LABEL_IN_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
 }
 const LABEL_OUT_STYLE: CSSProperties = {
-  ...wipeMask("linear-gradient(90deg, transparent 33.4%, #000 66.6%)"),
+  ...wipeMask('linear-gradient(90deg, transparent 33.4%, #000 66.6%)'),
   animation: `thinking-label-out ${LABEL_OUT_MS}ms cubic-bezier(0.4, 0, 1, 1) forwards`,
 }
 
@@ -420,7 +451,7 @@ export function ThinkingLoader({ state, interval = 1400, size = 88, className }:
       return
     }
     const timer = setInterval(() => {
-      setAutoIndex((i) => (i + 1) % THINKING_LOADER_STATES.length)
+      setAutoIndex(i => (i + 1) % THINKING_LOADER_STATES.length)
     }, interval)
     return () => clearInterval(timer)
   }, [state, interval])
@@ -435,17 +466,18 @@ export function ThinkingLoader({ state, interval = 1400, size = 88, className }:
   }, [leaving, target, reducedMotion])
 
   const labelStyle = reducedMotion
-    ? { animation: "thinking-label-fade 200ms ease-out both" }
+    ? { animation: 'thinking-label-fade 200ms ease-out both' }
     : leaving
       ? LABEL_OUT_STYLE
       : LABEL_IN_STYLE
 
   return (
-    <div className={cn("flex flex-col items-center gap-3", className)}>
+    <div className={cn('flex flex-col items-center gap-3', className)}>
       <style>{LABEL_KEYFRAMES}</style>
       <ThinkingOrb state={shown} size={size} />
       <span key={shown} className="text-ui text-fg-secondary" style={labelStyle}>
-        {THINKING_STATE_LABELS[shown]}…
+        {THINKING_STATE_LABELS[shown]}
+        …
       </span>
     </div>
   )

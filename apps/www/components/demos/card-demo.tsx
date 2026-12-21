@@ -1,6 +1,6 @@
-"use client"
+'use client'
 
-import { Button } from "@/registry/mayumi/ui/button"
+import { Button } from '@/registry/mayumi/ui/button'
 import {
   Card,
   CardContent,
@@ -8,7 +8,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/registry/mayumi/ui/card"
+} from '@/registry/mayumi/ui/card'
 
 export function CardDemo() {
   return (

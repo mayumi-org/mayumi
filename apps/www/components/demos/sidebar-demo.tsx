@@ -1,17 +1,17 @@
-"use client"
+'use client'
 
-import { useState } from "react"
-import { Bluetooth, Wifi } from "lucide-react"
+import { useState } from 'react'
+import { Bluetooth, Wifi } from 'lucide-react'
 
-import { Button } from "@/registry/mayumi/ui/button"
-import { SearchField } from "@/registry/mayumi/ui/search-field"
-import { Sidebar } from "@/registry/mayumi/ui/sidebar"
+import { Button } from '@/registry/mayumi/ui/button'
+import { SearchField } from '@/registry/mayumi/ui/search-field'
+import { Sidebar } from '@/registry/mayumi/ui/sidebar'
 import {
   SidebarNav,
   SidebarNavIcon,
   SidebarNavItem,
-} from "@/registry/mayumi/ui/sidebar-nav"
-import { Window, WindowBody } from "@/registry/mayumi/ui/window"
+} from '@/registry/mayumi/ui/sidebar-nav'
+import { Window, WindowBody } from '@/registry/mayumi/ui/window'
 
 export function SidebarDemo() {
   const [collapsed, setCollapsed] = useState(false)
@@ -36,8 +36,8 @@ export function SidebarDemo() {
           </SidebarNav>
         </Sidebar>
         <div className="flex flex-1 items-start p-4">
-          <Button onClick={() => setCollapsed((c) => !c)}>
-            {collapsed ? "展开侧栏" : "收起侧栏"}
+          <Button onClick={() => setCollapsed(c => !c)}>
+            {collapsed ? '展开侧栏' : '收起侧栏'}
           </Button>
         </div>
       </WindowBody>

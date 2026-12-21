@@ -1,4 +1,4 @@
-import { Checkbox } from "@/registry/mayumi/ui/checkbox"
+import { Checkbox } from '@/registry/mayumi/ui/checkbox'
 
 export function CheckboxDemo() {
   return (

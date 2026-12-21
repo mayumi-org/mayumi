@@ -1,11 +1,11 @@
-"use client"
+'use client'
 
-import { Check, ChevronLeft, ChevronRight, Plus } from "lucide-react"
-import { useReducedMotion } from "motion/react"
-import { type ReactNode, useEffect, useRef, useState } from "react"
+import { Check, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { useReducedMotion } from 'motion/react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 
-import { cn } from "@/registry/mayumi/lib/utils"
-import { Button } from "@/registry/mayumi/ui/button"
+import { cn } from '@/registry/mayumi/lib/utils'
+import { Button } from '@/registry/mayumi/ui/button'
 
 /**
  * 倾斜 + 高光跟随的样式。用内联 <style> 而不是 .css 文件：registry 组件会被
@@ -89,7 +89,7 @@ const viewGalleryStyles = `
 }
 `
 
-type PreviewPosition = "active" | "after" | "before"
+type PreviewPosition = 'active' | 'after' | 'before'
 
 /**
  * 临界阻尼弹簧（response 单位：秒）。逐帧积分驱动 transform，比 CSS transition
@@ -144,7 +144,7 @@ interface TiltState {
  * 指针悬停时的 3D 倾斜 + 高光跟随。只在 active slide、精细指针、非 reduced-motion
  * 下生效；slide 失活或指针离开时弹簧回位并清掉内联样式。
  */
-export function useViewGalleryTilt({ active, position }: { active: boolean; position: PreviewPosition }) {
+export function useViewGalleryTilt({ active, position }: { active: boolean, position: PreviewPosition }) {
   const slideRef = useRef<HTMLDivElement>(null)
   const previewRef = useRef<HTMLDivElement>(null)
   const tiltRef = useRef<TiltState | null>(null)
@@ -157,29 +157,40 @@ export function useViewGalleryTilt({ active, position }: { active: boolean; posi
       return
     }
 
-    const finePointer =
-      typeof globalThis.matchMedia === "function"
-        ? globalThis.matchMedia("(hover: hover) and (pointer: fine)")
+    const finePointer
+      = typeof globalThis.matchMedia === 'function'
+        ? globalThis.matchMedia('(hover: hover) and (pointer: fine)')
         : { matches: false }
     const base = {
       x: 1,
-      y: position === "before" ? -12 : position === "after" ? 12 : 7,
-      z: position === "before" ? -0.35 : 0.35,
+      y: position === 'before'
+        ? -12
+        : position === 'after'
+          ? 12
+          : 7,
+      z: position === 'before'
+        ? -0.35
+        : 0.35,
     }
 
     const renderTilt = (state: TiltState) => {
       state.popover.style.transform = `perspective(1200px) rotateY(${state.rotateY.value}deg) rotateX(${state.rotateX.value}deg) rotateZ(${base.z}deg) scale(${state.scale.value})`
-      state.popover.style.setProperty("--glow-x", `${state.glowX}px`)
-      state.popover.style.setProperty("--glow-y", `${state.glowY}px`)
-      state.popover.style.setProperty("--glow-opacity", state.opacity.value.toFixed(3))
+      state.popover.style.setProperty('--glow-x', `${state.glowX}px`)
+      state.popover.style.setProperty('--glow-y', `${state.glowY}px`)
+      state.popover.style.setProperty('--glow-opacity', state.opacity.value.toFixed(3))
     }
 
-    const springsFor = (state: TiltState) => [state.rotateX, state.rotateY, state.scale, state.opacity]
+    const springsFor = (state: TiltState) => [
+      state.rotateX,
+      state.rotateY,
+      state.scale,
+      state.opacity,
+    ]
 
     const finish = (state: TiltState) => {
       if (state.opacity.target === 0) {
-        state.popover.style.transform = ""
-        state.popover.style.setProperty("--glow-opacity", "0")
+        state.popover.style.transform = ''
+        state.popover.style.setProperty('--glow-opacity', '0')
         delete state.popover.dataset.tilting
         if (tiltRef.current === state) {
           tiltRef.current = null
@@ -195,11 +206,11 @@ export function useViewGalleryTilt({ active, position }: { active: boolean; posi
         spring.step(dt)
       }
       renderTilt(state)
-      if (springsFor(state).every((spring) => spring.settled())) {
+      if (springsFor(state).every(spring => spring.settled())) {
         finish(state)
         return
       }
-      state.frame = requestAnimationFrame((nextTime) => animate(state, nextTime))
+      state.frame = requestAnimationFrame(nextTime => animate(state, nextTime))
     }
 
     const schedule = (state: TiltState) => {
@@ -207,7 +218,7 @@ export function useViewGalleryTilt({ active, position }: { active: boolean; posi
         return
       }
       state.previousTime = performance.now()
-      state.frame = requestAnimationFrame((nextTime) => animate(state, nextTime))
+      state.frame = requestAnimationFrame(nextTime => animate(state, nextTime))
     }
 
     const reset = (immediate = false) => {
@@ -224,8 +235,8 @@ export function useViewGalleryTilt({ active, position }: { active: boolean; posi
           cancelAnimationFrame(state.frame)
         }
         state.frame = null
-        state.popover.style.transform = ""
-        state.popover.style.setProperty("--glow-opacity", "0")
+        state.popover.style.transform = ''
+        state.popover.style.setProperty('--glow-opacity', '0')
         delete state.popover.dataset.tilting
         tiltRef.current = null
         return
@@ -234,7 +245,7 @@ export function useViewGalleryTilt({ active, position }: { active: boolean; posi
     }
 
     const track = (event: PointerEvent) => {
-      if (!active || reducedMotion || !finePointer.matches || event.pointerType === "touch") {
+      if (!active || reducedMotion || !finePointer.matches || event.pointerType === 'touch') {
         return
       }
       let state = tiltRef.current
@@ -261,18 +272,18 @@ export function useViewGalleryTilt({ active, position }: { active: boolean; posi
       state.glowX = x
       state.glowY = y
       state.opacity.target = 1
-      preview.dataset.tilting = "true"
+      preview.dataset.tilting = 'true'
       schedule(state)
     }
 
     const leave = () => reset()
-    slide.addEventListener("pointerenter", track)
-    slide.addEventListener("pointermove", track)
-    slide.addEventListener("pointerleave", leave)
+    slide.addEventListener('pointerenter', track)
+    slide.addEventListener('pointermove', track)
+    slide.addEventListener('pointerleave', leave)
     return () => {
-      slide.removeEventListener("pointerenter", track)
-      slide.removeEventListener("pointermove", track)
-      slide.removeEventListener("pointerleave", leave)
+      slide.removeEventListener('pointerenter', track)
+      slide.removeEventListener('pointermove', track)
+      slide.removeEventListener('pointerleave', leave)
       reset(true)
     }
   }, [active, position, reducedMotion])
@@ -311,7 +322,11 @@ function GallerySlide({
   slideWidth: number
 }) {
   const isActive = index === active
-  const position: PreviewPosition = index < active ? "before" : index > active ? "after" : "active"
+  const position: PreviewPosition = index < active
+    ? 'before'
+    : index > active
+      ? 'after'
+      : 'active'
   const { slideRef, previewRef } = useViewGalleryTilt({ active: isActive, position })
 
   return (
@@ -323,14 +338,16 @@ function GallerySlide({
       aria-hidden={!isActive}
       inert={!isActive}
       className={cn(
-        "view-gallery-slide flex shrink-0 snap-center flex-col transition-[opacity,transform] duration-200",
-        isActive ? "scale-100 opacity-100" : "pointer-events-none scale-[.91] opacity-30",
+        'view-gallery-slide flex shrink-0 snap-center flex-col transition-[opacity,transform] duration-200',
+        isActive ? 'scale-100 opacity-100' : 'pointer-events-none scale-[.91] opacity-30',
       )}
-      style={{ flexBasis: slideWidth, maxWidth: "85vw" }}
+      style={{ flexBasis: slideWidth, maxWidth: '85vw' }}
     >
       <span className="sr-only">
         {item.name}
-        {item.description ? `: ${item.description}` : ""}
+        {item.description
+          ? `: ${item.description}`
+          : ''}
       </span>
       <div ref={previewRef} className="view-gallery-preview">
         {item.preview}
@@ -344,7 +361,7 @@ function GallerySlide({
  * 悬停时预览卡 3D 倾斜并跟随指针打光。通过 items 传入任意预览内容，onApply 接管持久化。
  */
 export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, className }: ViewGalleryProps) {
-  const appliedIndex = Math.max(0, items.findIndex((item) => item.id === appliedId))
+  const appliedIndex = Math.max(0, items.findIndex(item => item.id === appliedId))
   const [active, setActive] = useState(appliedIndex)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -359,9 +376,9 @@ export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, class
   // 首次渲染把已应用项滚到居中（无动画，避免入场横跳）
   useEffect(() => {
     const carousel = carouselRef.current
-    const slide = carousel?.querySelectorAll<HTMLElement>("[data-view-gallery-slide]")[appliedIndex]
+    const slide = carousel?.querySelectorAll<HTMLElement>('[data-view-gallery-slide]')[appliedIndex]
     if (carousel && slide) {
-      carousel.scrollTo?.({ left: slide.offsetLeft - (carousel.clientWidth - slide.clientWidth) / 2, behavior: "auto" })
+      carousel.scrollTo?.({ left: slide.offsetLeft - (carousel.clientWidth - slide.clientWidth) / 2, behavior: 'auto' })
     }
     return () => {
       globalThis.clearTimeout(scrollSyncTimer.current)
@@ -377,13 +394,17 @@ export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, class
   function goTo(index: number) {
     const next = Math.max(0, Math.min(items.length - 1, index))
     const carousel = carouselRef.current
-    const slide = carousel?.querySelectorAll<HTMLElement>("[data-view-gallery-slide]")[next]
+    const slide = carousel?.querySelectorAll<HTMLElement>('[data-view-gallery-slide]')[next]
     programmaticScroll.current = true
     globalThis.clearTimeout(programmaticTimer.current)
     programmaticTimer.current = globalThis.setTimeout(() => {
       programmaticScroll.current = false
     }, 400)
-    slide?.scrollIntoView?.({ behavior: reducedMotion ? "auto" : "smooth", inline: "center", block: "nearest" })
+    slide?.scrollIntoView?.({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    })
     setActive(next)
   }
 
@@ -395,7 +416,7 @@ export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, class
     const center = carousel.getBoundingClientRect().left + carousel.clientWidth / 2
     let closest = active
     let distance = Number.POSITIVE_INFINITY
-    for (const [index, slide] of carousel.querySelectorAll<HTMLElement>("[data-view-gallery-slide]").entries()) {
+    for (const [index, slide] of carousel.querySelectorAll<HTMLElement>('[data-view-gallery-slide]').entries()) {
       const rect = slide.getBoundingClientRect()
       const nextDistance = Math.abs(rect.left + rect.width / 2 - center)
       if (nextDistance < distance) {
@@ -429,9 +450,11 @@ export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, class
     setError(null)
     try {
       await onApply(activeItem.id)
-    } catch {
-      setError("Couldn't apply. Try again.")
-    } finally {
+    }
+    catch {
+      setError('Couldn\'t apply. Try again.')
+    }
+    finally {
       setSaving(false)
     }
   }
@@ -447,7 +470,7 @@ export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, class
           aria-label="Previous"
           disabled={active === 0}
           onClick={() => goTo(active - 1)}
-          className="absolute left-0 top-1/2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-fg-secondary transition-opacity disabled:opacity-25"
+          className="absolute top-1/2 left-0 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-fg-secondary transition-opacity disabled:opacity-25"
         >
           <ChevronLeft aria-hidden="true" className="size-4" />
         </button>
@@ -459,15 +482,16 @@ export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, class
           onScroll={scheduleScrollSync}
           onScrollEnd={finishScroll}
           onKeyDown={(event) => {
-            if (event.key === "ArrowRight") {
+            if (event.key === 'ArrowRight') {
               event.preventDefault()
               goTo(active + 1)
-            } else if (event.key === "ArrowLeft") {
+            }
+            else if (event.key === 'ArrowLeft') {
               event.preventDefault()
               goTo(active - 1)
             }
           }}
-          className="flex snap-x snap-mandatory gap-9 overflow-x-auto py-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory [scrollbar-width:none] gap-9 overflow-x-auto py-7 [&::-webkit-scrollbar]:hidden"
           style={{ paddingInline: `max(24px, calc(50% - ${slideWidth / 2}px))` }}
         >
           {items.map((item, index) => (
@@ -479,7 +503,7 @@ export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, class
           aria-label="Next"
           disabled={active === items.length - 1}
           onClick={() => goTo(active + 1)}
-          className="absolute right-0 top-1/2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-fg-secondary transition-opacity disabled:opacity-25"
+          className="absolute top-1/2 right-0 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-surface text-fg-secondary transition-opacity disabled:opacity-25"
         >
           <ChevronRight aria-hidden="true" className="size-4" />
         </button>
@@ -497,8 +521,10 @@ export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, class
               aria-current={index === active}
               onClick={() => goTo(index)}
               className={cn(
-                "size-1.5 rounded-full transition-[background-color,transform]",
-                index === active ? "scale-125 bg-fg" : "bg-fg-tertiary",
+                'size-1.5 rounded-full transition-[background-color,transform]',
+                index === active
+                  ? 'scale-125 bg-fg'
+                  : 'bg-fg-tertiary',
               )}
             />
           ))}
@@ -512,12 +538,22 @@ export function ViewGallery({ items, appliedId, onApply, slideWidth = 367, class
             aria-pressed={isApplied}
             className="min-w-[220px]"
           >
-            {isApplied ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />}
-            {saving ? "Saving…" : isApplied ? `${activeItem.name} selected` : `Use ${activeItem.name}`}
+            {isApplied
+              ? <Check aria-hidden="true" />
+              : <Plus aria-hidden="true" />}
+            {saving
+              ? 'Saving…'
+              : isApplied
+                ? `${activeItem.name} selected`
+                : `Use ${activeItem.name}`}
           </Button>
         )}
         {appliedId !== undefined && appliedItem && (
-          <p className="mt-2 text-[11px] text-fg-tertiary">Applied: {appliedItem.name}</p>
+          <p className="mt-2 text-[11px] text-fg-tertiary">
+            Applied:
+            {' '}
+            {appliedItem.name}
+          </p>
         )}
         {error && (
           <p role="alert" className="mt-2 text-ui text-danger">

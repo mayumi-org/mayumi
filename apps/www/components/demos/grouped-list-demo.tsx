@@ -1,32 +1,32 @@
-"use client"
+'use client'
 
-import { AppWindow, Moon } from "lucide-react"
+import { AppWindow, Moon } from 'lucide-react'
 
-import { GroupedList, GroupedListItem } from "@/registry/mayumi/ui/grouped-list"
-import { SidebarNavIcon } from "@/registry/mayumi/ui/sidebar-nav"
-import { Switch } from "@/registry/mayumi/ui/switch"
+import { GroupedList, GroupedListItem } from '@/registry/mayumi/ui/grouped-list'
+import { SidebarNavIcon } from '@/registry/mayumi/ui/sidebar-nav'
+import { Switch } from '@/registry/mayumi/ui/switch'
 
 export function GroupedListDemo() {
   return (
     <div className="w-full max-w-md space-y-4">
       <GroupedList>
         <GroupedListItem
-          icon={
+          icon={(
             <SidebarNavIcon className="bg-traffic-minimize">
               <Moon aria-hidden="true" />
             </SidebarNavIcon>
-          }
+          )}
           label="专注模式"
           value="0"
           chevron
           onClick={() => {}}
         />
         <GroupedListItem
-          icon={
+          icon={(
             <SidebarNavIcon className="bg-traffic-close">
               <AppWindow aria-hidden="true" />
             </SidebarNavIcon>
-          }
+          )}
           label="App 管理"
           value="2"
           chevron

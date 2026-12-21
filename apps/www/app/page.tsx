@@ -1,10 +1,10 @@
-import Link from "next/link"
+import Link from 'next/link'
 
-import { CodeBlock } from "@/components/code-block"
-import { SettingsWindow } from "@/components/demos/settings-window"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { Button } from "@/registry/mayumi/ui/button"
-import { Kbd } from "@/registry/mayumi/ui/kbd"
+import { CodeBlock } from '@/components/code-block'
+import { SettingsWindow } from '@/components/demos/settings-window'
+import { ThemeToggle } from '@/components/theme-toggle'
+import { Button } from '@/registry/mayumi/ui/button'
+import { Kbd } from '@/registry/mayumi/ui/kbd'
 
 const REGISTRY_CONFIG = `{
   "registries": {
@@ -28,7 +28,7 @@ export default function Home() {
       </nav>
 
       <section className="py-16 text-center">
-        <h1 className="text-4xl font-semibold sm:text-5xl tracking-[-0.02em] text-fg">
+        <h1 className="text-4xl font-semibold tracking-[-0.02em] text-fg sm:text-5xl">
           Mac-style React 组件
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-ui leading-relaxed text-fg-secondary">
@@ -42,7 +42,9 @@ export default function Home() {
             </Button>
           </Link>
           <p className="flex items-center gap-1 text-xs text-fg-tertiary">
-            或按 <Kbd>⌘</Kbd>
+            或按
+            {' '}
+            <Kbd>⌘</Kbd>
             <Kbd>K</Kbd>
           </p>
         </div>
@@ -69,7 +71,9 @@ export default function Home() {
       </section>
 
       <footer className="mt-24 border-t border-border pt-6 text-center text-xs text-fg-tertiary">
-        MIT · <a className="hover:text-fg" href="https://github.com/mayumi-org/mayumi">GitHub</a>
+        MIT ·
+        {' '}
+        <a className="hover:text-fg" href="https://github.com/mayumi-org/mayumi">GitHub</a>
       </footer>
     </main>
   )

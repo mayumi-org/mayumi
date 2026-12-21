@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import {
   Select,
@@ -6,7 +6,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/registry/mayumi/ui/select"
+} from '@/registry/mayumi/ui/select'
 
 export function SelectDemo() {
   return (

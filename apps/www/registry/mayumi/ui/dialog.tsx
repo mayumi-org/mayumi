@@ -1,14 +1,14 @@
-import { Dialog as BaseDialog } from "@base-ui/react/dialog"
-import { type VariantProps, cva } from "class-variance-authority"
+import { Dialog as BaseDialog } from '@base-ui/react/dialog'
+import { type VariantProps, cva } from 'class-variance-authority'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 const Dialog = BaseDialog.Root
 const DialogTrigger = BaseDialog.Trigger
 const DialogClose = BaseDialog.Close
 
 const dialogContentVariants = cva(
-  "mayumi-vibrancy-thick fixed top-1/2 left-1/2 w-96 -translate-x-1/2 -translate-y-1/2 rounded-window border border-border p-5 shadow-[var(--shadow-overlay)] outline-none",
+  'mayumi-vibrancy-thick fixed top-1/2 left-1/2 w-96 -translate-1/2 rounded-window border border-border p-5 shadow-[var(--shadow-overlay)] outline-none',
   {
     variants: {
       /**
@@ -17,39 +17,41 @@ const dialogContentVariants = cva(
        */
       transition: {
         default:
-          "transition-[scale,opacity] duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-97 motion-safe:data-starting-style:scale-97",
-        instant: "",
+          'transition-[scale,opacity] duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-ending-style:scale-97 motion-safe:data-starting-style:scale-97',
+        instant: '',
       },
       variant: {
-        default: "",
-        alert: "",
+        default: '',
+        alert: '',
       },
     },
-    defaultVariants: { transition: "default", variant: "default" },
-  }
+    defaultVariants: { transition: 'default', variant: 'default' },
+  },
 )
 
-const dialogBackdropVariants = cva("fixed inset-0 bg-scrim", {
+const dialogBackdropVariants = cva('fixed inset-0 bg-scrim', {
   variants: {
     transition: {
       default:
-        "transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0",
-      instant: "",
+        'transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0',
+      instant: '',
     },
   },
-  defaultVariants: { transition: "default" },
+  defaultVariants: { transition: 'default' },
 })
 
 function DialogContent({
   className,
   children,
   transition,
-  variant = "default",
+  variant = 'default',
   role,
   ...props
-}: React.ComponentProps<typeof BaseDialog.Popup> &
-  VariantProps<typeof dialogContentVariants>) {
-  const resolvedRole = role ?? (variant === "alert" ? "alertdialog" : undefined)
+}: React.ComponentProps<typeof BaseDialog.Popup>
+  & VariantProps<typeof dialogContentVariants>) {
+  const resolvedRole = role ?? (variant === 'alert'
+    ? 'alertdialog'
+    : undefined)
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop
@@ -58,10 +60,12 @@ function DialogContent({
       />
       <BaseDialog.Popup
         {...props}
-        {...(resolvedRole ? { role: resolvedRole } : {})}
+        {...(resolvedRole
+          ? { role: resolvedRole }
+          : {})}
         data-slot="dialog-content"
-        data-variant={variant ?? "default"}
-        data-transition={transition ?? "default"}
+        data-variant={variant ?? 'default'}
+        data-transition={transition ?? 'default'}
         className={cn(dialogContentVariants({ transition, variant, className }))}
       >
         {children}
@@ -78,7 +82,7 @@ function DialogTitle({
     <BaseDialog.Title
       {...props}
       data-slot="dialog-title"
-      className={cn("text-ui leading-tight font-semibold text-fg", className)}
+      className={cn('text-ui leading-tight font-semibold text-fg', className)}
     />
   )
 }
@@ -91,7 +95,7 @@ function DialogDescription({
     <BaseDialog.Description
       {...props}
       data-slot="dialog-description"
-      className={cn("mt-1 text-ui leading-normal text-fg-secondary", className)}
+      className={cn('mt-1 text-ui leading-normal text-fg-secondary', className)}
     />
   )
 }

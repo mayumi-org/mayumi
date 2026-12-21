@@ -1,9 +1,9 @@
-"use client"
+'use client'
 
-import { useEffect, useRef } from "react"
-import { useReducedMotion } from "motion/react"
+import { useEffect, useRef } from 'react'
+import { useReducedMotion } from 'motion/react'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 /**
  * PixelWaveform —— 像素均衡器波形带（Canvas 2D）。
@@ -16,7 +16,7 @@ import { cn } from "@/registry/mayumi/lib/utils"
  * 不需要 WebGL：每帧 ~800 个矩形的 2D 绘制足够便宜。
  */
 
-export type VoiceWaveState = "idle" | "listening" | "thinking" | "speaking"
+export type VoiceWaveState = 'idle' | 'listening' | 'thinking' | 'speaking'
 
 interface StateStyle {
   /** 色相起点与跨度（沿 x 轴） */
@@ -33,10 +33,38 @@ interface StateStyle {
 }
 
 const STATE_STYLES: Record<VoiceWaveState, StateStyle> = {
-  idle: { hueStart: 185, hueRange: 40, amplitude: 0.14, speed: 0.35, spread: 1, particles: false },
-  listening: { hueStart: 0, hueRange: 300, amplitude: 1, speed: 1, spread: 1, particles: true },
-  thinking: { hueStart: 130, hueRange: 180, amplitude: 0.45, speed: 0.55, spread: 0.55, particles: false },
-  speaking: { hueStart: 165, hueRange: 60, amplitude: 0.6, speed: 0.8, spread: 1, particles: false },
+  idle: {
+    hueStart: 185,
+    hueRange: 40,
+    amplitude: 0.14,
+    speed: 0.35,
+    spread: 1,
+    particles: false,
+  },
+  listening: {
+    hueStart: 0,
+    hueRange: 300,
+    amplitude: 1,
+    speed: 1,
+    spread: 1,
+    particles: true,
+  },
+  thinking: {
+    hueStart: 130,
+    hueRange: 180,
+    amplitude: 0.45,
+    speed: 0.55,
+    spread: 0.55,
+    particles: false,
+  },
+  speaking: {
+    hueStart: 165,
+    hueRange: 60,
+    amplitude: 0.6,
+    speed: 0.8,
+    spread: 1,
+    particles: false,
+  },
 }
 
 interface Particle {
@@ -76,7 +104,7 @@ export function PixelWaveform({ state, height = 64, analyser = null, className }
     if (!canvas) {
       return
     }
-    const ctx = canvas.getContext("2d")
+    const ctx = canvas.getContext('2d')
     if (!ctx) {
       return
     }
@@ -106,7 +134,9 @@ export function PixelWaveform({ state, height = 64, analyser = null, className }
     const render = (now: number) => {
       raf = requestAnimationFrame(render)
       const style = STATE_STYLES[stateRef.current]
-      const t = reducedMotion ? 0 : ((now - start) / 1000) * style.speed
+      const t = reducedMotion
+        ? 0
+        : ((now - start) / 1000) * style.speed
       const h = canvas.height / (Math.min(globalThis.devicePixelRatio || 1, 2))
       ctx.clearRect(0, 0, width, h)
 
@@ -117,8 +147,8 @@ export function PixelWaveform({ state, height = 64, analyser = null, className }
 
       // 实时音频：listening（麦克风输入）或 speaking（VoicePlayer 播放）且已接入 analyser 时读取频谱
       const node = analyserRef.current
-      const live =
-        node !== null && (stateRef.current === "listening" || stateRef.current === "speaking")
+      const live
+        = node !== null && (stateRef.current === 'listening' || stateRef.current === 'speaking')
       if (live) {
         if (!freq || freq.length !== node.frequencyBinCount) {
           freq = new Uint8Array(new ArrayBuffer(node.frequencyBinCount))
@@ -132,16 +162,19 @@ export function PixelWaveform({ state, height = 64, analyser = null, className }
       for (let col = 0; col < cols; col++) {
         const nx = col / cols // 归一化位置 0–1
         // 多频正弦叠加出平滑的伪随机振幅
-        const wave =
-          Math.sin(nx * 9.2 + t * 2.3) * 0.45 + Math.sin(nx * 17.7 - t * 1.6) * 0.3 + Math.sin(nx * 4.1 + t * 3.1) * 0.25
+        const wave
+          = Math.sin(nx * 9.2 + t * 2.3) * 0.45 + Math.sin(nx * 17.7 - t * 1.6) * 0.3 + Math.sin(nx * 4.1 + t * 3.1) * 0.25
         // listening 时中部更活跃（高斯包络）
-        const envelope = stateRef.current === "listening" ? Math.exp(-((nx - 0.5) ** 2) / (2 * 0.2 ** 2)) * 0.5 + 0.5 : 1
+        const envelope = stateRef.current === 'listening'
+          ? Math.exp(-((nx - 0.5) ** 2) / (2 * 0.2 ** 2)) * 0.5 + 0.5
+          : 1
         let amp: number
         if (live && freq) {
           // 真实频谱：语音能量集中在低频，取前 1/3 频段映射到列，适度增益
           const bin = Math.min(freq.length - 1, Math.floor((nx * freq.length) / 3))
           amp = Math.max(0.06, (freq[bin] / 255) * 1.4)
-        } else {
+        }
+        else {
           amp = Math.max(0.06, (0.5 + 0.5 * wave) * style.amplitude * envelope)
         }
         const rows = Math.max(1, Math.round(amp * maxRows))
@@ -150,8 +183,12 @@ export function PixelWaveform({ state, height = 64, analyser = null, className }
         for (let row = 0; row < rows; row++) {
           const isTop = row === rows - 1
           // 列顶高光，底部像素压低亮度形成纵深
-          const lightness = isTop ? 78 : 48 + (row / Math.max(1, rows)) * 14
-          const alpha = isTop ? 0.95 : 0.55 + (row / Math.max(1, rows)) * 0.3
+          const lightness = isTop
+            ? 78
+            : 48 + (row / Math.max(1, rows)) * 14
+          const alpha = isTop
+            ? 0.95
+            : 0.55 + (row / Math.max(1, rows)) * 0.3
           ctx.fillStyle = `hsl(${hue} 85% ${lightness}% / ${alpha})`
           ctx.fillRect(originX + col * CELL, h - (row + 1) * CELL, PIXEL, PIXEL)
         }
@@ -186,7 +223,8 @@ export function PixelWaveform({ state, height = 64, analyser = null, className }
     if (reducedMotion) {
       render(start)
       cancelAnimationFrame(raf)
-    } else {
+    }
+    else {
       raf = requestAnimationFrame(render)
     }
 
@@ -199,7 +237,7 @@ export function PixelWaveform({ state, height = 64, analyser = null, className }
   return (
     <canvas
       ref={canvasRef}
-      className={cn("block w-full", className)}
+      className={cn('block w-full', className)}
       style={{ height }}
       role="img"
       aria-label={`voice waveform: ${state}`}

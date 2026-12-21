@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Button } from "./button"
-import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "./popover"
+import { Button } from './button'
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from './popover'
 
 const meta: Meta<typeof Popover> = {
-  title: "ui/Popover",
+  title: 'ui/Popover',
   component: Popover,
 }
 export default meta

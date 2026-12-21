@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { useState } from "react"
-import { Island, IslandContent } from "./island"
-import { Splitter } from "./splitter"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { Island, IslandContent } from './island'
+import { Splitter } from './splitter'
 
-const meta: Meta<typeof Splitter> = { title: "ui/Splitter", component: Splitter }
+const meta: Meta<typeof Splitter> = { title: 'ui/Splitter', component: Splitter }
 export default meta
 
 function SplitterDemo() {
@@ -25,7 +25,10 @@ function SplitterDemo() {
       />
       <Island style={{ width: rightWidth }} className="shrink-0">
         <IslandContent className="p-4 text-ui text-fg-secondary tabular-nums">
-          Right Island · {rightWidth}px
+          Right Island ·
+          {' '}
+          {rightWidth}
+          px
         </IslandContent>
       </Island>
     </div>

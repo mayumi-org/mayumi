@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import {
   DropdownMenu,
@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/registry/mayumi/ui/dropdown-menu"
+} from '@/registry/mayumi/ui/dropdown-menu'
 
 export function DropdownMenuDemo() {
   return (

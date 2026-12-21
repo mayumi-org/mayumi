@@ -1,6 +1,6 @@
-"use client"
+'use client'
 
-import { ClickRipple } from "./impl/click-ripple"
+import { ClickRipple } from './impl/click-ripple'
 
 export function ClickRippleDemo() {
   return (

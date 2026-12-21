@@ -1,9 +1,9 @@
-"use client"
+'use client'
 
-import { useReducedMotion } from "motion/react"
-import { type PointerEvent, type ReactNode, useRef, useState } from "react"
+import { useReducedMotion } from 'motion/react'
+import { type PointerEvent, type ReactNode, useRef, useState } from 'react'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 /**
  * ClickRipple —— 点击波纹容器。
@@ -63,17 +63,17 @@ export function ClickRipple({ children, duration = 650, className }: ClickRipple
     const rect = event.currentTarget.getBoundingClientRect()
     const id = ++idRef.current
     const ripple = { id, x: event.clientX - rect.left, y: event.clientY - rect.top }
-    setRipples((current) => [...current, ripple])
+    setRipples(current => [...current, ripple])
     setTimeout(() => {
-      setRipples((current) => current.filter((r) => r.id !== id))
+      setRipples(current => current.filter(r => r.id !== id))
     }, duration)
   }
 
   return (
-    <div className={cn("relative overflow-hidden", className)} onPointerDown={spawn}>
+    <div className={cn('relative overflow-hidden', className)} onPointerDown={spawn}>
       <style>{clickRippleStyles}</style>
       {children}
-      {ripples.map((ripple) => (
+      {ripples.map(ripple => (
         <span
           key={ripple.id}
           className="click-ripple"

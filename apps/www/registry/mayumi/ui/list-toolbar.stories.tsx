@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Ellipsis, Minus, Plus } from "lucide-react"
-import { GroupedList, GroupedListItem } from "./grouped-list"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Ellipsis, Minus, Plus } from 'lucide-react'
+import { GroupedList, GroupedListItem } from './grouped-list'
 import {
   ListToolbar,
   ListToolbarButton,
   ListToolbarSeparator,
   ListToolbarSpacer,
-} from "./list-toolbar"
+} from './list-toolbar'
 
 const meta: Meta<typeof ListToolbar> = {
-  title: "ui/ListToolbar",
+  title: 'ui/ListToolbar',
   component: ListToolbar,
 }
 export default meta

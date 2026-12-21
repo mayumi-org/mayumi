@@ -1,4 +1,4 @@
-import { Window, WindowBody } from "@/registry/mayumi/ui/window"
+import { Window, WindowBody } from '@/registry/mayumi/ui/window'
 
 export function WindowDemo() {
   return (

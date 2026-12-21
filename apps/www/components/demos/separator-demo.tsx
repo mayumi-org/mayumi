@@ -1,4 +1,4 @@
-import { Separator } from "@/registry/mayumi/ui/separator"
+import { Separator } from '@/registry/mayumi/ui/separator'
 
 export function SeparatorDemo() {
   return (

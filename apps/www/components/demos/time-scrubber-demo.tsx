@@ -1,4 +1,4 @@
-import { TimeScrubber } from "@/registry/mayumi/ui/time-scrubber"
+import { TimeScrubber } from '@/registry/mayumi/ui/time-scrubber'
 
 export function TimeScrubberDemo() {
   return (

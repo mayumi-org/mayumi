@@ -1,11 +1,11 @@
-"use client"
+'use client'
 
 import {
   SegmentedControl,
   SegmentedControlItem,
   SegmentedControlList,
   SegmentedControlPanel,
-} from "@/registry/mayumi/ui/segmented-control"
+} from '@/registry/mayumi/ui/segmented-control'
 
 export function SegmentedControlDemo() {
   return (
