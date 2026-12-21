@@ -36,6 +36,12 @@ export default await aiou(
             {
               group: ["@/app/**", "@/components/**", "@/lib/docs", "@/lib/docs-source"],
             },
+            {
+              regex: "^(?:\\.{1,2}/)+(?:app|components)(?:/|$)",
+            },
+            {
+              regex: "^(?:\\.{1,2}/)+lib/docs(?:-source)?(?:/|$)",
+            },
           ],
         },
       ],
@@ -56,6 +62,9 @@ export default await aiou(
           patterns: [
             {
               group: ["@/lib/docs", "@/lib/docs-source"],
+            },
+            {
+              regex: "^(?:\\.{1,2}/)+lib/docs(?:-source)?(?:/|$)",
             },
           ],
         },
