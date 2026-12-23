@@ -7,7 +7,7 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: ["ui"],
-      radius: ["window", "card", "control", "icon"],
+      radius: ["window", "island", "card", "control", "icon"],
     },
   },
 })

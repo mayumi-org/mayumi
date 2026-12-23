@@ -1,7 +1,7 @@
-import { Button } from "@/registry/mayumi/ui/button"
-import { TitleBar } from "@/registry/mayumi/ui/titlebar"
-import { Toolbar, ToolbarTitle } from "@/registry/mayumi/ui/toolbar"
-import { Window } from "@/registry/mayumi/ui/window"
+import { Button } from '@/registry/mayumi/ui/button'
+import { TitleBar } from '@/registry/mayumi/ui/titlebar'
+import { Toolbar, ToolbarTitle } from '@/registry/mayumi/ui/toolbar'
+import { Window } from '@/registry/mayumi/ui/window'
 
 export function TitlebarDemo() {
   return (

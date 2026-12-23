@@ -1,4 +1,4 @@
-"use client"
+'use client'
 
 import {
   Command,
@@ -9,12 +9,12 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@/registry/mayumi/ui/command"
-import { Window } from "@/registry/mayumi/ui/window"
+} from '@/registry/mayumi/ui/command'
+import { Window } from '@/registry/mayumi/ui/window'
 
 export function CommandDemo() {
   return (
-    <Window className="h-96 w-full max-w-xl">
+    <Window className="w-full max-w-xl">
       <Command>
         <CommandInput placeholder="搜索命令…" />
         <CommandList>

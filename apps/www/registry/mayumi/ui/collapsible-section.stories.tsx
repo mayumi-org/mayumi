@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   CollapsibleSection,
   CollapsibleSectionPanel,
   CollapsibleSectionTrigger,
-} from "./collapsible-section"
-import { SidebarNav, SidebarNavItem } from "./sidebar-nav"
+} from './collapsible-section'
+import { SidebarNav, SidebarNavItem } from './sidebar-nav'
 
 const meta: Meta<typeof CollapsibleSection> = {
-  title: "ui/CollapsibleSection",
+  title: 'ui/CollapsibleSection',
   component: CollapsibleSection,
 }
 export default meta

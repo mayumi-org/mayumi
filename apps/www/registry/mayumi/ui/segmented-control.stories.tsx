@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   CalendarDays,
   FileText,
@@ -6,16 +6,16 @@ import {
   House,
   Settings,
   UserRound,
-} from "lucide-react"
+} from 'lucide-react'
 import {
   SegmentedControl,
   SegmentedControlItem,
   SegmentedControlList,
   SegmentedControlPanel,
-} from "./segmented-control"
+} from './segmented-control'
 
 const meta: Meta<typeof SegmentedControl> = {
-  title: "ui/SegmentedControl",
+  title: 'ui/SegmentedControl',
   component: SegmentedControl,
 }
 export default meta
@@ -44,12 +44,12 @@ export const Default: StoryObj<typeof SegmentedControl> = {
 }
 
 const ICON_TABS = [
-  { value: "home", label: "首页", icon: House },
-  { value: "calendar", label: "日历", icon: CalendarDays },
-  { value: "globe", label: "网络", icon: Globe },
-  { value: "docs", label: "文稿", icon: FileText },
-  { value: "profile", label: "我的", icon: UserRound },
-  { value: "settings", label: "设置", icon: Settings },
+  { value: 'home', label: '首页', icon: House },
+  { value: 'calendar', label: '日历', icon: CalendarDays },
+  { value: 'globe', label: '网络', icon: Globe },
+  { value: 'docs', label: '文稿', icon: FileText },
+  { value: 'profile', label: '我的', icon: UserRound },
+  { value: 'settings', label: '设置', icon: Settings },
 ]
 
 export const Icon: StoryObj<typeof SegmentedControl> = {

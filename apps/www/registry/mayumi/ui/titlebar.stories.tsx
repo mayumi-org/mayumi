@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Button } from "./button"
-import { TitleBar } from "./titlebar"
-import { Toolbar, ToolbarTitle } from "./toolbar"
-import { Window } from "./window"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Button } from './button'
+import { TitleBar } from './titlebar'
+import { Toolbar, ToolbarTitle } from './toolbar'
+import { Window } from './window'
 
 const meta: Meta<typeof TitleBar> = {
-  title: "ui/TitleBar",
+  title: 'ui/TitleBar',
   component: TitleBar,
 }
 export default meta

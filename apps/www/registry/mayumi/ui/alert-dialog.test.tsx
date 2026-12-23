@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react"
-import userEvent from "@testing-library/user-event"
-import { describe, expect, it } from "vitest"
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
 import {
   AlertDialog,
   AlertDialogClose,
@@ -8,7 +8,7 @@ import {
   AlertDialogDescription,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "./alert-dialog"
+} from './alert-dialog'
 
 function Demo() {
   return (
@@ -23,13 +23,13 @@ function Demo() {
   )
 }
 
-describe("AlertDialog", () => {
-  it("opens on trigger with alertdialog role and closes on action", async () => {
+describe('AlertDialog', () => {
+  it('opens on trigger with alertdialog role and closes on action', async () => {
     render(<Demo />)
-    await userEvent.click(screen.getByRole("button", { name: "Delete feed" }))
-    expect(await screen.findByRole("alertdialog")).toBeInTheDocument()
-    expect(screen.getByText("Delete feed?")).toBeInTheDocument()
-    await userEvent.click(screen.getByRole("button", { name: "Cancel" }))
-    expect(screen.queryByRole("alertdialog")).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Delete feed' }))
+    expect(await screen.findByRole('alertdialog')).toBeInTheDocument()
+    expect(screen.getByText('Delete feed?')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(screen.queryByRole('alertdialog')).toBeNull()
   })
 })

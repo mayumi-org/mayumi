@@ -1,4 +1,4 @@
-import { NumberStepper } from "@/registry/mayumi/ui/number-stepper"
+import { NumberStepper } from '@/registry/mayumi/ui/number-stepper'
 
 export function NumberStepperDemo() {
   return (

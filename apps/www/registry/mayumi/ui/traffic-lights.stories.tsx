@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { TitleBar } from "./titlebar"
-import { TrafficLights } from "./traffic-lights"
-import { Window } from "./window"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { TitleBar } from './titlebar'
+import { TrafficLights } from './traffic-lights'
+import { Window } from './window'
 
 const meta: Meta<typeof TrafficLights> = {
-  title: "ui/TrafficLights",
+  title: 'ui/TrafficLights',
   component: TrafficLights,
 }
 export default meta
@@ -17,9 +17,9 @@ export const Controls: Story = {
       <Window className="w-[360px]">
         <TitleBar>
           <TrafficLights
-            onClose={() => console.log("close")}
-            onMinimize={() => console.log("minimize")}
-            onZoom={() => console.log("zoom")}
+            onClose={() => console.warn('close')}
+            onMinimize={() => console.warn('minimize')}
+            onZoom={() => console.warn('zoom')}
           />
         </TitleBar>
       </Window>

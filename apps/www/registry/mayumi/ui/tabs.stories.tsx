@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Tabs, TabsList, TabsPanel, TabsTab } from './tabs'
 
-const meta: Meta<typeof Tabs> = { title: "ui/Tabs", component: Tabs }
+const meta: Meta<typeof Tabs> = { title: 'ui/Tabs', component: Tabs }
 export default meta
 
 export const Default: StoryObj<typeof Tabs> = {

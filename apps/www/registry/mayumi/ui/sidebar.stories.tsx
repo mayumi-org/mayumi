@@ -1,14 +1,14 @@
-import { useState } from "react"
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Bluetooth, Wifi } from "lucide-react"
-import { Button } from "./button"
-import { SearchField } from "./search-field"
-import { Sidebar } from "./sidebar"
-import { SidebarNav, SidebarNavIcon, SidebarNavItem } from "./sidebar-nav"
-import { Window, WindowBody } from "./window"
+import { useState } from 'react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Bluetooth, Wifi } from 'lucide-react'
+import { Button } from './button'
+import { SearchField } from './search-field'
+import { Sidebar } from './sidebar'
+import { SidebarNav, SidebarNavIcon, SidebarNavItem } from './sidebar-nav'
+import { Window, WindowBody } from './window'
 
 const meta: Meta<typeof Sidebar> = {
-  title: "ui/Sidebar",
+  title: 'ui/Sidebar',
   component: Sidebar,
 }
 export default meta
@@ -39,8 +39,8 @@ function CollapsibleDemo() {
             </SidebarNav>
           </Sidebar>
           <div className="flex flex-1 items-start p-4">
-            <Button onClick={() => setCollapsed((c) => !c)}>
-              {collapsed ? "展开侧栏" : "收起侧栏"}
+            <Button onClick={() => setCollapsed(c => !c)}>
+              {collapsed ? '展开侧栏' : '收起侧栏'}
             </Button>
           </div>
         </WindowBody>
@@ -49,4 +49,6 @@ function CollapsibleDemo() {
   )
 }
 
-export const Collapsible: Story = { render: () => <CollapsibleDemo /> }
+export const Collapsible: Story = {
+  render: () => <CollapsibleDemo />,
+}

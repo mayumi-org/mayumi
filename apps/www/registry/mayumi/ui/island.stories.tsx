@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Button } from "./button"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Button } from './button'
 import {
   Island,
   IslandContent,
   IslandFooter,
   IslandHeader,
   IslandTitle,
-} from "./island"
+} from './island'
 
-const meta: Meta<typeof Island> = { title: "ui/Island", component: Island }
+const meta: Meta<typeof Island> = { title: 'ui/Island', component: Island }
 export default meta
 
 export const Default: StoryObj<typeof Island> = {

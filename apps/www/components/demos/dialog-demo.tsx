@@ -1,6 +1,6 @@
-"use client"
+'use client'
 
-import { Button } from "@/registry/mayumi/ui/button"
+import { Button } from '@/registry/mayumi/ui/button'
 import {
   Dialog,
   DialogClose,
@@ -8,7 +8,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
-} from "@/registry/mayumi/ui/dialog"
+} from '@/registry/mayumi/ui/dialog'
 
 export function DialogDemo() {
   return (

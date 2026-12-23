@@ -1,16 +1,16 @@
-import { codeToHtml } from "shiki"
-import type { BundledLanguage } from "shiki"
+import { codeToHtml } from 'shiki'
+import type { BundledLanguage } from 'shiki'
 
 export async function CodeBlock({
   code,
-  lang = "tsx",
+  lang = 'tsx',
 }: {
   code: string
   lang?: BundledLanguage
 }) {
   const html = await codeToHtml(code, {
     lang,
-    themes: { light: "github-light", dark: "github-dark" },
+    themes: { light: 'github-light', dark: 'github-dark' },
     defaultColor: false,
   })
   return (

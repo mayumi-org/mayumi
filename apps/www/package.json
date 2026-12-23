@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "shadcn build && next build",
+    "dev": "node scripts/build-registry-sources.mjs && next dev",
+    "build": "shadcn build && node scripts/build-registry-sources.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
@@ -26,6 +26,9 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@aiou/eslint-config": "^4.0.0",
+    "@aiou/eslint-ignore": "^0.6.4",
+    "@aiou/eslint-plugin-progress": "^0.4.1",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.2",
@@ -34,8 +37,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.1.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.3.2",
+    "eslint": "^10.17.0",
     "jsdom": "^30.0.1",
     "shadcn": "^4.19.0",
     "tailwindcss": "^4",

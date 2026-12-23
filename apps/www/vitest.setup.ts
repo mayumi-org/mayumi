@@ -1,10 +1,10 @@
-import { afterEach } from "vitest"
-import { cleanup } from "@testing-library/react"
-import "@testing-library/jest-dom/vitest"
+import { afterEach } from 'vitest'
+import { cleanup } from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
 
 afterEach(() => cleanup())
 
-if (typeof window !== "undefined" && !window.matchMedia) {
+if (typeof window !== 'undefined' && !window.matchMedia) {
   window.matchMedia = ((query: string) => ({
     matches: false,
     media: query,
@@ -17,7 +17,7 @@ if (typeof window !== "undefined" && !window.matchMedia) {
   })) as unknown as typeof window.matchMedia
 }
 
-if (typeof window !== "undefined" && !window.ResizeObserver) {
+if (typeof window !== 'undefined' && !window.ResizeObserver) {
   window.ResizeObserver = class {
     observe() {}
     unobserve() {}
@@ -25,6 +25,6 @@ if (typeof window !== "undefined" && !window.ResizeObserver) {
   } as unknown as typeof window.ResizeObserver
 }
 
-if (typeof window !== "undefined" && !Element.prototype.scrollIntoView) {
+if (typeof window !== 'undefined' && !Element.prototype.scrollIntoView) {
   Element.prototype.scrollIntoView = () => {}
 }

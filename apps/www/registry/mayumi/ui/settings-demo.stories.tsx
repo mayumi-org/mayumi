@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   AppWindow,
   Bluetooth,
@@ -8,27 +8,27 @@ import {
   Moon,
   Wifi,
   Zap,
-} from "lucide-react"
-import { Button } from "./button"
-import { GroupedList, GroupedListItem } from "./grouped-list"
-import { SearchField } from "./search-field"
+} from 'lucide-react'
+import { Button } from './button'
+import { GroupedList, GroupedListItem } from './grouped-list'
+import { SearchField } from './search-field'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./select"
-import { Sidebar } from "./sidebar"
-import { SidebarNav, SidebarNavIcon, SidebarNavItem } from "./sidebar-nav"
-import { Slider } from "./slider"
-import { Switch } from "./switch"
-import { TitleBar } from "./titlebar"
-import { Toolbar, ToolbarTitle } from "./toolbar"
-import { TrafficLights } from "./traffic-lights"
-import { Window } from "./window"
+} from './select'
+import { Sidebar } from './sidebar'
+import { SidebarNav, SidebarNavIcon, SidebarNavItem } from './sidebar-nav'
+import { Slider } from './slider'
+import { Switch } from './switch'
+import { TitleBar } from './titlebar'
+import { Toolbar, ToolbarTitle } from './toolbar'
+import { TrafficLights } from './traffic-lights'
+import { Window } from './window'
 
-const meta: Meta = { title: "demo/Settings" }
+const meta: Meta = { title: 'demo/Settings' }
 export default meta
 
 export const SettingsWindow: StoryObj = {
@@ -79,33 +79,33 @@ export const SettingsWindow: StoryObj = {
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 pb-6">
             <GroupedList>
               <GroupedListItem
-                icon={
+                icon={(
                   <SidebarNavIcon className="bg-traffic-minimize">
                     <Moon aria-hidden="true" />
                   </SidebarNavIcon>
-                }
+                )}
                 label="专注模式"
                 value="0"
                 chevron
                 onClick={() => {}}
               />
               <GroupedListItem
-                icon={
+                icon={(
                   <SidebarNavIcon>
                     <Zap aria-hidden="true" />
                   </SidebarNavIcon>
-                }
+                )}
                 label="自动化"
                 value="10"
                 chevron
                 onClick={() => {}}
               />
               <GroupedListItem
-                icon={
+                icon={(
                   <SidebarNavIcon className="bg-traffic-close">
                     <AppWindow aria-hidden="true" />
                   </SidebarNavIcon>
-                }
+                )}
                 label="App 管理"
                 value="2"
                 chevron
@@ -129,7 +129,7 @@ export const SettingsWindow: StoryObj = {
               />
               <GroupedListItem
                 label="外观"
-                value={
+                value={(
                   <Select defaultValue="auto">
                     <SelectTrigger aria-label="外观">
                       <SelectValue />
@@ -140,7 +140,7 @@ export const SettingsWindow: StoryObj = {
                       <SelectItem value="dark">深色</SelectItem>
                     </SelectContent>
                   </Select>
-                }
+                )}
               />
               <GroupedListItem
                 label="提示音音量"

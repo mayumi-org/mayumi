@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { WakeSlider } from "./wake-slider"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { WakeSlider } from './wake-slider'
 
 const meta: Meta<typeof WakeSlider> = {
-  title: "ui/WakeSlider",
+  title: 'ui/WakeSlider',
   component: WakeSlider,
 }
 export default meta

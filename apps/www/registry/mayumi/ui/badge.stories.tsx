@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Bell } from "lucide-react"
-import { Avatar, AvatarFallback } from "./avatar"
-import { Badge } from "./badge"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Bell } from 'lucide-react'
+import { Avatar, AvatarFallback } from './avatar'
+import { Badge } from './badge'
 
 const meta: Meta<typeof Badge> = {
-  title: "ui/Badge",
+  title: 'ui/Badge',
   component: Badge,
 }
 export default meta

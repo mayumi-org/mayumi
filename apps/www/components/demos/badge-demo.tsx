@@ -1,6 +1,6 @@
-import { Bell } from "lucide-react"
+import { Bell } from 'lucide-react'
 
-import { Badge } from "@/registry/mayumi/ui/badge"
+import { Badge } from '@/registry/mayumi/ui/badge'
 
 export function BadgeDemo() {
   return (

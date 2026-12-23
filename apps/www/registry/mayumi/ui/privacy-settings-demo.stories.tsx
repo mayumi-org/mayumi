@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Accessibility,
   BatteryCharging,
@@ -11,38 +11,38 @@ import {
   Plus,
   Settings,
   Wifi,
-} from "lucide-react"
-import { Avatar, AvatarFallback } from "./avatar"
-import { Button } from "./button"
+} from 'lucide-react'
+import { Avatar, AvatarFallback } from './avatar'
+import { Button } from './button'
 import {
   EmptyState,
   EmptyStateDescription,
   EmptyStateTitle,
-} from "./empty-state"
-import { GroupedList, GroupedListItem } from "./grouped-list"
-import { ListToolbar, ListToolbarButton } from "./list-toolbar"
-import { ScrollArea } from "./scroll-area"
-import { SearchField } from "./search-field"
-import { Sidebar } from "./sidebar"
-import { SidebarNav, SidebarNavIcon, SidebarNavItem } from "./sidebar-nav"
-import { Switch } from "./switch"
-import { TitleBar } from "./titlebar"
-import { Toolbar, ToolbarTitle } from "./toolbar"
-import { TrafficLights } from "./traffic-lights"
-import { Window } from "./window"
+} from './empty-state'
+import { GroupedList, GroupedListItem } from './grouped-list'
+import { ListToolbar, ListToolbarButton } from './list-toolbar'
+import { ScrollArea } from './scroll-area'
+import { SearchField } from './search-field'
+import { Sidebar } from './sidebar'
+import { SidebarNav, SidebarNavIcon, SidebarNavItem } from './sidebar-nav'
+import { Switch } from './switch'
+import { TitleBar } from './titlebar'
+import { Toolbar, ToolbarTitle } from './toolbar'
+import { TrafficLights } from './traffic-lights'
+import { Window } from './window'
 
-const meta: Meta = { title: "demo/PrivacySettings" }
+const meta: Meta = { title: 'demo/PrivacySettings' }
 export default meta
 
 // tint 自带前景色，避免浅色底座配白字导致首字母看不清
-const APPS: { name: string; tint: string; on: boolean }[] = [
-  { name: "微信", tint: "bg-traffic-zoom text-accent-fg", on: true },
-  { name: "Bartender 5", tint: "bg-fg text-background", on: true },
-  { name: "ChromeRemoteDesktopHost", tint: "bg-traffic-close text-accent-fg", on: true },
-  { name: "DockDoor", tint: "bg-traffic-minimize text-accent-fg", on: false },
-  { name: "iShot", tint: "bg-accent text-accent-fg", on: false },
-  { name: "Kap", tint: "bg-surface-2 text-fg", on: true },
-  { name: "Shottr", tint: "bg-traffic-close text-accent-fg", on: true },
+const APPS: { name: string, tint: string, on: boolean }[] = [
+  { name: '微信', tint: 'bg-traffic-zoom text-accent-fg', on: true },
+  { name: 'Bartender 5', tint: 'bg-fg text-background', on: true },
+  { name: 'ChromeRemoteDesktopHost', tint: 'bg-traffic-close text-accent-fg', on: true },
+  { name: 'DockDoor', tint: 'bg-traffic-minimize text-accent-fg', on: false },
+  { name: 'iShot', tint: 'bg-accent text-accent-fg', on: false },
+  { name: 'Kap', tint: 'bg-surface-2 text-fg', on: true },
+  { name: 'Shottr', tint: 'bg-traffic-close text-accent-fg', on: true },
 ]
 
 function ListFooter({ label }: { label: string }) {
@@ -168,16 +168,16 @@ export const ScreenRecording: StoryObj = {
                 </p>
               </section>
               <GroupedList>
-                {APPS.map((app) => (
+                {APPS.map(app => (
                   <GroupedListItem
                     key={app.name}
-                    icon={
+                    icon={(
                       <span
                         className={`flex size-6 shrink-0 items-center justify-center rounded-icon text-[10px] ${app.tint}`}
                       >
                         {app.name.slice(0, 1)}
                       </span>
-                    }
+                    )}
                     label={app.name}
                     value={
                       <Switch aria-label={`允许 ${app.name}`} defaultChecked={app.on} />

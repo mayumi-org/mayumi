@@ -1,6 +1,6 @@
-import { Toolbar as BaseToolbar } from "@base-ui/react/toolbar"
+import { Toolbar as BaseToolbar } from '@base-ui/react/toolbar'
 
-import { cn } from "@/registry/mayumi/lib/utils"
+import { cn } from '@/registry/mayumi/lib/utils'
 
 /**
  * 源列表底部的 +/− 条（Finder 边栏、系统设置权限列表的那一条）。
@@ -16,8 +16,8 @@ function ListToolbar({
       {...props}
       data-slot="list-toolbar"
       className={cn(
-        "flex h-8 items-center gap-0.5 border-t border-border px-1",
-        className
+        'flex h-8 items-center gap-0.5 border-t border-border px-1',
+        className,
       )}
     />
   )
@@ -32,8 +32,8 @@ function ListToolbarButton({
       {...props}
       data-slot="list-toolbar-button"
       className={cn(
-        "inline-flex size-6 shrink-0 items-center justify-center rounded-icon text-fg-secondary outline-none transition-colors duration-150 ease-out select-none hover:bg-fill-hover hover:text-fg focus-visible:ring-2 focus-visible:ring-accent/60 active:bg-fill-active data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0",
-        className
+        'inline-flex size-6 shrink-0 items-center justify-center rounded-icon text-fg-secondary outline-none transition-colors duration-150 ease-out select-none hover:bg-fill-hover hover:text-fg focus-visible:ring-2 focus-visible:ring-accent/60 active:bg-fill-active data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0',
+        className,
       )}
     />
   )
@@ -47,19 +47,19 @@ function ListToolbarSeparator({
     <BaseToolbar.Separator
       {...props}
       data-slot="list-toolbar-separator"
-      className={cn("mx-1 h-4 w-px shrink-0 bg-border", className)}
+      className={cn('mx-1 h-4 w-px shrink-0 bg-border', className)}
     />
   )
 }
 
 /** 把工具条推到右侧，用于「左边 +/−、右边操作」的布局 */
-function ListToolbarSpacer({ className, ...props }: React.ComponentProps<"div">) {
+function ListToolbarSpacer({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       {...props}
       aria-hidden="true"
       data-slot="list-toolbar-spacer"
-      className={cn("flex-1", className)}
+      className={cn('flex-1', className)}
     />
   )
 }

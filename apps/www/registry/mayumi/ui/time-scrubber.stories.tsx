@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { TimeScrubber } from "./time-scrubber"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { TimeScrubber } from './time-scrubber'
 
 const meta: Meta<typeof TimeScrubber> = {
-  title: "ui/TimeScrubber",
+  title: 'ui/TimeScrubber',
   component: TimeScrubber,
 }
 export default meta

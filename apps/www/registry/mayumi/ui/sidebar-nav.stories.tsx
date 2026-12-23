@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite"
-import { GitPullRequest, Inbox, Star } from "lucide-react"
-import { Badge } from "./badge"
-import { SidebarNav, SidebarNavIcon, SidebarNavItem } from "./sidebar-nav"
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { GitPullRequest, Inbox, Star } from 'lucide-react'
+import { Badge } from './badge'
+import { SidebarNav, SidebarNavIcon, SidebarNavItem } from './sidebar-nav'
 
 const meta: Meta<typeof SidebarNav> = {
-  title: "ui/Sidebar/SidebarNav",
+  title: 'ui/Sidebar/SidebarNav',
   component: SidebarNav,
 }
 export default meta

@@ -1,4 +1,4 @@
-import { Slider } from "@/registry/mayumi/ui/slider"
+import { Slider } from '@/registry/mayumi/ui/slider'
 
 export function SliderDemo() {
   return (

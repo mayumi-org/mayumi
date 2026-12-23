@@ -6,6 +6,26 @@ allowBuilds:
   unrs-resolver: true
 minimumReleaseAgeExclude:
   - shadcn@4.19.0
+  # Operator-requested release exceptions. Remove after 2027-04-18.
+  - "@aiou/eslint-config@4.0.0"
+  - "@aiou/eslint-ignore@0.6.4"
+  - "@aiou/eslint-plugin-progress@0.4.1"
+  - "@antfu/eslint-config@10.0.0"
+  - "eslint@10.17.0"
+  - "globals@17.13.0"
+  - "@typescript-eslint/typescript-estree@8.76.0"
+  - "@babel/parser@7.29.21"
+  - "@cacheable/memory@2.2.2"
+  - "@cacheable/utils@2.5.2"
+  - "argparse@3.0.5"
+  - "cacheable@2.6.0"
+  - "core-js-compat@3.52.0"
+  - "eslint-plugin-jsdoc@65.8.8"
+  - "file-entry-cache@11.1.7"
+  - "flat-cache@6.1.25"
+  - "js-yaml@5.6.1"
+  - "minimatch@11.0.19"
+  - "qified@0.13.4"
 # standalone (@pnpm/exe) 安装的 pnpm 在校验自身身份时要求 lockfile 含对应条目，
 # 本仓库 lockfile 由 node 版 pnpm 生成；两者版本一致（见 packageManager），关闭自管理即可
 managePackageManagerVersions: false
